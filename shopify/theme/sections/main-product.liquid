@@ -1,0 +1,66 @@
+<section class="section">
+  <div class="container product-layout">
+    <div>
+      {% if product.media.size > 0 %}
+        {% for media in product.media limit: 5 %}
+          <div style="margin-bottom:0.7rem;">
+            {{ media | image_url: width: 1200 | image_tag: loading: 'lazy', alt: product.title }}
+          </div>
+        {% endfor %}
+      {% else %}
+        <div class="card card-body">
+          <p>Add at least 5 photos per SKU: front, side, back, closeup, and scale reference.</p>
+        </div>
+      {% endif %}
+
+      {% render 'shipping-estimator', id_suffix: product.id %}
+      {% render 'payment-methods' %}
+      {% render 'international-disclaimer' %}
+    </div>
+
+    <div class="product-meta">
+      <h1>{{ product.title }}</h1>
+      <p class="muted">{{ product.price | money }}</p>
+      <p class="muted">Estimated delivery: {{ settings.domestic_delivery_window }} (India), {{ settings.international_delivery_window }} (International).</p>
+
+      <form method="post" action="/cart/add">
+        <input type="hidden" name="id" value="{{ product.selected_or_first_available_variant.id }}">
+        {% if product.variants.size > 1 %}
+          <label for="variant-id">Select size/finish variant</label>
+          <select class="field" id="variant-id" name="id">
+            {% for variant in product.variants %}
+              <option value="{{ variant.id }}">{{ variant.title }} - {{ variant.price | money }}</option>
+            {% endfor %}
+          </select>
+        {% endif %}
+        <button class="btn" type="submit">Add to cart</button>
+      </form>
+
+      <button class="btn secondary" data-wishlist-toggle data-product-handle="{{ product.handle }}" type="button">Add to wishlist</button>
+
+      <p style="margin-top:1rem;">
+        <a class="btn secondary" href="https://wa.me/{{ settings.whatsapp_number }}?text=I%20need%20help%20with%20{{ product.title | url_encode }}">Chat on WhatsApp</a>
+      </p>
+
+      <dl>
+        <dt>Material</dt>
+        <dd>{{ product.metafields.custom.material | default: 'Premium marble / stone (configure metafield)' }}</dd>
+        <dt>Dimensions (cm)</dt>
+        <dd>{{ product.metafields.custom.dimensions_cm | default: 'Set height × width × depth in metafield' }}</dd>
+        <dt>Weight (kg)</dt>
+        <dd>{{ product.metafields.custom.weight_kg | default: 'Set mandatory shipping weight metafield' }}</dd>
+      </dl>
+
+      <div class="page-content">
+        {{ product.description }}
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Main product",
+  "settings": []
+}
+{% endschema %}

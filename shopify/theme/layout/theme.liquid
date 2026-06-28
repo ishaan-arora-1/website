@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="{{ request.locale.iso_code }}">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    {% if settings.search_console_verification != blank %}
+      <meta name="google-site-verification" content="{{ settings.search_console_verification }}">
+    {% endif %}
+    {% render 'seo-meta' %}
+    {{ content_for_header }}
+    {{ 'theme.css' | asset_url | stylesheet_tag }}
+  </head>
+  <body class="template-{{ template.name | handle }} {% if settings.enable_rtl %}rtl{% endif %}">
+    <a class="skip-link" href="#main-content">Skip to content</a>
+
+    {% section 'site-header' %}
+
+    <main id="main-content" role="main">
+      {{ content_for_layout }}
+    </main>
+
+    {% section 'site-footer' %}
+    {% section 'email-capture-popup' %}
+
+    <script>
+      window.BrandSiteConfig = {
+        currencyCode: "{{ localization.country.currency.iso_code | default: cart.currency.iso_code }}",
+        domesticDelivery: "{{ settings.domestic_delivery_window | escape }}",
+        internationalDelivery: "{{ settings.international_delivery_window | escape }}",
+        whatsappNumber: "{{ settings.whatsapp_number | escape }}",
+        shippingEstimatorMode: "{{ settings.shipping_estimator_mode | escape }}"
+      };
+    </script>
+    {{ 'theme.js' | asset_url | script_tag }}
+
+    {% if settings.ga4_measurement_id != blank %}
+      <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        gtag('config', '{{ settings.ga4_measurement_id | escape }}');
+      </script>
+    {% endif %}
+
+    {% if template.name == 'product' %}
+      {% render 'product-schema-jsonld' %}
+    {% endif %}
+    {% render 'breadcrumb-schema-jsonld' %}
+    {% render 'local-business-schema-jsonld' %}
+  </body>
+</html>

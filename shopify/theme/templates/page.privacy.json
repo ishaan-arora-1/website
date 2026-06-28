@@ -1,0 +1,13 @@
+{
+  "sections": {
+    "main": {
+      "type": "policy-content",
+      "settings": {
+        "heading": "Privacy policy",
+        "intro": "<p>We collect only the data needed to process orders, custom requests, and support interactions.</p>",
+        "body": "<p>Personal data (name, contact, shipping details) is used for order fulfillment and communication. Payment credentials are processed by secure gateways and are not stored by us.</p>"
+      }
+    }
+  },
+  "order": ["main"]
+}

@@ -1,0 +1,37 @@
+<section class="section">
+  <div class="container contact-grid">
+    <div>
+      <h1>Contact us</h1>
+      <p><strong>Phone:</strong> <a href="tel:{{ settings.business_phone | replace: ' ', '' }}">{{ settings.business_phone }}</a></p>
+      <p><strong>WhatsApp:</strong> <a href="https://wa.me/{{ settings.whatsapp_number }}">+{{ settings.whatsapp_number }}</a></p>
+      <p><strong>Email:</strong> <a href="mailto:{{ settings.business_email }}">{{ settings.business_email }}</a></p>
+      <p><strong>Showroom:</strong> {{ settings.business_address }}</p>
+      <p class="muted">For custom orders, share your requirement on WhatsApp for faster consultation.</p>
+      <a class="btn" href="https://wa.me/{{ settings.whatsapp_number }}?text=I%20want%20to%20visit%20the%20showroom">Message on WhatsApp</a>
+    </div>
+    <div>
+      {% if settings.google_map_embed_url != blank %}
+        <iframe
+          title="Showroom map"
+          src="{{ settings.google_map_embed_url }}"
+          width="100%"
+          height="360"
+          style="border:0;border-radius:12px;"
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"></iframe>
+      {% else %}
+        <div class="card card-body">
+          <p>Add a Google Maps embed URL in theme settings.</p>
+        </div>
+      {% endif %}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Contact details and map",
+  "settings": [],
+  "presets": [{ "name": "Contact details and map" }]
+}
+{% endschema %}

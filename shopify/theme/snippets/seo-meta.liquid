@@ -1,0 +1,23 @@
+{% assign seo_title = page_title %}
+{% if template.name == 'collection' and collection %}
+  {% assign seo_title = collection.title | append: ' - Buy Online | ' | append: settings.brand_name %}
+{% endif %}
+{% if template.name == 'product' and product %}
+  {% assign seo_title = product.title | append: ' | ' | append: settings.brand_name %}
+{% endif %}
+
+<title>{{ seo_title | escape }}</title>
+<meta name="description" content="{{ page_description | default: shop.meta_description | default: 'Handcrafted marble murtis and custom Hindu statues from Jaipur with domestic and global delivery.' | escape }}">
+<link rel="canonical" href="{{ canonical_url }}">
+
+<meta property="og:title" content="{{ seo_title | escape }}">
+<meta property="og:description" content="{{ page_description | default: shop.meta_description | escape }}">
+<meta property="og:type" content="website">
+<meta property="og:url" content="{{ canonical_url }}">
+{% if settings.logo != blank %}
+  <meta property="og:image" content="{{ settings.logo | image_url: width: 1200 }}">
+{% endif %}
+
+<meta name="geo.placename" content="{{ settings.meta_city }}">
+<meta name="geo.region" content="{{ settings.meta_region }}">
+<meta name="geo.country" content="{{ settings.meta_country }}">

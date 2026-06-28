@@ -1,0 +1,13 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-cart",
+      "settings": {}
+    },
+    "upsell": {
+      "type": "cross-sell-upsell",
+      "settings": { "collection": "all", "limit": 4 }
+    }
+  },
+  "order": ["main", "upsell"]
+}

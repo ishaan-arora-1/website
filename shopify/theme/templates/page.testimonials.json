@@ -1,0 +1,9 @@
+{
+  "sections": {
+    "main": {
+      "type": "testimonials-grid",
+      "settings": {}
+    }
+  },
+  "order": ["main"]
+}

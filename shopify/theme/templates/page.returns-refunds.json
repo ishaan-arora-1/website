@@ -1,0 +1,13 @@
+{
+  "sections": {
+    "main": {
+      "type": "policy-content",
+      "settings": {
+        "heading": "Returns and refund policy",
+        "intro": "<p>Custom and commissioned orders are non-refundable once production begins.</p>",
+        "body": "<p>For damage-in-transit claims, notify us within 48 hours of delivery with unboxing photos/video. Verified damage claims are eligible for repair, replacement, or partial refund as applicable.</p>"
+      }
+    }
+  },
+  "order": ["main"]
+}

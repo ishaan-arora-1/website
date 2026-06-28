@@ -1,0 +1,13 @@
+{
+  "sections": {
+    "main": {
+      "type": "policy-content",
+      "settings": {
+        "heading": "Shipping policy",
+        "intro": "<p>We deliver across India and selected international destinations using trusted courier partners.</p>",
+        "body": "<p><strong>India:</strong> Typical delivery is 7-10 days. <strong>International:</strong> 15-21 days, subject to customs clearance.</p><p>Every order is packed with foam and protective crating because murtis are fragile. Tracking details are shared once dispatched.</p>"
+      }
+    }
+  },
+  "order": ["main"]
+}

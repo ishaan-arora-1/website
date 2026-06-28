@@ -1,0 +1,9 @@
+<form data-shipping-estimator class="shipping-estimator">
+  <h4>Estimate shipping</h4>
+  <label for="ship-country-{{ id_suffix }}">Country</label>
+  <input id="ship-country-{{ id_suffix }}" class="field" type="text" name="country" placeholder="India / USA / UK" required>
+  <label for="ship-postal-{{ id_suffix }}">Postal code</label>
+  <input id="ship-postal-{{ id_suffix }}" class="field" type="text" name="postal_code" placeholder="302001" required>
+  <button type="submit" class="btn secondary">Check estimate</button>
+  <p class="muted" data-shipping-output>Live API can be connected to Shiprocket, DHL, or FedEx in activation phase.</p>
+</form>

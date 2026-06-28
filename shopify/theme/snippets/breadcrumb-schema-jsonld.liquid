@@ -1,0 +1,55 @@
+{% assign crumb_items = '' %}
+{% assign list_count = 1 %}
+{% capture home_item %}
+{
+  "@type": "ListItem",
+  "position": {{ list_count }},
+  "name": "Home",
+  "item": {{ shop.url | json }}
+}
+{% endcapture %}
+{% assign crumb_items = home_item %}
+{% assign list_count = list_count | plus: 1 %}
+
+{% if collection %}
+  {% capture collection_item %}
+{
+  "@type": "ListItem",
+  "position": {{ list_count }},
+  "name": {{ collection.title | json }},
+  "item": {{ shop.url | append: collection.url | json }}
+}
+  {% endcapture %}
+  {% assign crumb_items = crumb_items | append: ',' | append: collection_item %}
+  {% assign list_count = list_count | plus: 1 %}
+{% endif %}
+
+{% if product %}
+  {% capture product_item %}
+{
+  "@type": "ListItem",
+  "position": {{ list_count }},
+  "name": {{ product.title | json }},
+  "item": {{ shop.url | append: product.url | json }}
+}
+  {% endcapture %}
+  {% assign crumb_items = crumb_items | append: ',' | append: product_item %}
+{% elsif page %}
+  {% capture page_item %}
+{
+  "@type": "ListItem",
+  "position": {{ list_count }},
+  "name": {{ page.title | json }},
+  "item": {{ canonical_url | json }}
+}
+  {% endcapture %}
+  {% assign crumb_items = crumb_items | append: ',' | append: page_item %}
+{% endif %}
+
+<script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [{{ crumb_items }}]
+  }
+</script>

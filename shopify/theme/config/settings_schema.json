@@ -1,0 +1,174 @@
+[
+  {
+    "name": "Brand identity",
+    "settings": [
+      {
+        "type": "text",
+        "id": "brand_name",
+        "label": "Brand name",
+        "default": "Jaipur Marble Murtis"
+      },
+      {
+        "type": "image_picker",
+        "id": "logo",
+        "label": "Logo"
+      },
+      {
+        "type": "text",
+        "id": "primary_color",
+        "label": "Primary color (hex)",
+        "default": "#184A45"
+      },
+      {
+        "type": "text",
+        "id": "accent_color",
+        "label": "Accent color (hex)",
+        "default": "#C48A3A"
+      },
+      {
+        "type": "text",
+        "id": "font_stack",
+        "label": "Font stack",
+        "default": "'Inter', 'Helvetica Neue', Arial, sans-serif"
+      }
+    ]
+  },
+  {
+    "name": "Business details",
+    "settings": [
+      {
+        "type": "text",
+        "id": "business_name",
+        "label": "Business name",
+        "default": "Jaipur Marble Murtis Studio"
+      },
+      {
+        "type": "text",
+        "id": "business_phone",
+        "label": "Phone",
+        "default": "+91 90000 00000"
+      },
+      {
+        "type": "text",
+        "id": "business_email",
+        "label": "Email",
+        "default": "hello@example.com"
+      },
+      {
+        "type": "textarea",
+        "id": "business_address",
+        "label": "Address",
+        "default": "B-101, Handicraft Lane, Jaipur, Rajasthan, India"
+      },
+      {
+        "type": "text",
+        "id": "whatsapp_number",
+        "label": "WhatsApp number (with country code)",
+        "default": "919000000000"
+      },
+      {
+        "type": "text",
+        "id": "google_map_embed_url",
+        "label": "Google map embed URL",
+        "default": "https://www.google.com/maps/embed?pb=!1m18!..."
+      }
+    ]
+  },
+  {
+    "name": "Commerce & shipping",
+    "settings": [
+      {
+        "type": "text",
+        "id": "domestic_delivery_window",
+        "label": "Domestic delivery window",
+        "default": "7-10 days across India"
+      },
+      {
+        "type": "text",
+        "id": "international_delivery_window",
+        "label": "International delivery window",
+        "default": "15-21 days international shipping"
+      },
+      {
+        "type": "select",
+        "id": "shipping_estimator_mode",
+        "label": "Shipping estimator mode",
+        "default": "fallback",
+        "options": [
+          { "value": "fallback", "label": "Fallback rules" },
+          { "value": "api", "label": "External API mode" }
+        ]
+      },
+      {
+        "type": "text",
+        "id": "shipping_api_endpoint",
+        "label": "Shipping API endpoint",
+        "default": "/apps/shipping-estimator"
+      },
+      {
+        "type": "text",
+        "id": "default_international_note",
+        "label": "Customs disclaimer",
+        "default": "Import duties and taxes are paid by the buyer as per destination country regulations."
+      }
+    ]
+  },
+  {
+    "name": "SEO & analytics",
+    "settings": [
+      {
+        "type": "text",
+        "id": "meta_city",
+        "label": "City",
+        "default": "Jaipur"
+      },
+      {
+        "type": "text",
+        "id": "meta_region",
+        "label": "Region",
+        "default": "Rajasthan"
+      },
+      {
+        "type": "text",
+        "id": "meta_country",
+        "label": "Country",
+        "default": "IN"
+      },
+      {
+        "type": "text",
+        "id": "ga4_measurement_id",
+        "label": "GA4 measurement ID",
+        "default": ""
+      },
+      {
+        "type": "text",
+        "id": "search_console_verification",
+        "label": "Google Search Console verification token",
+        "default": ""
+      }
+    ]
+  },
+  {
+    "name": "Growth",
+    "settings": [
+      {
+        "type": "checkbox",
+        "id": "enable_email_capture",
+        "label": "Enable email capture popup",
+        "default": true
+      },
+      {
+        "type": "text",
+        "id": "instagram_embed_code",
+        "label": "Instagram embed script URL",
+        "default": ""
+      },
+      {
+        "type": "text",
+        "id": "google_shopping_feed_url",
+        "label": "Google Shopping feed URL",
+        "default": ""
+      }
+    ]
+  }
+]

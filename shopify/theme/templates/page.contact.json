@@ -1,0 +1,9 @@
+{
+  "sections": {
+    "main": {
+      "type": "contact-details-map",
+      "settings": {}
+    }
+  },
+  "order": ["main"]
+}

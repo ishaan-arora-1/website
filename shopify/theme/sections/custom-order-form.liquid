@@ -1,0 +1,53 @@
+<section class="section">
+  <div class="container">
+    <h1>{{ section.settings.heading }}</h1>
+    <p class="muted">{{ section.settings.copy }}</p>
+
+    <form method="post" action="/contact#custom-order" accept-charset="UTF-8" enctype="multipart/form-data" class="card" style="padding:1rem;">
+      <input type="hidden" name="form_type" value="contact">
+      <input type="hidden" name="utf8" value="✓">
+      <input type="hidden" name="contact[subject]" value="Custom Marble Murti Request">
+
+      <input class="field" type="text" name="contact[name]" placeholder="Full name" required>
+      <input class="field" type="email" name="contact[email]" placeholder="Email" required>
+      <input class="field" type="tel" name="contact[phone]" placeholder="Phone / WhatsApp">
+      <input class="field" type="text" name="contact[deity]" placeholder="Deity (Ganesh Ji, Radha Krishna, Shiv Ji...)" required>
+      <input class="field" type="text" name="contact[size]" placeholder="Preferred size (inches / cm)" required>
+      <input class="field" type="text" name="contact[material]" placeholder="Material (white marble, black marble, etc.)" required>
+      <input class="field" type="text" name="contact[colour]" placeholder="Colour/finish preference">
+      <input class="field" type="text" name="contact[base_type]" placeholder="Base type">
+      <input class="field" type="text" name="contact[budget]" placeholder="Budget range (INR/USD)">
+      <input class="field" type="text" name="contact[timeline]" placeholder="Expected timeline">
+      <label for="ref-upload">Reference image upload (manual follow-up if files are blocked by Shopify contact form)</label>
+      <input class="field" id="ref-upload" type="file" name="contact[reference_image]">
+      <textarea class="field" name="contact[body]" rows="6" placeholder="Special instructions"></textarea>
+      <button class="btn" type="submit">Submit custom order request</button>
+    </form>
+
+    <div class="shipping-estimator">
+      <h3>Commission process</h3>
+      <ol>
+        <li>Submit intake form</li>
+        <li>Team review and quote in 24-48 hours</li>
+        <li>50% advance via Razorpay/PayPal/bank transfer</li>
+        <li>Production starts (2-8 weeks based on complexity)</li>
+        <li>Progress photos shared</li>
+        <li>Customer approval before finishing</li>
+        <li>Balance payment</li>
+        <li>Shipment and tracking details shared</li>
+      </ol>
+    </div>
+    {% render 'payment-methods' %}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Custom order form",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Commission a custom marble murti" },
+    { "type": "textarea", "id": "copy", "label": "Intro copy", "default": "Share your requirement and our team will send a detailed quote in 24-48 hours." }
+  ],
+  "presets": [{ "name": "Custom order form" }]
+}
+{% endschema %}

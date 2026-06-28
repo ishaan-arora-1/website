@@ -1,0 +1,17 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-product",
+      "settings": {}
+    },
+    "video": {
+      "type": "product-video",
+      "settings": {}
+    },
+    "upsell": {
+      "type": "cross-sell-upsell",
+      "settings": { "collection": "all", "limit": 4 }
+    }
+  },
+  "order": ["main", "video", "upsell"]
+}

@@ -1,0 +1,120 @@
+{
+  "products": [
+    {
+      "sku": "GAN-18-WM-PL",
+      "title": "Jaipur White Marble Ganesh Ji Statue 18 inch",
+      "deity": "Ganesh Ji",
+      "material": "White Marble",
+      "variants": {
+        "size": ["12 inch", "18 inch", "24 inch"],
+        "finish": ["Polished", "Antique", "Painted"]
+      },
+      "weight_kg": 11.2,
+      "dimensions_cm": "46 x 28 x 23",
+      "price_inr": 12999,
+      "price_usd_estimate": 179,
+      "video_embed_url": "https://www.youtube.com/embed/VIDEO_ID_1",
+      "images": [
+        "ganesh-front.jpg",
+        "ganesh-side.jpg",
+        "ganesh-back.jpg",
+        "ganesh-closeup.jpg",
+        "ganesh-scale.jpg"
+      ]
+    },
+    {
+      "sku": "RKR-24-WM-PL",
+      "title": "Jaipur White Marble Radha Krishna Statue 24 inch",
+      "deity": "Radha Krishna",
+      "material": "White Marble",
+      "variants": {
+        "size": ["18 inch", "24 inch", "30 inch"],
+        "finish": ["Polished", "Antique"]
+      },
+      "weight_kg": 19.8,
+      "dimensions_cm": "61 x 34 x 25",
+      "price_inr": 25999,
+      "price_usd_estimate": 339,
+      "video_embed_url": "https://www.youtube.com/embed/VIDEO_ID_2",
+      "images": [
+        "radha-krishna-front.jpg",
+        "radha-krishna-side.jpg",
+        "radha-krishna-back.jpg",
+        "radha-krishna-closeup.jpg",
+        "radha-krishna-scale.jpg"
+      ]
+    },
+    {
+      "sku": "SHV-18-BM-AN",
+      "title": "Jaipur Black Marble Shiv Ji Idol 18 inch",
+      "deity": "Shiv Ji",
+      "material": "Black Marble",
+      "variants": {
+        "size": ["12 inch", "18 inch", "24 inch"],
+        "finish": ["Antique", "Polished"]
+      },
+      "weight_kg": 12.4,
+      "dimensions_cm": "45 x 26 x 24",
+      "price_inr": 14999,
+      "price_usd_estimate": 205,
+      "video_embed_url": "https://www.youtube.com/embed/VIDEO_ID_3",
+      "images": [
+        "shiv-front.jpg",
+        "shiv-side.jpg",
+        "shiv-back.jpg",
+        "shiv-closeup.jpg",
+        "shiv-scale.jpg"
+      ]
+    },
+    {
+      "sku": "HMN-24-WM-PT",
+      "title": "Jaipur Marble Hanuman Ji Murti 24 inch",
+      "deity": "Hanuman Ji",
+      "material": "Makrana Marble",
+      "variants": {
+        "size": ["18 inch", "24 inch", "30 inch"],
+        "finish": ["Painted", "Polished"]
+      },
+      "weight_kg": 22.0,
+      "dimensions_cm": "63 x 32 x 28",
+      "price_inr": 28999,
+      "price_usd_estimate": 379,
+      "video_embed_url": "https://www.youtube.com/embed/VIDEO_ID_4",
+      "images": [
+        "hanuman-front.jpg",
+        "hanuman-side.jpg",
+        "hanuman-back.jpg",
+        "hanuman-closeup.jpg",
+        "hanuman-scale.jpg"
+      ]
+    },
+    {
+      "sku": "LAX-18-WM-PL",
+      "title": "Jaipur White Marble Lakshmi Ji Statue 18 inch",
+      "deity": "Lakshmi Ji",
+      "material": "White Marble",
+      "variants": {
+        "size": ["12 inch", "18 inch", "24 inch"],
+        "finish": ["Polished", "Painted"]
+      },
+      "weight_kg": 10.9,
+      "dimensions_cm": "45 x 27 x 21",
+      "price_inr": 13999,
+      "price_usd_estimate": 192,
+      "video_embed_url": "https://www.youtube.com/embed/VIDEO_ID_5",
+      "images": [
+        "lakshmi-front.jpg",
+        "lakshmi-side.jpg",
+        "lakshmi-back.jpg",
+        "lakshmi-closeup.jpg",
+        "lakshmi-scale.jpg"
+      ]
+    }
+  ],
+  "notes": {
+    "minimum_images_per_sku": 5,
+    "primary_image_background": "white_or_neutral",
+    "seo_title_pattern": "[City] [Material] [Deity] Statue [Size]",
+    "required_shipping_fields": ["weight_kg", "dimensions_cm"]
+  }
+}

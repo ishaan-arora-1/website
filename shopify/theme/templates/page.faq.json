@@ -1,0 +1,33 @@
+{
+  "sections": {
+    "main": {
+      "type": "faq-accordion",
+      "blocks": {
+        "faq_1": {
+          "type": "faq",
+          "settings": {
+            "question": "Which payment methods are supported?",
+            "answer": "<p>Razorpay for UPI/cards/net banking and PayPal for international cards are supported after account activation.</p>"
+          }
+        },
+        "faq_2": {
+          "type": "faq",
+          "settings": {
+            "question": "How do custom orders work?",
+            "answer": "<p>Submit details, receive quote in 24-48 hours, pay 50% advance, approve progress, pay balance before dispatch.</p>"
+          }
+        },
+        "faq_3": {
+          "type": "faq",
+          "settings": {
+            "question": "Who pays customs duty on international orders?",
+            "answer": "<p>The buyer is responsible for destination-country import duties and taxes.</p>"
+          }
+        }
+      },
+      "block_order": ["faq_1", "faq_2", "faq_3"],
+      "settings": {}
+    }
+  },
+  "order": ["main"]
+}

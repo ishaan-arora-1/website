@@ -1,0 +1,38 @@
+<section class="section">
+  <div class="container">
+    <h2>{{ section.settings.heading }}</h2>
+    <div class="trust-list">
+      {% for block in section.blocks %}
+        <article class="trust-item" {{ block.shopify_attributes }}>
+          <h3>{{ block.settings.title }}</h3>
+          <p class="muted">{{ block.settings.copy }}</p>
+        </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Trust badges",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Why buyers trust us" }
+  ],
+  "blocks": [
+    {
+      "type": "badge",
+      "name": "Badge",
+      "settings": [
+        { "type": "text", "id": "title", "label": "Title", "default": "Fragile-safe crating" },
+        { "type": "textarea", "id": "copy", "label": "Copy", "default": "Every murti is foam-packed and crated for safer transit." }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Trust badges",
+      "blocks": [{ "type": "badge" }, { "type": "badge" }, { "type": "badge" }, { "type": "badge" }]
+    }
+  ]
+}
+{% endschema %}

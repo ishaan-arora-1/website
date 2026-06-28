@@ -1,0 +1,39 @@
+<section class="section">
+  <div class="container">
+    <h2>{{ section.settings.heading }}</h2>
+    <p class="muted">{{ section.settings.subheading }}</p>
+    <div class="card-grid">
+      {% assign source_collection = collections[section.settings.collection] %}
+      {% if source_collection != blank %}
+        {% for product in source_collection.products limit: section.settings.limit %}
+          <article class="card">
+            <a href="{{ product.url }}">
+              {% if product.featured_image %}
+                {{ product.featured_image | image_url: width: 700 | image_tag: loading: 'lazy', alt: product.title }}
+              {% endif %}
+              <div class="card-body">
+                <h3>{{ product.title }}</h3>
+                <p class="muted">{{ product.price | money }}</p>
+              </div>
+            </a>
+          </article>
+        {% endfor %}
+      {% else %}
+        <article class="card"><div class="card-body"><h3>Add complementary idols</h3><p class="muted">Select a source collection for upsell recommendations.</p></div></article>
+      {% endif %}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Cross sell and upsell",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "You may also like" },
+    { "type": "textarea", "id": "subheading", "label": "Subheading", "default": "Cross-sell related deity sets and premium finishes." },
+    { "type": "collection", "id": "collection", "label": "Source collection" },
+    { "type": "range", "id": "limit", "label": "Products to show", "default": 4, "min": 2, "max": 8, "step": 1 }
+  ],
+  "presets": [{ "name": "Cross sell and upsell" }]
+}
+{% endschema %}

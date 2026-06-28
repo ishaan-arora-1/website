@@ -1,0 +1,37 @@
+<section class="section">
+  <div class="container">
+    <h1>{{ section.settings.heading }}</h1>
+    <p class="muted">{{ section.settings.subheading }}</p>
+
+    <div class="card-grid" style="grid-template-columns:repeat(3,minmax(0,1fr));margin-bottom:1rem;">
+      <article class="card"><div class="card-body"><h3>1. Submit request</h3><p class="muted">Share deity, size, material, budget, and timeline.</p></div></article>
+      <article class="card"><div class="card-body"><h3>2. Confirm and pay 50%</h3><p class="muted">Quote shared via WhatsApp/email; advance confirms slot.</p></div></article>
+      <article class="card"><div class="card-body"><h3>3. Receive your murti</h3><p class="muted">Final approval, balance payment, crated shipping with tracking.</p></div></article>
+    </div>
+
+    <div class="shipping-estimator">
+      <h3>Detailed 8-step custom workflow</h3>
+      <ol>
+        <li>Customer submits intake form with deity, size, material, color, base, instructions, reference, budget, timeline.</li>
+        <li>Team reviews and sends quote in 24-48 hours.</li>
+        <li>Customer pays 50% advance.</li>
+        <li>Production begins.</li>
+        <li>Midway progress photos are shared for trust.</li>
+        <li>Customer provides approval before polishing and packing.</li>
+        <li>Customer pays remaining 50%.</li>
+        <li>Shipment is dispatched with tracking details.</li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "How it works steps",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "How custom orders work" },
+    { "type": "textarea", "id": "subheading", "label": "Subheading", "default": "Transparent commissioning process from request to delivery." }
+  ],
+  "presets": [{ "name": "How it works steps" }]
+}
+{% endschema %}

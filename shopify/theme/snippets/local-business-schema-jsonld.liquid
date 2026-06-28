@@ -1,0 +1,18 @@
+<script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "LocalBusiness",
+    "name": {{ settings.business_name | json }},
+    "image": {% if settings.logo != blank %}{{ settings.logo | image_url: width: 800 | json }}{% else %}{{ shop.url | append: '/favicon.ico' | json }}{% endif %},
+    "telephone": {{ settings.business_phone | json }},
+    "email": {{ settings.business_email | json }},
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": {{ settings.business_address | json }},
+      "addressLocality": {{ settings.meta_city | json }},
+      "addressRegion": {{ settings.meta_region | json }},
+      "addressCountry": {{ settings.meta_country | json }}
+    },
+    "url": {{ shop.url | json }}
+  }
+</script>

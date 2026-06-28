@@ -1,0 +1,13 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-page-content",
+      "settings": {}
+    },
+    "wip": {
+      "type": "wip-gallery",
+      "settings": {}
+    }
+  },
+  "order": ["main", "wip"]
+}

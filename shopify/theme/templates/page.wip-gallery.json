@@ -1,0 +1,9 @@
+{
+  "sections": {
+    "main": {
+      "type": "wip-gallery",
+      "settings": {}
+    }
+  },
+  "order": ["main"]
+}

@@ -1,0 +1,49 @@
+<section class="section">
+  <div class="container">
+    <h1>{{ section.settings.heading }}</h1>
+    <p class="muted">{{ section.settings.subheading }}</p>
+    <div class="testimonial-grid">
+      {% for block in section.blocks %}
+        <article class="card" {{ block.shopify_attributes }}>
+          {% if block.settings.photo != blank %}
+            {{ block.settings.photo | image_url: width: 700 | image_tag: loading: 'lazy', alt: block.settings.customer }}
+          {% endif %}
+          <div class="card-body">
+            <h3>{{ block.settings.customer }}</h3>
+            <p class="muted">{{ block.settings.location }}</p>
+            <p>"{{ block.settings.quote }}"</p>
+          </div>
+        </article>
+      {% endfor %}
+    </div>
+    <p style="margin-top:1rem;">
+      <a class="btn secondary" href="{{ section.settings.google_reviews_url }}">Leave a Google review</a>
+    </p>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Testimonials grid",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Customer testimonials" },
+    { "type": "textarea", "id": "subheading", "label": "Subheading", "default": "Real buyer stories and delivery photos." },
+    { "type": "url", "id": "google_reviews_url", "label": "Google reviews URL" }
+  ],
+  "blocks": [
+    {
+      "type": "testimonial",
+      "name": "Testimonial",
+      "settings": [
+        { "type": "text", "id": "customer", "label": "Customer name", "default": "A. Sharma" },
+        { "type": "text", "id": "location", "label": "Location", "default": "Jaipur, India" },
+        { "type": "textarea", "id": "quote", "label": "Quote", "default": "The detailing and packaging quality were excellent." },
+        { "type": "image_picker", "id": "photo", "label": "Photo" }
+      ]
+    }
+  ],
+  "presets": [
+    { "name": "Testimonials grid", "blocks": [{ "type": "testimonial" }, { "type": "testimonial" }, { "type": "testimonial" }] }
+  ]
+}
+{% endschema %}

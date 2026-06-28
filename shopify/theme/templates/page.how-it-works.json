@@ -1,0 +1,9 @@
+{
+  "sections": {
+    "main": {
+      "type": "how-it-works-steps",
+      "settings": {}
+    }
+  },
+  "order": ["main"]
+}

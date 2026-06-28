@@ -1,0 +1,55 @@
+{
+  "sections": {
+    "hero": {
+      "type": "hero-banner",
+      "settings": {
+        "kicker": "Jaipur heritage craftsmanship",
+        "heading": "Handcrafted Marble Murtis and Custom Statues",
+        "subheading": "Shop deity collections and commission one-of-a-kind statues with secure domestic and international delivery.",
+        "primary_label": "Shop all products",
+        "primary_link": "/collections/all",
+        "secondary_label": "Start custom order",
+        "secondary_link": "/pages/custom-order"
+      }
+    },
+    "featured_categories": {
+      "type": "featured-categories",
+      "blocks": {
+        "cat_1": { "type": "category", "settings": { "title": "Ganesh Ji", "copy": "Marble Ganesh idols for homes and gifting.", "link": "/collections/ganesh-ji" } },
+        "cat_2": { "type": "category", "settings": { "title": "Radha Krishna", "copy": "Elegant couple statues with ornate detailing.", "link": "/collections/radha-krishna" } },
+        "cat_3": { "type": "category", "settings": { "title": "Shiv Ji", "copy": "Shiv family and meditative forms in marble.", "link": "/collections/shiv-ji" } },
+        "cat_4": { "type": "category", "settings": { "title": "Hanuman Ji", "copy": "Devotional and temple-grade Hanuman idols.", "link": "/collections/hanuman-ji" } }
+      },
+      "block_order": ["cat_1", "cat_2", "cat_3", "cat_4"],
+      "settings": {}
+    },
+    "bestsellers": {
+      "type": "bestsellers",
+      "settings": { "collection": "all", "limit": 4 }
+    },
+    "trust": {
+      "type": "trust-badges",
+      "blocks": {
+        "b1": { "type": "badge", "settings": { "title": "Razorpay + PayPal ready", "copy": "Built for Indian and international payments." } },
+        "b2": { "type": "badge", "settings": { "title": "Fragile-safe packaging", "copy": "Crated and foam-packed before dispatch." } },
+        "b3": { "type": "badge", "settings": { "title": "Custom commissions", "copy": "Intake to production with progress updates." } },
+        "b4": { "type": "badge", "settings": { "title": "Multi-currency", "copy": "INR, USD, GBP, AED, CAD via Markets." } }
+      },
+      "block_order": ["b1", "b2", "b3", "b4"],
+      "settings": {}
+    },
+    "testimonials": {
+      "type": "testimonials-grid",
+      "settings": {}
+    },
+    "instagram": {
+      "type": "instagram-feed",
+      "settings": {}
+    },
+    "blog": {
+      "type": "blog-list",
+      "settings": {}
+    }
+  },
+  "order": ["hero", "featured_categories", "bestsellers", "trust", "testimonials", "instagram", "blog"]
+}

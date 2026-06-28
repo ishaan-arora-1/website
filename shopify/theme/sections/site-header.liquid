@@ -1,0 +1,27 @@
+<header class="site-header">
+  <div class="container header-inner">
+    <a href="{{ routes.root_url }}" class="header-brand">
+      {% if settings.logo != blank %}
+        {{ settings.logo | image_url: width: 180 | image_tag: alt: settings.brand_name }}
+      {% else %}
+        {{ settings.brand_name }}
+      {% endif %}
+    </a>
+    <nav class="header-nav" aria-label="Main navigation">
+      <a href="{{ routes.root_url }}">Home</a>
+      <a href="/collections/all">Shop</a>
+      <a href="/pages/custom-order">Custom Order</a>
+      <a href="/pages/how-it-works">How It Works</a>
+      <a href="/pages/about">About</a>
+      <a href="/pages/contact">Contact</a>
+      <a href="{{ routes.cart_url }}">Cart ({{ cart.item_count }})</a>
+    </nav>
+  </div>
+</header>
+
+{% schema %}
+{
+  "name": "Site header",
+  "settings": []
+}
+{% endschema %}

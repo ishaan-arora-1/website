@@ -1,0 +1,27 @@
+{
+  "current": {
+    "brand_name": "Jaipur Marble Murtis",
+    "primary_color": "#184A45",
+    "accent_color": "#C48A3A",
+    "font_stack": "'Inter', 'Helvetica Neue', Arial, sans-serif",
+    "business_name": "Jaipur Marble Murtis Studio",
+    "business_phone": "+91 90000 00000",
+    "business_email": "hello@example.com",
+    "business_address": "B-101, Handicraft Lane, Jaipur, Rajasthan, India",
+    "whatsapp_number": "919000000000",
+    "google_map_embed_url": "https://www.google.com/maps/embed?pb=!1m18!...",
+    "domestic_delivery_window": "7-10 days across India",
+    "international_delivery_window": "15-21 days international shipping",
+    "shipping_estimator_mode": "fallback",
+    "shipping_api_endpoint": "/apps/shipping-estimator",
+    "default_international_note": "Import duties and taxes are paid by the buyer as per destination country regulations.",
+    "meta_city": "Jaipur",
+    "meta_region": "Rajasthan",
+    "meta_country": "IN",
+    "ga4_measurement_id": "",
+    "search_console_verification": "",
+    "enable_email_capture": true,
+    "instagram_embed_code": "",
+    "google_shopping_feed_url": ""
+  }
+}

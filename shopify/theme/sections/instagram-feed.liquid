@@ -1,0 +1,25 @@
+<section class="section">
+  <div class="container">
+    <h2>{{ section.settings.heading }}</h2>
+    <p class="muted">{{ section.settings.subheading }}</p>
+    {% if settings.instagram_embed_code != blank %}
+      <script src="{{ settings.instagram_embed_code }}" async></script>
+      <p class="muted">Instagram feed script loaded from theme settings.</p>
+    {% else %}
+      <div class="card card-body">
+        <p>Add Instagram embed script URL in theme settings to show live feed.</p>
+      </div>
+    {% endif %}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Instagram feed",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Latest from Instagram" },
+    { "type": "textarea", "id": "subheading", "label": "Subheading", "default": "See carving details and customer deliveries in real time." }
+  ],
+  "presets": [{ "name": "Instagram feed" }]
+}
+{% endschema %}

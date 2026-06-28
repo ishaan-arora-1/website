@@ -1,0 +1,21 @@
+{% if settings.enable_email_capture %}
+  <aside class="email-popup" data-email-popup>
+    <button type="button" class="btn secondary" data-email-popup-close>Close</button>
+    <h3>Get festival updates and offers</h3>
+    <p class="muted">Join our list for new arrivals, custom-order slots, and seasonal offers.</p>
+    <form method="post" action="/contact#newsletter" accept-charset="UTF-8">
+      <input type="hidden" name="form_type" value="customer">
+      <input type="hidden" name="utf8" value="✓">
+      <input type="email" class="field" name="contact[email]" placeholder="Email address" required>
+      <button class="btn" type="submit">Subscribe</button>
+    </form>
+    <p class="muted">Welcome flow + abandoned cart automation can be connected to Klaviyo/Mailchimp later.</p>
+  </aside>
+{% endif %}
+
+{% schema %}
+{
+  "name": "Email capture popup",
+  "settings": []
+}
+{% endschema %}
