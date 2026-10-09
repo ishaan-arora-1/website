@@ -54,8 +54,24 @@ FOLDER_MAP = {
     "radha-krishna-murti":                  ["Radha Krishna"],
     "shri-nath-ji-murti":                   ["Shri Nath Ji"],
     "swaminarayan-akshar-purushottam-murti": ["Swaminarayan Jeweled"],
+    "ram-darbar-murti":                     ["Ram Darbar"],
+    # Second batch. These three are placeholder products from the pre-founder
+    # catalogue that he has not yet confirmed; they get the regenerated images
+    # so the grid is uniform, but their long titles and status are untouched.
+    "krishna-black-marble-murti":           ["Black Marble Krishna"],
+    "saraswati-maa-white-marble-murti":     ["Saraswati Maa"],
+    "shiv-parivar-white-marble-murti":      ["Shiv Parivar"],
 }
-# ram-darbar-murti has no regenerated set, so its existing image is left alone.
+
+# Alt text for the handles that are not in the founder catalogue.
+ALT_OVERRIDE = {
+    "krishna-black-marble-murti":
+        "Black marble Krishna murti in the flute-playing pose, hand-carved in Jaipur",
+    "saraswati-maa-white-marble-murti":
+        "Saraswati Maa white marble murti seated on a lotus with the veena and her swan",
+    "shiv-parivar-white-marble-murti":
+        "Shiv Parivar white marble murti with Shiva, Parvati, Ganesh Ji and Kartikeya",
+}
 
 KEEP = 3   # 01_front, 02_left_45, 03_zoom_in
 
@@ -76,14 +92,21 @@ def images_for(handle):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--dry-run", action="store_true")
+    ap.add_argument("--handles", nargs="+", metavar="HANDLE",
+                    help="only these products; default is every handle in FOLDER_MAP")
     args = ap.parse_args()
 
     catalog = {p["handle"]: p for p in json.loads(CATALOG.read_text())["products"]}
 
+    wanted = args.handles or list(FOLDER_MAP)
+    unknown = [h for h in wanted if h not in FOLDER_MAP]
+    if unknown:
+        raise SystemExit(f"not in FOLDER_MAP: {', '.join(unknown)}")
+
     plan = []
-    for handle in FOLDER_MAP:
-        if handle not in catalog:
-            raise SystemExit(f"{handle} is not in {CATALOG.name}")
+    for handle in wanted:
+        if handle not in catalog and handle not in ALT_OVERRIDE:
+            raise SystemExit(f"{handle} is in neither {CATALOG.name} nor ALT_OVERRIDE")
         picked, dropped = [], []
         for folder, files, drop in images_for(handle):
             picked += files
@@ -99,7 +122,6 @@ def main():
                 print(f"  -  dropped: {d}")
         print(f"\n{len(plan)} products, "
               f"{sum(len(p) for _, p, _ in plan)} images to upload")
-        print("untouched: ram-darbar-murti (no regenerated set)")
         return
 
     _p.load_env()
@@ -124,7 +146,8 @@ def main():
             time.sleep(0.3)
         print(f"  removed {len(prod.get('images') or [])} old image(s)")
 
-        alt = catalog[handle]["alt"]
+        alt = (catalog[handle]["alt"] if handle in catalog
+               else ALT_OVERRIDE[handle])
         for pos, f in enumerate(picked, start=1):
             api.call("POST", f"/products/{pid}/images.json", {"image": {
                 "attachment": base64.b64encode(f.read_bytes()).decode(),
@@ -133,8 +156,6 @@ def main():
                 "position": pos}})
             print(f"  + {pos}. {f.name}")
             time.sleep(0.6)
-
-    print("\nram-darbar-murti left alone — no regenerated set for it.")
 
 
 if __name__ == "__main__":

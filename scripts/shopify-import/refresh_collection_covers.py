@@ -43,6 +43,9 @@ COVER_MAP = {
     "hanuman-ji":     ("Hanumanji Seated",             "Hanuman Ji white marble murti"),
     "vishnu-ji":      ("Bhagwan Vishnu",               "Bhagwan Vishnu Ji white marble murti"),
     "shrinathji":     ("Shri Nath Ji",                 "Shri Nath Ji black marble murti"),
+    "ram-darbar":     ("Ram Darbar",                   "Ram Darbar marble murti set with Shri Ram, Mata Sita, Lakshman Ji and Hanuman Ji"),
+    "saraswati-maa":  ("Saraswati Maa",                "Saraswati Maa white marble murti with veena"),
+    "shiv-parivar":   ("Shiv Parivar",                 "Shiv Parivar white marble murti"),
 }
 
 
