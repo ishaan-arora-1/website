@@ -1,12 +1,8 @@
 {
   "sections": {
     "main": {
-      "type": "policy-content",
-      "settings": {
-        "heading": "Terms and conditions",
-        "intro": "<p>By ordering from this store, customers agree to product, payment, and shipping terms.</p>",
-        "body": "<p>Product images are representative and handcrafted pieces may vary slightly. For custom orders, advance payment confirms production slot. Balance payment is required before dispatch.</p>"
-      }
+      "type": "main-page",
+      "settings": { "padding_top": 36, "padding_bottom": 36 }
     }
   },
   "order": ["main"]

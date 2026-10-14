@@ -1,0 +1,23 @@
+{%- comment -%}
+  Local/geo SEO meta tags per the requirements doc: "Geo meta tags on homepage:
+  city = Jaipur, region = Rajasthan, country = IN." Rendered site-wide (not just
+  homepage) since every page benefits from consistent local signals.
+{%- endcomment -%}
+{%- if settings.meta_city != blank -%}
+  <meta name="geo.placename" content="{{ settings.meta_city | escape }}">
+{%- endif -%}
+{%- comment -%}
+  geo.region must be an ISO 3166-2 code (e.g. "IN-RJ" for Rajasthan). It cannot
+  be derived by truncating the region *name* — that produced "IN-Ra", which is
+  not a valid code — so the code is its own setting.
+{%- endcomment -%}
+{%- if settings.meta_region_code != blank and settings.meta_country != blank -%}
+  <meta name="geo.region" content="{{ settings.meta_country | escape }}-{{ settings.meta_region_code | upcase | escape }}">
+{%- endif -%}
+{%- if settings.meta_latitude != blank and settings.meta_longitude != blank -%}
+  <meta name="geo.position" content="{{ settings.meta_latitude | escape }};{{ settings.meta_longitude | escape }}">
+  <meta name="ICBM" content="{{ settings.meta_latitude | escape }}, {{ settings.meta_longitude | escape }}">
+{%- endif -%}
+{%- if settings.search_console_verification != blank -%}
+  <meta name="google-site-verification" content="{{ settings.search_console_verification | escape }}">
+{%- endif -%}

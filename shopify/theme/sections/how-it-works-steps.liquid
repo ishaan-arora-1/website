@@ -1,36 +1,82 @@
-<section class="section">
-  <div class="container">
-    <h1>{{ section.settings.heading }}</h1>
-    <p class="muted">{{ section.settings.subheading }}</p>
+{{ 'custom.css' | asset_url | stylesheet_tag }}
 
-    <div class="card-grid" style="grid-template-columns:repeat(3,minmax(0,1fr));margin-bottom:1rem;">
-      <article class="card"><div class="card-body"><h3>1. Submit request</h3><p class="muted">Share deity, size, material, budget, and timeline.</p></div></article>
-      <article class="card"><div class="card-body"><h3>2. Confirm and pay 50%</h3><p class="muted">Quote shared via WhatsApp/email; advance confirms slot.</p></div></article>
-      <article class="card"><div class="card-body"><h3>3. Receive your murti</h3><p class="muted">Final approval, balance payment, crated shipping with tracking.</p></div></article>
+{%- style -%}
+  .section-{{ section.id }}-padding {
+    padding-top: {{ section.settings.padding_top | times: 0.75 | round: 0 }}px;
+    padding-bottom: {{ section.settings.padding_bottom | times: 0.75 | round: 0 }}px;
+  }
+
+  @media screen and (min-width: 750px) {
+    .section-{{ section.id }}-padding {
+      padding-top: {{ section.settings.padding_top }}px;
+      padding-bottom: {{ section.settings.padding_bottom }}px;
+    }
+  }
+{%- endstyle -%}
+
+<div class="color-{{ section.settings.color_scheme }} gradient">
+  <div class="page-width page-width--narrow section-{{ section.id }}-padding">
+    {%- if section.settings.heading != blank -%}
+      <div class="title-wrapper title-wrapper--no-top-margin">
+        <h2 class="title inline-richtext {{ section.settings.heading_size }}">{{ section.settings.heading }}</h2>
+      </div>
+    {%- endif -%}
+
+    <div class="how-it-works__steps">
+      <div class="how-it-works__step">
+        <h3 class="h5">Submit request</h3>
+        <p>Tell us the deity, size, material, colour and any reference photos through our custom order form.</p>
+      </div>
+      <div class="how-it-works__step">
+        <h3 class="h5">Confirm and pay 50% advance</h3>
+        <p>We send a quote within 24-48 hours. A 50% advance payment confirms your production slot.</p>
+      </div>
+      <div class="how-it-works__step">
+        <h3 class="h5">Receive your murti</h3>
+        <p>After progress photos, your approval, and the balance payment, we crate and ship your finished murti.</p>
+      </div>
     </div>
 
-    <div class="shipping-estimator">
-      <h3>Detailed 8-step custom workflow</h3>
-      <ol>
-        <li>Customer submits intake form with deity, size, material, color, base, instructions, reference, budget, timeline.</li>
-        <li>Team reviews and sends quote in 24-48 hours.</li>
-        <li>Customer pays 50% advance.</li>
-        <li>Production begins.</li>
-        <li>Midway progress photos are shared for trust.</li>
-        <li>Customer provides approval before polishing and packing.</li>
-        <li>Customer pays remaining 50%.</li>
-        <li>Shipment is dispatched with tracking details.</li>
-      </ol>
-    </div>
+    {%- if section.settings.show_detail_list -%}
+      <div class="how-it-works__detail-list">
+        {%- assign detail_steps = 'Customer submits intake form|Deity, size, material, colour, base, special instructions, reference image upload, budget and timeline.,Team reviews and sends quote|Within 24-48 hours via email or WhatsApp.,50% advance payment|Paid via Razorpay, PayPal, or bank transfer.,Production begins|Estimated 2-8 weeks depending on size and complexity.,Progress photos sent|A midway update via WhatsApp or email so you can see your murti taking shape.,Customer approves|Final sign-off before polishing and packing begins.,Balance payment|The remaining 50% is paid before dispatch.,Shipment and tracking|Courier details are shared and fragile packing is confirmed before pickup.' | split: ',' -%}
+        {%- for step in detail_steps -%}
+          {%- assign step_parts = step | split: '|' -%}
+          <div class="how-it-works__detail-row">
+            <span class="how-it-works__detail-index">{{ forloop.index }}</span>
+            <div>
+              <h4 class="h6">{{ step_parts[0] }}</h4>
+              <p>{{ step_parts[1] }}</p>
+            </div>
+          </div>
+        {%- endfor -%}
+      </div>
+    {%- endif -%}
   </div>
-</section>
+</div>
 
 {% schema %}
 {
   "name": "How it works steps",
+  "tag": "section",
+  "class": "section",
   "settings": [
-    { "type": "text", "id": "heading", "label": "Heading", "default": "How custom orders work" },
-    { "type": "textarea", "id": "subheading", "label": "Subheading", "default": "Transparent commissioning process from request to delivery." }
+    { "type": "text", "id": "heading", "label": "Heading", "default": "How a custom order works" },
+    {
+      "type": "select",
+      "id": "heading_size",
+      "label": "Heading size",
+      "options": [
+        { "value": "h2", "label": "Medium" },
+        { "value": "h1", "label": "Large" }
+      ],
+      "default": "h1"
+    },
+    { "type": "checkbox", "id": "show_detail_list", "label": "Show the full 8-step commission process", "default": true },
+    { "type": "color_scheme", "id": "color_scheme", "label": "Color scheme", "default": "scheme-1" },
+    { "type": "header", "content": "Padding" },
+    { "type": "range", "id": "padding_top", "min": 0, "max": 100, "step": 4, "unit": "px", "label": "Top", "default": 36 },
+    { "type": "range", "id": "padding_bottom", "min": 0, "max": 100, "step": 4, "unit": "px", "label": "Bottom", "default": 36 }
   ],
   "presets": [{ "name": "How it works steps" }]
 }

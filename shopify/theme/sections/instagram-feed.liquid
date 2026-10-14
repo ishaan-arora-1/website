@@ -1,24 +1,62 @@
-<section class="section">
-  <div class="container">
-    <h2>{{ section.settings.heading }}</h2>
-    <p class="muted">{{ section.settings.subheading }}</p>
-    {% if settings.instagram_embed_code != blank %}
-      <script src="{{ settings.instagram_embed_code }}" async></script>
-      <p class="muted">Instagram feed script loaded from theme settings.</p>
-    {% else %}
-      <div class="card card-body">
-        <p>Add Instagram embed script URL in theme settings to show live feed.</p>
+{{ 'custom.css' | asset_url | stylesheet_tag }}
+
+{%- style -%}
+  .section-{{ section.id }}-padding {
+    padding-top: {{ section.settings.padding_top | times: 0.75 | round: 0 }}px;
+    padding-bottom: {{ section.settings.padding_bottom | times: 0.75 | round: 0 }}px;
+  }
+
+  @media screen and (min-width: 750px) {
+    .section-{{ section.id }}-padding {
+      padding-top: {{ section.settings.padding_top }}px;
+      padding-bottom: {{ section.settings.padding_bottom }}px;
+    }
+  }
+{%- endstyle -%}
+
+<div class="color-{{ section.settings.color_scheme }} gradient">
+  <div class="page-width section-{{ section.id }}-padding">
+    {%- if section.settings.heading != blank -%}
+      <div class="title-wrapper title-wrapper--no-top-margin">
+        <h2 class="title inline-richtext {{ section.settings.heading_size }}">{{ section.settings.heading }}</h2>
       </div>
-    {% endif %}
+    {%- endif -%}
+
+    {%- assign container_id = settings.instagram_embed_container_id | default: 'instagram-feed-embed' -%}
+    {%- if settings.instagram_embed_code != blank -%}
+      <div id="{{ container_id }}" class="instagram-feed__container"></div>
+      <script src="{{ settings.instagram_embed_code }}" async></script>
+    {%- else -%}
+      <div class="instagram-feed__placeholder">
+        Add your Instagram embed widget script URL in Theme settings &gt; Growth &amp; retention to show your feed here.
+        This section renders a container with id="{{ container_id }}" for the script to mount into — confirm your
+        provider's snippet targets that same id (override it in settings if your provider requires a different one).
+      </div>
+    {%- endif -%}
   </div>
-</section>
+</div>
 
 {% schema %}
 {
   "name": "Instagram feed",
+  "tag": "section",
+  "class": "section",
   "settings": [
-    { "type": "text", "id": "heading", "label": "Heading", "default": "Latest from Instagram" },
-    { "type": "textarea", "id": "subheading", "label": "Subheading", "default": "See carving details and customer deliveries in real time." }
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Follow us on Instagram" },
+    {
+      "type": "select",
+      "id": "heading_size",
+      "label": "Heading size",
+      "options": [
+        { "value": "h2", "label": "Medium" },
+        { "value": "h1", "label": "Large" }
+      ],
+      "default": "h2"
+    },
+    { "type": "color_scheme", "id": "color_scheme", "label": "Color scheme", "default": "scheme-1" },
+    { "type": "header", "content": "Padding" },
+    { "type": "range", "id": "padding_top", "min": 0, "max": 100, "step": 4, "unit": "px", "label": "Top", "default": 36 },
+    { "type": "range", "id": "padding_bottom", "min": 0, "max": 100, "step": 4, "unit": "px", "label": "Bottom", "default": 36 }
   ],
   "presets": [{ "name": "Instagram feed" }]
 }

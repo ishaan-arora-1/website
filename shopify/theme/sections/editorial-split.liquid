@@ -1,0 +1,120 @@
+{{ 'custom.css' | asset_url | stylesheet_tag }}
+
+{%- comment -%}
+  Reusable image-and-text editorial block: eyebrow, heading, body, an optional
+  list of short points, and an optional button. The image side can be flipped,
+  so several of these can be stacked without the page feeling repetitive.
+
+  If no image is chosen the section drops to a single column rather than
+  leaving an empty half — the mistake the craftsmanship section originally made.
+{%- endcomment -%}
+
+{%- style -%}
+  .section-{{ section.id }}-padding {
+    padding-top: {{ section.settings.padding_top | times: 0.7 | round: 0 }}px;
+    padding-bottom: {{ section.settings.padding_bottom | times: 0.7 | round: 0 }}px;
+  }
+  @media screen and (min-width: 750px) {
+    .section-{{ section.id }}-padding {
+      padding-top: {{ section.settings.padding_top }}px;
+      padding-bottom: {{ section.settings.padding_bottom }}px;
+    }
+  }
+{%- endstyle -%}
+
+{%- liquid
+  assign has_media = false
+  if section.settings.image != blank or section.settings.image_url != blank
+    assign has_media = true
+  endif
+-%}
+
+<div class="color-{{ section.settings.color_scheme }} gradient">
+  <div class="page-width section-{{ section.id }}-padding">
+    <div class="editorial{% if has_media %} editorial--split{% endif %}{% if section.settings.media_position == 'right' %} editorial--flip{% endif %}">
+      {%- if has_media -%}
+        <div class="editorial__media">
+          {%- if section.settings.image != blank -%}
+            {{
+              section.settings.image
+              | image_url: width: 1200
+              | image_tag: class: 'editorial__img', loading: 'lazy',
+                           alt: section.settings.image_alt | default: section.settings.heading
+            }}
+          {%- else -%}
+            <img
+              class="editorial__img"
+              src="{{ section.settings.image_url }}"
+              alt="{{ section.settings.image_alt | default: section.settings.heading | escape }}"
+              loading="lazy"
+            >
+          {%- endif -%}
+        </div>
+      {%- endif -%}
+
+      <div class="editorial__body">
+        {%- if section.settings.eyebrow != blank -%}
+          <p class="editorial__eyebrow">{{ section.settings.eyebrow }}</p>
+        {%- endif -%}
+        {%- if section.settings.heading != blank -%}
+          <h2 class="editorial__heading">{{ section.settings.heading }}</h2>
+        {%- endif -%}
+        {%- if section.settings.text != blank -%}
+          <div class="editorial__text rte">{{ section.settings.text }}</div>
+        {%- endif -%}
+
+        {%- if section.blocks.size > 0 -%}
+          <ul class="editorial__points" role="list">
+            {%- for block in section.blocks -%}
+              <li {{ block.shopify_attributes }}>
+                <span class="editorial__point-title">{{ block.settings.title }}</span>
+                {%- if block.settings.text != blank -%}
+                  <span class="editorial__point-text">{{ block.settings.text }}</span>
+                {%- endif -%}
+              </li>
+            {%- endfor -%}
+          </ul>
+        {%- endif -%}
+
+        {%- if section.settings.button_label != blank -%}
+          <a class="button editorial__button" href="{{ section.settings.button_link | default: '#' }}">
+            {{ section.settings.button_label }}
+          </a>
+        {%- endif -%}
+      </div>
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Editorial split",
+  "tag": "section",
+  "class": "section",
+  "max_blocks": 4,
+  "settings": [
+    { "type": "image_picker", "id": "image", "label": "Image" },
+    { "type": "text", "id": "image_url", "label": "Image URL", "info": "Used only if no image is picked above." },
+    { "type": "text", "id": "image_alt", "label": "Image alt text" },
+    {
+      "type": "select", "id": "media_position", "label": "Image position", "default": "left",
+      "options": [ { "value": "left", "label": "Left" }, { "value": "right", "label": "Right" } ]
+    },
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow" },
+    { "type": "text", "id": "heading", "label": "Heading" },
+    { "type": "richtext", "id": "text", "label": "Body" },
+    { "type": "text", "id": "button_label", "label": "Button label" },
+    { "type": "url", "id": "button_link", "label": "Button link" },
+    { "type": "color_scheme", "id": "color_scheme", "label": "Color scheme", "default": "scheme-1" },
+    { "type": "header", "content": "Padding" },
+    { "type": "range", "id": "padding_top", "min": 0, "max": 160, "step": 4, "unit": "px", "label": "Top", "default": 88 },
+    { "type": "range", "id": "padding_bottom", "min": 0, "max": 160, "step": 4, "unit": "px", "label": "Bottom", "default": 88 }
+  ],
+  "blocks": [
+    { "type": "point", "name": "Point", "settings": [
+      { "type": "text", "id": "title", "label": "Title" },
+      { "type": "text", "id": "text", "label": "Text" } ] }
+  ],
+  "presets": [{ "name": "Editorial split" }]
+}
+{% endschema %}

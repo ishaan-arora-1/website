@@ -1,0 +1,28 @@
+{%- comment -%}
+  The arch every murti on the homepage sits inside.
+
+  Drawn rather than photographed, for two reasons: the client has no mandir
+  photography yet, and a real arch photo behind a cut-out murti would fight
+  the white product backgrounds we just spent so long getting clean.
+
+  The shape is a shallow ogee with a point at the apex — a temple niche, not a
+  Roman arch. Emitted once per page into a hidden <svg>; every niche clips its
+  image with clip-path: url(#torana-clip), which is resolution independent and
+  costs nothing. clipPathUnits="objectBoundingBox" lets one path serve every
+  niche whatever its size.
+{%- endcomment -%}
+
+{%- unless torana_defined -%}
+  {%- assign torana_defined = true -%}
+  <svg width="0" height="0" aria-hidden="true" focusable="false" class="torana-defs">
+    <defs>
+      <clipPath id="torana-clip" clipPathUnits="objectBoundingBox">
+        <path d="M0,1 L0,0.46
+                 C0,0.23 0.13,0.075 0.37,0.018
+                 L0.5,0 L0.63,0.018
+                 C0.87,0.075 1,0.23 1,0.46
+                 L1,1 Z" />
+      </clipPath>
+    </defs>
+  </svg>
+{%- endunless -%}

@@ -1,0 +1,162 @@
+{{ 'custom.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'custom.js' | asset_url }}" defer="defer"></script>
+
+{%- style -%}
+  .section-{{ section.id }}-padding {
+    padding-top: {{ section.settings.padding_top | times: 0.75 | round: 0 }}px;
+    padding-bottom: {{ section.settings.padding_bottom | times: 0.75 | round: 0 }}px;
+  }
+
+  @media screen and (min-width: 750px) {
+    .section-{{ section.id }}-padding {
+      padding-top: {{ section.settings.padding_top }}px;
+      padding-bottom: {{ section.settings.padding_bottom }}px;
+    }
+  }
+{%- endstyle -%}
+
+{%- assign current_variant = product.selected_or_first_available_variant | default: product.variants.first -%}
+
+<div class="color-{{ section.settings.color_scheme }} gradient">
+  <div class="page-width page-width--narrow section-{{ section.id }}-padding murti-details">
+    <div>
+      <h2 class="h4">Material &amp; specifications</h2>
+      <table class="murti-details__spec-table">
+        <tbody>
+          {%- if product.metafields.custom.material != blank -%}
+            <tr><th scope="row">Material</th><td>{{ product.metafields.custom.material }}</td></tr>
+          {%- endif -%}
+          {%- if product.metafields.custom.finish != blank -%}
+            <tr><th scope="row">Finish</th><td>{{ product.metafields.custom.finish }}</td></tr>
+          {%- endif -%}
+          {%- if current_variant.weight and current_variant.weight > 0 -%}
+            <tr><th scope="row">Weight</th><td>{{ current_variant.weight | weight_with_unit }}</td></tr>
+          {%- endif -%}
+          {%- if product.metafields.custom.dimensions_cm != blank -%}
+            <tr><th scope="row">Dimensions (H &times; W &times; D)</th><td>{{ product.metafields.custom.dimensions_cm }} cm</td></tr>
+          {%- endif -%}
+          {%- assign origin_city = product.metafields.custom.origin_city | default: settings.meta_city -%}
+          {%- if origin_city != blank -%}
+            <tr><th scope="row">Handcrafted in</th><td>{{ origin_city }}</td></tr>
+          {%- endif -%}
+        </tbody>
+      </table>
+      <p style="font-size: 1.3rem; opacity: 0.75; margin-top: 0.8rem;">
+        Weight and dimensions are used to calculate accurate domestic and international shipping rates at checkout.
+      </p>
+    </div>
+
+    {%- if product.metafields.custom.size_chart_json != blank -%}
+      <div>
+        <h2 class="h4">Size chart</h2>
+        <table class="murti-details__size-chart">
+          <caption>Approximate dimensions per size — actual pieces are hand-carved and may vary slightly.</caption>
+          <thead>
+            <tr>
+              <th>Size</th>
+              <th>Height (cm)</th>
+              <th>Approx. weight</th>
+            </tr>
+          </thead>
+          <tbody>
+            {%- assign size_rows = product.metafields.custom.size_chart_json -%}
+            {%- for row in size_rows -%}
+              <tr>
+                <td>{{ row.size }}</td>
+                <td>{{ row.height_cm }}</td>
+                <td>{{ row.weight }}</td>
+              </tr>
+            {%- endfor -%}
+          </tbody>
+        </table>
+      </div>
+    {%- elsif product.has_only_default_variant == false -%}
+      <div>
+        <h2 class="h4">Size chart</h2>
+        <table class="murti-details__size-chart">
+          <caption>Select a size above to see its price and availability. Contact us on WhatsApp to confirm exact dimensions before ordering.</caption>
+          <thead>
+            <tr>
+              <th>Size</th>
+              <th>Price</th>
+              <th>Availability</th>
+            </tr>
+          </thead>
+          <tbody>
+            {%- for variant in product.variants -%}
+              <tr>
+                <td>{{ variant.title }}</td>
+                <td>{{ variant.price | money }}</td>
+                <td>{% if variant.available %}In stock{% else %}Made to order{% endif %}</td>
+              </tr>
+            {%- endfor -%}
+          </tbody>
+        </table>
+      </div>
+    {%- endif -%}
+
+    {%- comment -%}
+      Requirement 3.2: the shipping cost calculator and the estimated delivery
+      timeline must both be visible on the product page, not only in the cart.
+    {%- endcomment -%}
+    {%- if section.settings.show_shipping_estimator -%}
+      <div>
+        <h2 class="h4">Shipping &amp; delivery</h2>
+        {%- render 'shipping-estimator', uid: section.id -%}
+      </div>
+    {%- endif -%}
+
+    <div>
+      {%- render 'international-disclaimer' -%}
+    </div>
+
+    <div class="murti-details__actions">
+      {%- if settings.whatsapp_number != blank -%}
+        <a
+          class="button button--secondary murti-details__whatsapp-cta"
+          href="https://wa.me/{{ settings.whatsapp_number }}?text={{ 'I need help with ' | append: product.title | url_encode }}"
+          target="_blank"
+          rel="noopener"
+        >
+          {{ 'icon-chat-bubble.svg' | inline_asset_content }}
+          Ask about this piece on WhatsApp
+        </a>
+      {%- endif -%}
+      <button
+        type="button"
+        class="button button--tertiary"
+        data-wishlist-toggle
+        data-product-handle="{{ product.handle }}"
+        data-label-default="Add to wishlist"
+        data-label-saved="Saved to wishlist"
+      >
+        Add to wishlist
+      </button>
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Murti material & specs",
+  "tag": "section",
+  "class": "section",
+  "enabled_on": {
+    "templates": ["product"]
+  },
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "show_shipping_estimator",
+      "label": "Show shipping estimator and delivery timeline",
+      "info": "Delivery windows are set in Theme settings → Brand & business info.",
+      "default": true
+    },
+    { "type": "color_scheme", "id": "color_scheme", "label": "Color scheme", "default": "scheme-1" },
+    { "type": "header", "content": "Padding" },
+    { "type": "range", "id": "padding_top", "min": 0, "max": 100, "step": 4, "unit": "px", "label": "Top", "default": 28 },
+    { "type": "range", "id": "padding_bottom", "min": 0, "max": 100, "step": 4, "unit": "px", "label": "Bottom", "default": 36 }
+  ],
+  "presets": [{ "name": "Murti material & specs" }]
+}
+{% endschema %}

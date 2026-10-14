@@ -1,5 +1,11 @@
-<div class="shipping-estimator">
-  <strong>International buyer notice</strong>
-  <p class="muted">{{ settings.default_international_note }}</p>
-  <p class="muted">Prices are shown in your local currency using Shopify Markets wherever available.</p>
+{%- comment -%}
+  Customs/import duty disclaimer. Accepts a `context` param so callers can
+  scope the copy slightly (product page vs. cart) without duplicating markup.
+{%- endcomment -%}
+<div class="murti-details__note">
+  {{ 'icon-info.svg' | inline_asset_content }}
+  <p>
+    {{ settings.default_international_note | default: "Import duties and taxes are the buyer's responsibility as per destination country regulations." }}
+    {%- if context == 'cart' %} International orders may be subject to customs inspection and local duties collected on delivery.{% endif -%}
+  </p>
 </div>

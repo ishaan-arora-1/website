@@ -1,52 +1,174 @@
-<section class="section">
-  <div class="container">
-    <h1>{{ section.settings.heading }}</h1>
-    <p class="muted">{{ section.settings.copy }}</p>
+{{ 'section-contact-form.css' | asset_url | stylesheet_tag }}
+{{ 'custom.css' | asset_url | stylesheet_tag }}
 
-    <form method="post" action="/contact#custom-order" accept-charset="UTF-8" enctype="multipart/form-data" class="card" style="padding:1rem;">
-      <input type="hidden" name="form_type" value="contact">
-      <input type="hidden" name="utf8" value="✓">
-      <input type="hidden" name="contact[subject]" value="Custom Marble Murti Request">
+{%- style -%}
+  .section-{{ section.id }}-padding {
+    padding-top: {{ section.settings.padding_top | times: 0.75 | round: 0 }}px;
+    padding-bottom: {{ section.settings.padding_bottom | times: 0.75 | round: 0 }}px;
+  }
 
-      <input class="field" type="text" name="contact[name]" placeholder="Full name" required>
-      <input class="field" type="email" name="contact[email]" placeholder="Email" required>
-      <input class="field" type="tel" name="contact[phone]" placeholder="Phone / WhatsApp">
-      <input class="field" type="text" name="contact[deity]" placeholder="Deity (Ganesh Ji, Radha Krishna, Shiv Ji...)" required>
-      <input class="field" type="text" name="contact[size]" placeholder="Preferred size (inches / cm)" required>
-      <input class="field" type="text" name="contact[material]" placeholder="Material (white marble, black marble, etc.)" required>
-      <input class="field" type="text" name="contact[colour]" placeholder="Colour/finish preference">
-      <input class="field" type="text" name="contact[base_type]" placeholder="Base type">
-      <input class="field" type="text" name="contact[budget]" placeholder="Budget range (INR/USD)">
-      <input class="field" type="text" name="contact[timeline]" placeholder="Expected timeline">
-      <label for="ref-upload">Reference image upload (manual follow-up if files are blocked by Shopify contact form)</label>
-      <input class="field" id="ref-upload" type="file" name="contact[reference_image]">
-      <textarea class="field" name="contact[body]" rows="6" placeholder="Special instructions"></textarea>
-      <button class="btn" type="submit">Submit custom order request</button>
-    </form>
+  @media screen and (min-width: 750px) {
+    .section-{{ section.id }}-padding {
+      padding-top: {{ section.settings.padding_top }}px;
+      padding-bottom: {{ section.settings.padding_bottom }}px;
+    }
+  }
+{%- endstyle -%}
 
-    <div class="shipping-estimator">
-      <h3>Commission process</h3>
-      <ol>
-        <li>Submit intake form</li>
-        <li>Team review and quote in 24-48 hours</li>
-        <li>50% advance via Razorpay/PayPal/bank transfer</li>
-        <li>Production starts (2-8 weeks based on complexity)</li>
-        <li>Progress photos shared</li>
-        <li>Customer approval before finishing</li>
-        <li>Balance payment</li>
-        <li>Shipment and tracking details shared</li>
-      </ol>
-    </div>
-    {% render 'payment-methods' %}
+<div class="color-{{ section.settings.color_scheme }} gradient">
+  <div class="contact page-width page-width--narrow section-{{ section.id }}-padding">
+    {%- if section.settings.heading != blank -%}
+      <h2 class="title title-wrapper--no-top-margin inline-richtext {{ section.settings.heading_size }}">
+        {{ section.settings.heading }}
+      </h2>
+    {%- endif -%}
+    {%- if section.settings.subheading != blank -%}
+      <p>{{ section.settings.subheading }}</p>
+    {%- endif -%}
+
+    {%- form 'contact', id: 'CustomOrderForm', class: 'isolate' -%}
+      <input type="hidden" name="contact[Form type]" value="Custom order request">
+      {%- if form.posted_successfully? -%}
+        <h2 class="form-status form-status-list form__message" tabindex="-1" autofocus>
+          {{- 'icon-success.svg' | inline_asset_content -}}
+          Thank you — we've received your request and will send a quote within 24-48 hours.
+        </h2>
+      {%- elsif form.errors -%}
+        <div class="form__message">
+          <h2 class="form-status caption-large text-body" role="alert" tabindex="-1" autofocus>
+            {{- 'icon-error.svg' | inline_asset_content -}}
+            Please correct the errors below
+          </h2>
+        </div>
+      {%- endif -%}
+
+      <div class="custom-order-form__field-group custom-order-form__field-group--2col">
+        <div class="field">
+          <input class="field__input" type="text" id="CustomOrderForm-name" name="contact[Name]" placeholder="Full name" required>
+          <label class="field__label" for="CustomOrderForm-name">Full name <span aria-hidden="true">*</span></label>
+        </div>
+        <div class="field field--with-error">
+          <input class="field__input" type="email" id="CustomOrderForm-email" name="contact[email]" placeholder="Email" required aria-required="true">
+          <label class="field__label" for="CustomOrderForm-email">Email <span aria-hidden="true">*</span></label>
+        </div>
+      </div>
+
+      <div class="custom-order-form__field-group custom-order-form__field-group--2col">
+        <div class="field">
+          <input class="field__input" type="tel" id="CustomOrderForm-phone" name="contact[Phone / WhatsApp]" placeholder="Phone or WhatsApp number">
+          <label class="field__label" for="CustomOrderForm-phone">Phone / WhatsApp number</label>
+        </div>
+        <div class="field">
+          <input class="field__input" type="text" id="CustomOrderForm-deity" name="contact[Deity / design]" placeholder="e.g. Ganesh Ji, Radha Krishna" required>
+          <label class="field__label" for="CustomOrderForm-deity">Deity / design <span aria-hidden="true">*</span></label>
+        </div>
+      </div>
+
+      <div class="custom-order-form__field-group custom-order-form__field-group--2col">
+        <div class="field">
+          <input class="field__input" type="text" id="CustomOrderForm-size" name="contact[Size (inches/cm)]" placeholder="e.g. 24 inches">
+          <label class="field__label" for="CustomOrderForm-size">Preferred size</label>
+        </div>
+        <div class="field">
+          <select class="field__input select__select" id="CustomOrderForm-material" name="contact[Material]">
+            <option value="White Makrana marble">White Makrana marble</option>
+            <option value="Green marble">Green marble</option>
+            <option value="Black marble">Black marble</option>
+            <option value="Not sure — need guidance">Not sure — need guidance</option>
+          </select>
+          <label class="field__label" for="CustomOrderForm-material">Material</label>
+        </div>
+      </div>
+
+      <div class="custom-order-form__field-group custom-order-form__field-group--2col">
+        <div class="field">
+          <input class="field__input" type="text" id="CustomOrderForm-colour" name="contact[Colour / finish]" placeholder="e.g. natural, painted, antique gold">
+          <label class="field__label" for="CustomOrderForm-colour">Colour / finish</label>
+        </div>
+        <div class="field">
+          <input class="field__input" type="text" id="CustomOrderForm-base" name="contact[Base style]" placeholder="e.g. plain, carved lotus base">
+          <label class="field__label" for="CustomOrderForm-base">Base style</label>
+        </div>
+      </div>
+
+      <div class="custom-order-form__field-group custom-order-form__field-group--2col">
+        <div class="field">
+          <select class="field__input select__select" id="CustomOrderForm-budget" name="contact[Budget range]">
+            <option value="Under ₹15,000">Under ₹15,000</option>
+            <option value="₹15,000 - ₹40,000">₹15,000 - ₹40,000</option>
+            <option value="₹40,000 - ₹1,00,000">₹40,000 - ₹1,00,000</option>
+            <option value="Above ₹1,00,000">Above ₹1,00,000</option>
+          </select>
+          <label class="field__label" for="CustomOrderForm-budget">Budget range</label>
+        </div>
+        <div class="field">
+          <select class="field__input select__select" id="CustomOrderForm-timeline" name="contact[Timeline needed]">
+            <option value="Flexible">Flexible</option>
+            <option value="Within 1 month">Within 1 month</option>
+            <option value="Within 3 months">Within 3 months</option>
+            <option value="For a specific festival / date">For a specific festival / date</option>
+          </select>
+          <label class="field__label" for="CustomOrderForm-timeline">Timeline needed</label>
+        </div>
+      </div>
+
+      <div class="field">
+        <input
+          class="field__input"
+          type="file"
+          id="CustomOrderForm-reference"
+          name="contact[Reference image]"
+          accept="image/*"
+        >
+        <label class="field__label" for="CustomOrderForm-reference">Reference photo (optional)</label>
+        <p class="custom-order-form__file-note">
+          Shopify's built-in contact form can't guarantee delivery of attached files. Please also send your reference
+          photo{% if settings.whatsapp_number != blank %} on <a href="https://wa.me/{{ settings.whatsapp_number }}" target="_blank" rel="noopener">WhatsApp</a>{% endif %}
+          {% if settings.business_email != blank %}or by replying to your confirmation email to {{ settings.business_email }}{% endif %}
+          so we definitely receive it.
+        </p>
+      </div>
+
+      <div class="field">
+        <textarea
+          rows="6"
+          id="CustomOrderForm-notes"
+          class="text-area field__input"
+          name="contact[Special instructions]"
+          placeholder="Any other details — inscriptions, delivery date, installation requirements, etc."
+        >{{- form.body -}}</textarea>
+        <label class="form__label field__label" for="CustomOrderForm-notes">Special instructions</label>
+      </div>
+
+      <div class="contact__button">
+        <button type="submit" class="button">Submit custom order request</button>
+      </div>
+    {%- endform -%}
   </div>
-</section>
+</div>
 
 {% schema %}
 {
   "name": "Custom order form",
+  "tag": "section",
+  "class": "section",
   "settings": [
-    { "type": "text", "id": "heading", "label": "Heading", "default": "Commission a custom marble murti" },
-    { "type": "textarea", "id": "copy", "label": "Intro copy", "default": "Share your requirement and our team will send a detailed quote in 24-48 hours." }
+    { "type": "inline_richtext", "id": "heading", "label": "Heading", "default": "Request a custom murti" },
+    { "type": "textarea", "id": "subheading", "label": "Subheading", "default": "Fill in as much detail as you can — we'll follow up with a quote within 24-48 hours." },
+    {
+      "type": "select",
+      "id": "heading_size",
+      "label": "Heading size",
+      "options": [
+        { "value": "h2", "label": "Medium" },
+        { "value": "h1", "label": "Large" }
+      ],
+      "default": "h1"
+    },
+    { "type": "color_scheme", "id": "color_scheme", "label": "Color scheme", "default": "scheme-1" },
+    { "type": "header", "content": "Padding" },
+    { "type": "range", "id": "padding_top", "min": 0, "max": 100, "step": 4, "unit": "px", "label": "Top", "default": 36 },
+    { "type": "range", "id": "padding_bottom", "min": 0, "max": 100, "step": 4, "unit": "px", "label": "Bottom", "default": 36 }
   ],
   "presets": [{ "name": "Custom order form" }]
 }

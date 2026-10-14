@@ -1,55 +1,398 @@
 {
   "sections": {
-    "hero": {
-      "type": "hero-banner",
+    "hero_video": {
+      "type": "hero-video",
+      "blocks": {
+        "eyebrow": {
+          "type": "eyebrow",
+          "settings": {
+            "text": "Jaipur · Hand-carved marble"
+          }
+        },
+        "heading": {
+          "type": "heading",
+          "settings": {
+            "heading": "Marble murtis, carved by hand in Jaipur"
+          }
+        },
+        "text": {
+          "type": "text",
+          "settings": {
+            "text": "White and black marble deity statues, finished in gold and silver work — and commissioned pieces made to your size, finish and design."
+          }
+        },
+        "buttons": {
+          "type": "buttons",
+          "settings": {
+            "button_label_1": "Shop all murtis",
+            "button_link_1": "shopify://collections/all-murtis",
+            "button_label_2": "Commission a custom murti",
+            "button_link_2": "shopify://pages/custom-order"
+          }
+        }
+      },
+      "block_order": [
+        "eyebrow",
+        "heading",
+        "text",
+        "buttons"
+      ],
       "settings": {
-        "kicker": "Jaipur heritage craftsmanship",
-        "heading": "Handcrafted Marble Murtis and Custom Statues",
-        "subheading": "Shop deity collections and commission one-of-a-kind statues with secure domestic and international delivery.",
-        "primary_label": "Shop all products",
-        "primary_link": "/collections/all",
-        "secondary_label": "Start custom order",
-        "secondary_link": "/pages/custom-order"
+        "overlay_opacity": 60,
+        "content_alignment": "left",
+        "height_desktop": 100,
+        "height_mobile": 100,
+        "color_scheme": "scheme-4",
+        "video_mp4_url": "https://cdn.shopify.com/videos/c/vp/bf5154544da948ad9e3c18a49a501f43/bf5154544da948ad9e3c18a49a501f43.HD-720p-2.1Mbps-92286028.mp4",
+        "video_mp4_url_sd": "https://cdn.shopify.com/videos/c/vp/bf5154544da948ad9e3c18a49a501f43/bf5154544da948ad9e3c18a49a501f43.SD-480p-1.0Mbps-92286028.mp4",
+        "poster_url": "https://cdn.shopify.com/s/files/1/0768/4669/4572/files/preview_images/bf5154544da948ad9e3c18a49a501f43.thumbnail.0000000000.jpg?v=1787345478"
       }
     },
-    "featured_categories": {
-      "type": "featured-categories",
+    "verse": {
+      "type": "verse-band",
+      "settings": {
+        "mark": "ॐ",
+        "verse": "त्वमेव माता च पिता त्वमेव",
+        "verse_lang": "sa",
+        "translation": "You alone are mother, and you alone are father.",
+        "attribution": "A murti is not an ornament. It is a presence you make room for — which is why every one of ours is carved by hand, never cast.",
+        "color_scheme": "scheme-3",
+        "padding_top": 104,
+        "padding_bottom": 104
+      }
+    },
+    "makrana": {
+      "type": "editorial-split",
       "blocks": {
-        "cat_1": { "type": "category", "settings": { "title": "Ganesh Ji", "copy": "Marble Ganesh idols for homes and gifting.", "link": "/collections/ganesh-ji" } },
-        "cat_2": { "type": "category", "settings": { "title": "Radha Krishna", "copy": "Elegant couple statues with ornate detailing.", "link": "/collections/radha-krishna" } },
-        "cat_3": { "type": "category", "settings": { "title": "Shiv Ji", "copy": "Shiv family and meditative forms in marble.", "link": "/collections/shiv-ji" } },
-        "cat_4": { "type": "category", "settings": { "title": "Hanuman Ji", "copy": "Devotional and temple-grade Hanuman idols.", "link": "/collections/hanuman-ji" } }
+        "p1": {
+          "type": "point",
+          "settings": {
+            "title": "Single-block carving",
+            "text": "Each murti is cut from one piece. No joins, no resin filler, no casting."
+          }
+        },
+        "p2": {
+          "type": "point",
+          "settings": {
+            "title": "Hand-finished detail",
+            "text": "Jewellery, drapery and features are worked by hand after the form is carved."
+          }
+        },
+        "p3": {
+          "type": "point",
+          "settings": {
+            "title": "Gold and silver work",
+            "text": "Applied by specialist artisans, piece by piece."
+          }
+        }
       },
-      "block_order": ["cat_1", "cat_2", "cat_3", "cat_4"],
-      "settings": {}
+      "block_order": [
+        "p1",
+        "p2",
+        "p3"
+      ],
+      "settings": {
+        "image_url": "https://cdn.shopify.com/s/files/1/0768/4669/4572/files/swaminarayan_jeweled_03_zoom_in.jpg?v=1791973097",
+        "image_alt": "Close view of gold work on a white marble Swaminarayan murti",
+        "media_position": "left",
+        "eyebrow": "The material",
+        "heading": "Makrana marble, worked the way it has been for centuries",
+        "text": "<p>Makrana is the marble Rajasthan is known for — dense, fine-grained, and bright enough that carved detail holds its edge instead of softening. It is the stone the Taj Mahal was built from.</p><p>It is also unforgiving. A single deep cut in the wrong place and the block is finished. That is why the work is slow, and why it is still done by hand.</p>",
+        "button_label": "See the process",
+        "button_link": "shopify://pages/craftsmanship",
+        "color_scheme": "scheme-1",
+        "padding_top": 96,
+        "padding_bottom": 96
+      }
     },
-    "bestsellers": {
-      "type": "bestsellers",
-      "settings": { "collection": "all", "limit": 4 }
-    },
-    "trust": {
+    "trust_badges": {
       "type": "trust-badges",
       "blocks": {
-        "b1": { "type": "badge", "settings": { "title": "Razorpay + PayPal ready", "copy": "Built for Indian and international payments." } },
-        "b2": { "type": "badge", "settings": { "title": "Fragile-safe packaging", "copy": "Crated and foam-packed before dispatch." } },
-        "b3": { "type": "badge", "settings": { "title": "Custom commissions", "copy": "Intake to production with progress updates." } },
-        "b4": { "type": "badge", "settings": { "title": "Multi-currency", "copy": "INR, USD, GBP, AED, CAD via Markets." } }
+        "b1": {
+          "type": "badge",
+          "settings": {
+            "icon": "icon-clipboard",
+            "title": "Carved to order",
+            "text": "Tell us the deity, size, marble and finish — we carve it for you."
+          }
+        },
+        "b2": {
+          "type": "badge",
+          "settings": {
+            "icon": "icon-box",
+            "title": "Crated and foam-packed",
+            "text": "Every murti is crated before dispatch. Marble travels once — it has to travel right."
+          }
+        },
+        "b3": {
+          "type": "badge",
+          "settings": {
+            "icon": "icon-check-mark",
+            "title": "Makrana marble",
+            "text": "Cut from single blocks, hand-finished — no resin, no casting."
+          }
+        },
+        "b4": {
+          "type": "badge",
+          "settings": {
+            "icon": "icon-lock",
+            "title": "Secure checkout",
+            "text": "UPI, cards and net banking through Razorpay; PayPal for overseas orders."
+          }
+        }
       },
-      "block_order": ["b1", "b2", "b3", "b4"],
-      "settings": {}
+      "block_order": [
+        "b1",
+        "b2",
+        "b3",
+        "b4"
+      ],
+      "settings": {
+        "heading": "Why buy from us",
+        "heading_size": "h1",
+        "color_scheme": "scheme-1",
+        "padding_top": 56,
+        "padding_bottom": 56
+      }
     },
-    "testimonials": {
-      "type": "testimonials-grid",
-      "settings": {}
+    "craftsmanship_teaser": {
+      "type": "craftsmanship-process",
+      "settings": {
+        "heading": "From marble block to finished murti",
+        "heading_size": "h1",
+        "color_scheme": "scheme-2",
+        "padding_top": 64,
+        "padding_bottom": 64
+      },
+      "blocks": {
+        "s1": {
+          "type": "step",
+          "settings": {
+            "title": "Sourcing the marble",
+            "text": "<p>We select raw marble blocks from trusted Rajasthan quarries, chosen for grain, colour, and structural integrity.</p>"
+          }
+        },
+        "s2": {
+          "type": "step",
+          "settings": {
+            "title": "Roughing out the form",
+            "text": "<p>Skilled karigars block out the basic form of the deity by hand, working from the client's chosen design.</p>"
+          }
+        },
+        "s3": {
+          "type": "step",
+          "settings": {
+            "title": "Detailed hand carving",
+            "text": "<p>Facial features, jewellery, and drapery are carved over several days of fine detail work.</p>"
+          }
+        },
+        "s4": {
+          "type": "step",
+          "settings": {
+            "title": "Polishing and finishing",
+            "text": "<p>Each murti is hand-polished, and painted or antique-finished per the customer's preference.</p>"
+          }
+        },
+        "s5": {
+          "type": "step",
+          "settings": {
+            "title": "Quality check and packing",
+            "text": "<p>Every piece is inspected, then crated and foam-packed for safe domestic or international transit.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "s1",
+        "s2",
+        "s3",
+        "s4",
+        "s5"
+      ]
     },
-    "instagram": {
-      "type": "instagram-feed",
-      "settings": {}
+    "commission": {
+      "type": "editorial-split",
+      "blocks": {
+        "c1": {
+          "type": "point",
+          "settings": {
+            "title": "Tell us what you want",
+            "text": "Deity, size, marble, finish and base — a reference photo helps."
+          }
+        },
+        "c2": {
+          "type": "point",
+          "settings": {
+            "title": "We quote in 24–48 hours",
+            "text": "With a realistic timeline before anything is committed."
+          }
+        },
+        "c3": {
+          "type": "point",
+          "settings": {
+            "title": "You see it take shape",
+            "text": "Progress photographs while the piece is being carved."
+          }
+        }
+      },
+      "block_order": [
+        "c1",
+        "c2",
+        "c3"
+      ],
+      "settings": {
+        "image_url": "https://cdn.shopify.com/s/files/1/0768/4669/4572/files/shri_nath_ji_01_front.jpg?v=1791973077",
+        "image_alt": "Black marble Shri Nath Ji murti carved in a single block",
+        "media_position": "right",
+        "eyebrow": "Commissions",
+        "heading": "Have one made for your mandir",
+        "text": "<p>Most of what leaves the workshop was made for someone specific — a particular height for a particular niche, a finish chosen to sit with the room, a deity not held in stock.</p><p>If you cannot find what you are looking for on this page, that is usually the reason to commission it rather than settle.</p>",
+        "button_label": "Start a commission",
+        "button_link": "shopify://pages/custom-order",
+        "color_scheme": "scheme-2",
+        "padding_top": 96,
+        "padding_bottom": 96
+      }
     },
-    "blog": {
-      "type": "blog-list",
-      "settings": {}
+    "newsletter": {
+      "type": "newsletter",
+      "settings": {
+        "color_scheme": "scheme-4",
+        "full_width": true,
+        "padding_top": 48,
+        "padding_bottom": 48
+      },
+      "blocks": {
+        "heading": {
+          "type": "heading",
+          "settings": {
+            "heading": "New pieces, first look",
+            "heading_size": "h1"
+          }
+        },
+        "paragraph": {
+          "type": "paragraph",
+          "settings": {
+            "paragraph": "Join our list for new arrivals and festival collections. No spam."
+          }
+        },
+        "form": {
+          "type": "email_form"
+        }
+      },
+      "block_order": [
+        "heading",
+        "paragraph",
+        "form"
+      ]
+    },
+    "niche_swaminarayan": {
+      "type": "mandir-niche",
+      "settings": {
+        "product": "swaminarayan-akshar-purushottam-murti",
+        "eyebrow": "In the shrine",
+        "heading": "Swaminarayan Bhagwan",
+        "body": "<p>Standing in abhaya mudra, the hand raised in reassurance. Carved from a single block of white marble and finished with gold work across the turban, the kanthi and the borders of the dhoti.</p>",
+        "detail": "8 to 27 inches · white marble · plain or jewelled finish",
+        "link_label": "View this murti",
+        "image_position": "left",
+        "color_scheme": "scheme-1",
+        "padding_top": 96,
+        "padding_bottom": 96
+      }
+    },
+    "row_devi": {
+      "type": "mandir-row",
+      "blocks": {
+        "m1": {
+          "type": "murti",
+          "settings": {
+            "product": "saraswati-maa-white-marble-murti",
+            "heading": "Saraswati Ji Murti",
+            "caption": "Seated on the lotus, with the veena"
+          }
+        },
+        "m2": {
+          "type": "murti",
+          "settings": {
+            "product": "shiv-parivar-white-marble-murti",
+            "heading": "Shiv Parivar Murti",
+            "caption": "Shiva, Parvati, Ganesh Ji and Kartikeya"
+          }
+        }
+      },
+      "block_order": [
+        "m1",
+        "m2"
+      ],
+      "settings": {
+        "ornament": "✦",
+        "heading": "For the household shrine",
+        "intro": "Two pieces families most often ask us to carve first.",
+        "color_scheme": "scheme-2",
+        "padding_top": 96,
+        "padding_bottom": 96
+      }
+    },
+    "niche_ram_darbar": {
+      "type": "mandir-niche",
+      "settings": {
+        "product": "ram-darbar-murti",
+        "eyebrow": "The full darbar",
+        "heading": "Ram Darbar",
+        "body": "<p>Shri Ram with Mata Sita and Lakshman Ji, and Hanuman Ji kneeling before them. Carved as a set, so the four figures sit in proportion to one another rather than being assembled from separate pieces.</p>",
+        "detail": "A four-piece set · sized to your mandir",
+        "link_label": "View this murti",
+        "image_position": "right",
+        "color_scheme": "scheme-1",
+        "padding_top": 96,
+        "padding_bottom": 96
+      }
+    },
+    "row_vishnu_jain": {
+      "type": "mandir-row",
+      "blocks": {
+        "m1": {
+          "type": "murti",
+          "settings": {
+            "product": "bhagwan-vishnu-ji-murti",
+            "heading": "Bhagwan Vishnu Ji Murti",
+            "caption": "Shankh, chakra, gada and padma"
+          }
+        },
+        "m2": {
+          "type": "murti",
+          "settings": {
+            "product": "mahaveer-parshvanath-bhagwan-murti",
+            "heading": "Parshvanath Bhagwan Murti",
+            "caption": "In padmasana, beneath the serpent hood"
+          }
+        }
+      },
+      "block_order": [
+        "m1",
+        "m2"
+      ],
+      "settings": {
+        "ornament": "✦",
+        "heading": "Carved to the iconography",
+        "intro": "Every attribute in its correct hand. We carve from the shastra, not from a photograph.",
+        "color_scheme": "scheme-2",
+        "padding_top": 96,
+        "padding_bottom": 96
+      }
     }
   },
-  "order": ["hero", "featured_categories", "bestsellers", "trust", "testimonials", "instagram", "blog"]
+  "order": [
+    "hero_video",
+    "verse",
+    "niche_swaminarayan",
+    "row_devi",
+    "makrana",
+    "niche_ram_darbar",
+    "craftsmanship_teaser",
+    "row_vishnu_jain",
+    "trust_badges",
+    "commission",
+    "newsletter"
+  ]
 }

@@ -1,21 +1,61 @@
-{% if settings.enable_email_capture %}
-  <aside class="email-popup" data-email-popup>
-    <button type="button" class="btn secondary" data-email-popup-close>Close</button>
-    <h3>Get festival updates and offers</h3>
-    <p class="muted">Join our list for new arrivals, custom-order slots, and seasonal offers.</p>
-    <form method="post" action="/contact#newsletter" accept-charset="UTF-8">
-      <input type="hidden" name="form_type" value="customer">
-      <input type="hidden" name="utf8" value="✓">
-      <input type="email" class="field" name="contact[email]" placeholder="Email address" required>
-      <button class="btn" type="submit">Subscribe</button>
-    </form>
-    <p class="muted">Welcome flow + abandoned cart automation can be connected to Klaviyo/Mailchimp later.</p>
-  </aside>
-{% endif %}
+{{ 'custom.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'custom.js' | asset_url }}" defer="defer"></script>
+
+{%- if settings.enable_email_capture -%}
+  {%- comment -%}
+    `form.posted_successfully?` is only in scope *inside* a {% form %} block —
+    testing it out here always evaluated to false, so the popup used to
+    reappear immediately after a successful signup. The success state is now
+    marked from inside the form and read by assets/custom.js.
+  {%- endcomment -%}
+  <div
+    data-email-popup
+    data-delay-ms="{{ section.settings.delay_seconds | times: 1000 }}"
+  >
+    <div class="email-popup__overlay" data-email-popup-overlay></div>
+    <div class="email-popup__modal" data-email-popup-modal role="dialog" aria-modal="true" aria-label="{{ section.settings.heading }}">
+      <button type="button" class="email-popup__close" data-email-popup-close aria-label="Close">
+        {{ 'icon-close.svg' | inline_asset_content }}
+      </button>
+      <h2 class="h4">{{ section.settings.heading }}</h2>
+      <p>{{ section.settings.subheading }}</p>
+      {%- form 'customer', class: 'email-popup__form' -%}
+        <input type="hidden" name="contact[tags]" value="newsletter">
+        <div class="field">
+          <input
+            type="email"
+            class="field__input"
+            name="contact[email]"
+            id="EmailPopup-email"
+            placeholder="Email address"
+            required
+          >
+          <label class="field__label" for="EmailPopup-email">Email address</label>
+        </div>
+        <button type="submit" class="button" style="margin-top: 1.2rem; width: 100%;">
+          {{ section.settings.button_label }}
+        </button>
+        {%- if form.posted_successfully? -%}
+          <span data-email-popup-posted hidden></span>
+          <p style="margin-top: 1rem;" role="status">Thanks — you're on the list!</p>
+        {%- elsif form.errors -%}
+          <p style="margin-top: 1rem;" role="alert">
+            {{ form.errors.translated_fields.email | capitalize }} {{ form.errors.messages.email }}
+          </p>
+        {%- endif -%}
+      {%- endform -%}
+    </div>
+  </div>
+{%- endif -%}
 
 {% schema %}
 {
   "name": "Email capture popup",
-  "settings": []
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Get 5% off your first order" },
+    { "type": "textarea", "id": "subheading", "label": "Subheading", "default": "Join our list for new arrivals, festival collections, and offers." },
+    { "type": "text", "id": "button_label", "label": "Button label", "default": "Subscribe" },
+    { "type": "range", "id": "delay_seconds", "min": 0, "max": 30, "step": 1, "unit": "s", "label": "Delay before showing", "default": 4 }
+  ]
 }
 {% endschema %}

@@ -1,0 +1,261 @@
+{{ 'custom.css' | asset_url | stylesheet_tag }}
+
+{%- comment -%}
+  Full-bleed video hero.
+
+  Dawn's image-banner takes a still image only, so this is a purpose-built
+  section. The video is edge-to-edge; the copy sits on top over a scrim rather
+  than inside a box.
+
+  Behaviour notes:
+  - `muted` + `playsinline` are both required for autoplay to work on iOS.
+  - `poster` renders immediately so there is never an empty frame while the
+    video loads, and it is what shows if autoplay is refused.
+  - Anyone with prefers-reduced-motion set gets the poster only; the video is
+    never started. A looping background is exactly the kind of motion that
+    setting exists for.
+  - The video is decorative, so it carries no audio track and is hidden from
+    assistive tech.
+{%- endcomment -%}
+
+{%- liquid
+  assign video = section.settings.video
+  assign poster = section.settings.poster_image
+  if poster == blank and video != blank
+    assign poster = video.preview_image
+  endif
+-%}
+
+{%- style -%}
+  #HeroVideo-{{ section.id }} {
+    --hero-min-h: {{ section.settings.height_mobile }}vh;
+    --hero-scrim: {{ section.settings.overlay_opacity | divided_by: 100.0 }};
+  }
+  /* dvh tracks the viewport as mobile browser chrome hides/shows, so 100 really
+     is one screen. vh above stays as the fallback. */
+  @supports (height: 100dvh) {
+    #HeroVideo-{{ section.id }} {
+      --hero-min-h: {{ section.settings.height_mobile }}dvh;
+    }
+  }
+  @media screen and (min-width: 750px) {
+    #HeroVideo-{{ section.id }} {
+      --hero-min-h: {{ section.settings.height_desktop }}vh;
+    }
+    @supports (height: 100dvh) {
+      #HeroVideo-{{ section.id }} {
+        --hero-min-h: {{ section.settings.height_desktop }}dvh;
+      }
+    }
+  }
+{%- endstyle -%}
+
+<div
+  id="HeroVideo-{{ section.id }}"
+  class="hero-video color-{{ section.settings.color_scheme }}"
+>
+  <div class="hero-video__media" aria-hidden="true">
+    {%- if video != blank or section.settings.video_mp4_url != blank -%}
+      <video
+        class="hero-video__el"
+        autoplay
+        muted
+        loop
+        playsinline
+        webkit-playsinline
+        disablepictureinpicture
+        disableremoteplayback
+        preload="auto"
+        tabindex="-1"
+        {%- if poster != blank -%}
+          poster="{{ poster | image_url: width: 1600 }}"
+        {%- elsif section.settings.poster_url != blank -%}
+          poster="{{ section.settings.poster_url }}"
+        {%- endif -%}
+      >
+        {%- if video != blank -%}
+          {%- for source in video.sources -%}
+            {%- if source.format == 'mp4' -%}
+              <source src="{{ source.url }}" type="{{ source.mime_type }}">
+            {%- endif -%}
+          {%- endfor -%}
+        {%- else -%}
+          {%- if section.settings.video_mp4_url_sd != blank -%}
+            <source src="{{ section.settings.video_mp4_url_sd }}" type="video/mp4" media="(max-width: 749px)">
+          {%- endif -%}
+          <source src="{{ section.settings.video_mp4_url }}" type="video/mp4">
+        {%- endif -%}
+      </video>
+    {%- elsif poster != blank -%}
+      {{ poster | image_url: width: 1600 | image_tag: class: 'hero-video__el', loading: 'eager' }}
+    {%- else -%}
+      <div class="hero-video__el hero-video__placeholder"></div>
+    {%- endif -%}
+    <div class="hero-video__scrim"></div>
+  </div>
+
+  <div class="hero-video__inner page-width">
+    <div class="hero-video__content hero-video__content--{{ section.settings.content_alignment }}">
+      {%- for block in section.blocks -%}
+        {%- case block.type -%}
+          {%- when 'eyebrow' -%}
+            <p class="hero-video__eyebrow" {{ block.shopify_attributes }}>{{ block.settings.text }}</p>
+          {%- when 'heading' -%}
+            <h1 class="hero-video__heading" {{ block.shopify_attributes }}>{{ block.settings.heading }}</h1>
+          {%- when 'text' -%}
+            <p class="hero-video__text" {{ block.shopify_attributes }}>{{ block.settings.text }}</p>
+          {%- when 'buttons' -%}
+            <div class="hero-video__buttons" {{ block.shopify_attributes }}>
+              {%- if block.settings.button_label_1 != blank -%}
+                <a class="button" href="{{ block.settings.button_link_1 | default: '#' }}">
+                  {{ block.settings.button_label_1 }}
+                </a>
+              {%- endif -%}
+              {%- if block.settings.button_label_2 != blank -%}
+                <a class="button button--secondary" href="{{ block.settings.button_link_2 | default: '#' }}">
+                  {{ block.settings.button_label_2 }}
+                </a>
+              {%- endif -%}
+            </div>
+        {%- endcase -%}
+      {%- endfor -%}
+    </div>
+  </div>
+</div>
+
+<script>
+  (function () {
+    var root = document.getElementById('HeroVideo-{{ section.id }}');
+    if (!root) return;
+    var v = root.querySelector('.hero-video__el');
+    if (!v || v.tagName !== 'VIDEO') return;
+
+    var reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+    // iOS only honours autoplay when muted is set as a PROPERTY, not just as
+    // an HTML attribute — Safari evaluates the property at play() time. Without
+    // this it refuses and paints its own play button over the poster.
+    v.muted = true;
+    v.defaultMuted = true;
+    v.setAttribute('muted', '');
+    v.playsInline = true;
+
+    var settled = false;
+
+    function tryPlay() {
+      if (reduce.matches) { v.pause(); return; }
+      if (!v.paused) { settled = true; return; }
+      var p = v.play();
+      if (p && p.then) {
+        p.then(function () { settled = true; detach(); })
+         .catch(function () { /* keep the poster up and wait for a gesture */ });
+      }
+    }
+
+    // Low Power Mode and some data-saver modes refuse programmatic autoplay
+    // outright. In that case the first real interaction is a valid gesture, so
+    // start it there rather than leaving a dead play button on screen.
+    function onGesture() { tryPlay(); }
+    function detach() {
+      ['touchstart', 'pointerdown', 'scroll', 'click'].forEach(function (e) {
+        window.removeEventListener(e, onGesture);
+      });
+    }
+    function attach() {
+      ['touchstart', 'pointerdown', 'scroll', 'click'].forEach(function (e) {
+        window.addEventListener(e, onGesture, { passive: true, once: false });
+      });
+    }
+
+    v.addEventListener('loadeddata', tryPlay);
+    v.addEventListener('canplay', tryPlay);
+    document.addEventListener('visibilitychange', function () {
+      if (!document.hidden) tryPlay();
+    });
+    reduce.addEventListener('change', function () {
+      if (reduce.matches) { v.pause(); } else { tryPlay(); }
+    });
+
+    attach();
+    tryPlay();
+
+    // ---- overlay header -------------------------------------------------
+    // Only claim the header when this hero is the first content section.
+    // A video hero placed further down the page must not strip the nav
+    // background for the whole page.
+    var mySection = root.closest('.shopify-section');
+    var main = document.getElementById('MainContent') || document.body;
+    var firstContent = main.querySelector('.shopify-section');
+    var isFirst = mySection && mySection === firstContent;
+
+    var headerEl = document.querySelector('.section-header');
+    if (isFirst && headerEl) {
+      var docEl = document.documentElement;
+      docEl.classList.add('has-video-hero');
+
+      function syncHeaderHeight() {
+        docEl.style.setProperty('--header-h', headerEl.offsetHeight + 'px');
+      }
+
+      function onScroll() {
+        // Flip once the hero has essentially left the viewport.
+        var trigger = root.offsetHeight - headerEl.offsetHeight;
+        docEl.classList.toggle('header-scrolled', window.scrollY > trigger);
+      }
+
+      syncHeaderHeight();
+      onScroll();
+      window.addEventListener('scroll', onScroll, { passive: true });
+      window.addEventListener('resize', function () {
+        syncHeaderHeight();
+        onScroll();
+      }, { passive: true });
+    }
+    // one late attempt for slow connections where readyState lags
+    setTimeout(function () { if (!settled) tryPlay(); }, 1200);
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "Video hero",
+  "tag": "section",
+  "class": "section-hero-video",
+  "enabled_on": { "templates": ["index", "page"] },
+  "settings": [
+    { "type": "video", "id": "video", "label": "Background video", "info": "Muted and looped. Upload to Content → Files, then pick it here." },
+    { "type": "text", "id": "video_mp4_url", "label": "Background video URL (mp4)", "info": "Used when no video is picked above. Shopify strips programmatically-set video picks, so the build sets this instead. Paste an mp4 URL from Content \u2192 Files." },
+    { "type": "text", "id": "video_mp4_url_sd", "label": "Low-resolution mp4 URL (mobile)", "info": "Optional. Served below 750px to save mobile data." },
+    { "type": "text", "id": "poster_url", "label": "Poster image URL", "info": "Used when no poster image is picked." },
+    { "type": "image_picker", "id": "poster_image", "label": "Poster / fallback image", "info": "Shown before the video loads, and to anyone who prefers reduced motion. Defaults to the video's own preview frame." },
+    { "type": "range", "id": "overlay_opacity", "min": 0, "max": 90, "step": 5, "unit": "%", "label": "Scrim over video", "default": 45 },
+    {
+      "type": "select", "id": "content_alignment", "label": "Content alignment", "default": "left",
+      "options": [
+        { "value": "left", "label": "Left" },
+        { "value": "center", "label": "Centre" }
+      ]
+    },
+    { "type": "range", "id": "height_desktop", "min": 50, "max": 100, "step": 5, "unit": "vh", "label": "Height (desktop)", "default": 85 },
+    { "type": "range", "id": "height_mobile", "min": 40, "max": 100, "step": 5, "unit": "vh", "label": "Height (mobile)", "default": 100 },
+    { "type": "color_scheme", "id": "color_scheme", "label": "Color scheme", "default": "scheme-4" }
+  ],
+  "blocks": [
+    { "type": "eyebrow", "name": "Eyebrow", "limit": 1, "settings": [
+      { "type": "text", "id": "text", "label": "Text", "default": "Jaipur · Since generations" } ] },
+    { "type": "heading", "name": "Heading", "limit": 1, "settings": [
+      { "type": "text", "id": "heading", "label": "Heading", "default": "Marble murtis, carved by hand in Jaipur" } ] },
+    { "type": "text", "name": "Text", "limit": 1, "settings": [
+      { "type": "textarea", "id": "text", "label": "Text", "default": "White and black marble deity statues, finished in gold and silver work." } ] },
+    { "type": "buttons", "name": "Buttons", "limit": 1, "settings": [
+      { "type": "text", "id": "button_label_1", "label": "First button label", "default": "Shop all murtis" },
+      { "type": "url", "id": "button_link_1", "label": "First button link" },
+      { "type": "text", "id": "button_label_2", "label": "Second button label", "default": "Commission a custom murti" },
+      { "type": "url", "id": "button_link_2", "label": "Second button link" } ] }
+  ],
+  "presets": [
+    { "name": "Video hero",
+      "blocks": [ { "type": "eyebrow" }, { "type": "heading" }, { "type": "text" }, { "type": "buttons" } ] }
+  ]
+}
+{% endschema %}

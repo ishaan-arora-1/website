@@ -1,0 +1,93 @@
+{{ 'custom.css' | asset_url | stylesheet_tag }}
+
+{%- style -%}
+  .section-{{ section.id }}-padding {
+    padding-top: {{ section.settings.padding_top | times: 0.75 | round: 0 }}px;
+    padding-bottom: {{ section.settings.padding_bottom | times: 0.75 | round: 0 }}px;
+  }
+
+  @media screen and (min-width: 750px) {
+    .section-{{ section.id }}-padding {
+      padding-top: {{ section.settings.padding_top }}px;
+      padding-bottom: {{ section.settings.padding_bottom }}px;
+    }
+  }
+{%- endstyle -%}
+
+<div class="color-{{ section.settings.color_scheme }} gradient">
+  <div class="page-width page-width--narrow section-{{ section.id }}-padding">
+    {%- if section.settings.heading != blank -%}
+      <div class="title-wrapper title-wrapper--no-top-margin">
+        <h2 class="title inline-richtext {{ section.settings.heading_size }}">{{ section.settings.heading }}</h2>
+      </div>
+    {%- endif -%}
+
+    <div class="craftsmanship__steps">
+      {%- for block in section.blocks -%}
+        {%- comment -%}
+          Liquid does not allow filters inside an `if` condition, so the
+          alternating-row test has to be computed into a variable first.
+        {%- endcomment -%}
+        {%- assign row_parity = forloop.index0 | modulo: 2 -%}
+        <div class="craftsmanship__step{% if row_parity == 1 %} craftsmanship__step--reverse{% endif %}" {{ block.shopify_attributes }}>
+          {%- if block.settings.image != blank -%}
+            {{ block.settings.image | image_url: width: 800 | image_tag: class: 'craftsmanship__step-image', loading: 'lazy', alt: block.settings.title }}
+          {%- endif -%}
+          <div>
+            <p class="craftsmanship__step-number">Step {{ forloop.index }}</p>
+            {%- if block.settings.title != blank -%}<h3 class="h4">{{ block.settings.title }}</h3>{%- endif -%}
+            {%- if block.settings.text != blank -%}<div class="rte">{{ block.settings.text }}</div>{%- endif -%}
+          </div>
+        </div>
+      {%- endfor -%}
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Craftsmanship process",
+  "tag": "section",
+  "class": "section",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "From marble block to finished murti" },
+    {
+      "type": "select",
+      "id": "heading_size",
+      "label": "Heading size",
+      "options": [
+        { "value": "h2", "label": "Medium" },
+        { "value": "h1", "label": "Large" }
+      ],
+      "default": "h1"
+    },
+    { "type": "color_scheme", "id": "color_scheme", "label": "Color scheme", "default": "scheme-1" },
+    { "type": "header", "content": "Padding" },
+    { "type": "range", "id": "padding_top", "min": 0, "max": 100, "step": 4, "unit": "px", "label": "Top", "default": 36 },
+    { "type": "range", "id": "padding_bottom", "min": 0, "max": 100, "step": 4, "unit": "px", "label": "Bottom", "default": 36 }
+  ],
+  "blocks": [
+    {
+      "type": "step",
+      "name": "Process step",
+      "settings": [
+        { "type": "image_picker", "id": "image", "label": "Photo" },
+        { "type": "text", "id": "title", "label": "Title", "default": "Sourcing the marble" },
+        { "type": "richtext", "id": "text", "label": "Description", "default": "<p>We select raw marble blocks from trusted Rajasthan quarries, chosen for grain, colour and structural integrity.</p>" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Craftsmanship process",
+      "blocks": [
+        { "type": "step", "settings": { "title": "Sourcing the marble", "text": "<p>We select raw marble blocks from trusted Rajasthan quarries, chosen for grain, colour, and structural integrity.</p>" } },
+        { "type": "step", "settings": { "title": "Roughing out the form", "text": "<p>Skilled karigars block out the basic form of the deity by hand, working from the client's chosen design.</p>" } },
+        { "type": "step", "settings": { "title": "Detailed hand carving", "text": "<p>Facial features, jewellery, and drapery are carved over several days of fine detail work.</p>" } },
+        { "type": "step", "settings": { "title": "Polishing and finishing", "text": "<p>Each murti is hand-polished, and painted or antique-finished per the customer's preference.</p>" } },
+        { "type": "step", "settings": { "title": "Quality check and packing", "text": "<p>Every piece is inspected, then crated and foam-packed for safe domestic or international transit.</p>" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

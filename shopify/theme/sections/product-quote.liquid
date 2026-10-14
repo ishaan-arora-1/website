@@ -1,0 +1,143 @@
+{{ 'custom.css' | asset_url | stylesheet_tag }}
+
+{%- comment -%}
+  Quote request panel, used in place of a price and an add-to-cart button.
+
+  NYOCHHAVAR prices by size, material and craftsmanship rather than from a
+  fixed list, so a cart would have to invent numbers that do not exist. This
+  shows the available sizes, lets the customer pick one, and carries that
+  choice into a WhatsApp message or the commission form.
+
+  Sizes come from the `custom.available_sizes` product metafield (a JSON list).
+  If it is empty the section falls back to the sizes set on this section, so a
+  product is never left with nothing to choose from.
+{%- endcomment -%}
+
+{%- liquid
+  assign sizes = product.metafields.custom.available_sizes.value
+  if sizes == blank
+    assign sizes = section.settings.fallback_sizes | split: ','
+  endif
+
+  assign price_note = product.metafields.custom.price_note
+  if price_note == blank
+    assign price_note = section.settings.default_price_note
+  endif
+-%}
+
+{%- style -%}
+  .section-{{ section.id }}-padding {
+    padding-top: {{ section.settings.padding_top | times: 0.7 | round: 0 }}px;
+    padding-bottom: {{ section.settings.padding_bottom | times: 0.7 | round: 0 }}px;
+  }
+  @media screen and (min-width: 750px) {
+    .section-{{ section.id }}-padding {
+      padding-top: {{ section.settings.padding_top }}px;
+      padding-bottom: {{ section.settings.padding_bottom }}px;
+    }
+  }
+{%- endstyle -%}
+
+<div class="color-{{ section.settings.color_scheme }} gradient">
+  <div class="page-width section-{{ section.id }}-padding">
+    <div class="quote-panel" data-quote-panel>
+      <div class="quote-panel__head">
+        <h2 class="quote-panel__title">{{ section.settings.heading }}</h2>
+        {%- if price_note != blank -%}
+          <p class="quote-panel__note">{{ price_note }}</p>
+        {%- endif -%}
+      </div>
+
+      {%- if sizes.size > 0 -%}
+        <fieldset class="quote-panel__sizes">
+          <legend class="quote-panel__legend">{{ section.settings.sizes_label }}</legend>
+          <div class="quote-panel__chips">
+            {%- for size in sizes -%}
+              {%- assign clean = size | strip -%}
+              <label class="quote-chip">
+                <input
+                  type="radio"
+                  name="quote-size-{{ section.id }}"
+                  value="{{ clean | escape }}"
+                  data-quote-size
+                  {% if forloop.first %}checked{% endif %}
+                >
+                <span>{{ clean }}</span>
+              </label>
+            {%- endfor -%}
+          </div>
+        </fieldset>
+      {%- endif -%}
+
+      <div class="quote-panel__actions">
+        {%- if settings.whatsapp_number != blank -%}
+          <a
+            class="button quote-panel__whatsapp"
+            data-quote-whatsapp
+            data-base="https://wa.me/{{ settings.whatsapp_number }}"
+            data-product="{{ product.title | escape }}"
+            href="https://wa.me/{{ settings.whatsapp_number }}"
+            target="_blank"
+            rel="noopener"
+          >
+            {{ section.settings.whatsapp_label }}
+          </a>
+        {%- endif -%}
+
+        <a class="button button--secondary" href="{{ section.settings.form_link | default: '/pages/custom-order' }}">
+          {{ section.settings.form_label }}
+        </a>
+      </div>
+
+      {%- if section.settings.reassurance != blank -%}
+        <p class="quote-panel__reassurance">{{ section.settings.reassurance }}</p>
+      {%- endif -%}
+    </div>
+  </div>
+</div>
+
+<script>
+  (function () {
+    var panel = document.querySelector('[data-quote-panel]');
+    if (!panel) return;
+    var link = panel.querySelector('[data-quote-whatsapp]');
+    if (!link) return;
+
+    function update() {
+      var checked = panel.querySelector('[data-quote-size]:checked');
+      var size = checked ? checked.value : '';
+      var msg = 'Hello, I would like a quote for the ' + link.dataset.product
+              + (size ? ' in ' + size : '') + '.';
+      link.href = link.dataset.base + '?text=' + encodeURIComponent(msg);
+    }
+
+    panel.addEventListener('change', function (e) {
+      if (e.target.matches('[data-quote-size]')) update();
+    });
+    update();
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "Request a quote",
+  "tag": "section",
+  "class": "section",
+  "enabled_on": { "templates": ["product"] },
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Request a quote" },
+    { "type": "text", "id": "sizes_label", "label": "Sizes label", "default": "Available sizes" },
+    { "type": "textarea", "id": "fallback_sizes", "label": "Fallback sizes", "info": "Comma separated. Used only when the product has no custom.available_sizes metafield.", "default": "8 in, 10 in, 12 in, 15 in, 17 in, 21 in, 27 in, Custom" },
+    { "type": "textarea", "id": "default_price_note", "label": "Default price note", "default": "Price as per size, material and craftsmanship." },
+    { "type": "text", "id": "whatsapp_label", "label": "WhatsApp button label", "default": "Ask for a price on WhatsApp" },
+    { "type": "text", "id": "form_label", "label": "Form button label", "default": "Send a detailed enquiry" },
+    { "type": "url", "id": "form_link", "label": "Form link" },
+    { "type": "textarea", "id": "reassurance", "label": "Reassurance line", "default": "Every murti is made to order. Tell us the size, material and finish you have in mind and we will come back with a price and a timeline." },
+    { "type": "color_scheme", "id": "color_scheme", "label": "Color scheme", "default": "scheme-2" },
+    { "type": "header", "content": "Padding" },
+    { "type": "range", "id": "padding_top", "min": 0, "max": 120, "step": 4, "unit": "px", "label": "Top", "default": 48 },
+    { "type": "range", "id": "padding_bottom", "min": 0, "max": 120, "step": 4, "unit": "px", "label": "Bottom", "default": 48 }
+  ],
+  "presets": [{ "name": "Request a quote" }]
+}
+{% endschema %}

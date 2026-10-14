@@ -1,9 +1,58 @@
-<form data-shipping-estimator class="shipping-estimator">
-  <h4>Estimate shipping</h4>
-  <label for="ship-country-{{ id_suffix }}">Country</label>
-  <input id="ship-country-{{ id_suffix }}" class="field" type="text" name="country" placeholder="India / USA / UK" required>
-  <label for="ship-postal-{{ id_suffix }}">Postal code</label>
-  <input id="ship-postal-{{ id_suffix }}" class="field" type="text" name="postal_code" placeholder="302001" required>
-  <button type="submit" class="btn secondary">Check estimate</button>
-  <p class="muted" data-shipping-output>Live API can be connected to Shiprocket, DHL, or FedEx in activation phase.</p>
-</form>
+{%- comment -%}
+  Shipping estimator widget. Fallback mode (default): shows domestic vs.
+  international delivery windows client-side. Live API mode: wire your
+  Shiprocket/DHL/FedEx endpoint into settings.shipping_api_endpoint and
+  extend assets/custom.js — see docs/integration-placeholders.md.
+
+  The baseline windows are printed up-front (not only after the customer
+  submits the form) because requirement 3.2 asks for the estimated delivery
+  timeline to be *shown* on the product page, not hidden behind an action.
+
+  IDs must stay unique when this snippet appears twice on one page, so the
+  caller passes a `uid`.
+{%- endcomment -%}
+{%- liquid
+  assign domestic_window = settings.domestic_delivery_window | default: '7-10 days across India'
+  assign international_window = settings.international_delivery_window | default: '15-21 days international shipping'
+  assign uid_safe = uid | default: 'default'
+  assign field_id = 'ShippingEstimatorCountry-' | append: uid_safe
+-%}
+<div class="shipping-estimator" data-shipping-estimator>
+  <p><strong>Estimated delivery</strong></p>
+  <ul class="shipping-estimator__baseline" role="list">
+    <li>India — {{ domestic_window }}</li>
+    <li>International — {{ international_window }}</li>
+  </ul>
+  <form
+    data-shipping-estimator-form
+    data-domestic-window="{{ domestic_window | escape }}"
+    data-international-window="{{ international_window | escape }}"
+    data-mode="{{ settings.shipping_estimator_mode | default: 'fallback' }}"
+    data-endpoint="{{ settings.shipping_api_endpoint | escape }}"
+    {%- if product %}
+      data-variant-id="{{ product.selected_or_first_available_variant.id }}"
+      data-grams="{{ product.selected_or_first_available_variant.weight }}"
+    {%- else %}
+      data-grams="{{ cart.total_weight }}"
+    {%- endif %}
+  >
+    <div class="shipping-estimator__row">
+      <label class="visually-hidden" for="{{ field_id }}">Destination country</label>
+      <input
+        class="field__input"
+        type="text"
+        id="{{ field_id }}"
+        name="country"
+        placeholder="Country (e.g. India, USA, UK)"
+        autocomplete="country-name"
+        style="flex: 1; min-width: 16rem;"
+      >
+      <button type="submit" class="button button--secondary">Check</button>
+    </div>
+    <p class="shipping-estimator__result" data-shipping-estimator-result role="status" aria-live="polite"></p>
+  </form>
+  <p class="murti-details__note" style="margin-top: 0.4rem;">
+    {{ 'icon-box.svg' | inline_asset_content }}
+    <span>{{ settings.fragile_packing_note | default: 'All murtis are crated and foam-packed for safe transit.' }}</span>
+  </p>
+</div>

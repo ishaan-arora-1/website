@@ -1,23 +1,53 @@
-{% if product %}
-  <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "Product",
-      "name": {{ product.title | json }},
-      "description": {{ product.description | strip_html | truncate: 300 | json }},
-      "image": [
-        {% for media in product.media limit: 8 %}
-          {{ media | image_url: width: 1600 | json }}{% unless forloop.last %},{% endunless %}
-        {% endfor %}
-      ],
-      "brand": { "@type": "Brand", "name": {{ settings.brand_name | json }} },
-      "offers": {
-        "@type": "Offer",
-        "priceCurrency": {{ cart.currency.iso_code | json }},
-        "price": {{ product.selected_or_first_available_variant.price | money_without_currency | replace: ',', '' | json }},
-        "availability": {% if product.available %}"https://schema.org/InStock"{% else %}"https://schema.org/OutOfStock"{% endif %},
-        "url": {{ shop.url | append: product.url | json }}
+{%- comment -%}
+  Product structured data (JSON-LD) for rich results — price, availability,
+  images. Rendered only on the product template.
+
+  `variant.price` in Liquid is an integer in the smallest currency unit
+  (paise/cents), so it must be divided by 100 to produce the plain decimal
+  number schema.org requires. Do NOT use `money` / `money_without_currency`
+  here: those apply the store's currency format and emit thousands
+  separators (e.g. "1,29,999.00"), which Google rejects as an invalid price.
+{%- endcomment -%}
+{%- liquid
+  assign current_variant = product.selected_or_first_available_variant | default: product.first_available_variant | default: product.variants.first
+  assign schema_price = current_variant.price | divided_by: 100.0 | round: 2
+  assign brand_name = settings.business_name | default: shop.name
+-%}
+<script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Product",
+    "name": {{ product.title | json }},
+    "description": {{ product.description | strip_html | truncate: 500 | json }},
+    {%- if current_variant.sku != blank %}
+    "sku": {{ current_variant.sku | json }},
+    {%- endif %}
+    {%- if product.metafields.custom.material != blank %}
+    "material": {{ product.metafields.custom.material | json }},
+    {%- endif %}
+    "brand": {
+      "@type": "Brand",
+      "name": {{ brand_name | json }}
+    },
+    {%- if product.media.size > 0 %}
+    "image": [
+      {%- for media in product.media limit: 5 -%}
+        {{ media | image_url: width: 1200 | prepend: "https:" | json }}{% unless forloop.last %},{% endunless %}
+      {%- endfor -%}
+    ],
+    {%- elsif product.featured_image %}
+    "image": [{{ product.featured_image | image_url: width: 1200 | prepend: "https:" | json }}],
+    {%- endif %}
+    "offers": {
+      "@type": "Offer",
+      "url": {{ canonical_url | json }},
+      "priceCurrency": {{ cart.currency.iso_code | json }},
+      "price": "{{ schema_price }}",
+      "availability": "https://schema.org/{% if current_variant.available %}InStock{% else %}OutOfStock{% endif %}",
+      "seller": {
+        "@type": "Organization",
+        "name": {{ brand_name | json }}
       }
     }
-  </script>
-{% endif %}
+  }
+</script>

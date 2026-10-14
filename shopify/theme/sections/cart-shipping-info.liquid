@@ -1,0 +1,84 @@
+{{ 'custom.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'custom.js' | asset_url }}" defer="defer"></script>
+
+{%- style -%}
+  .section-{{ section.id }}-padding {
+    padding-top: {{ section.settings.padding_top | times: 0.75 | round: 0 }}px;
+    padding-bottom: {{ section.settings.padding_bottom | times: 0.75 | round: 0 }}px;
+  }
+
+  @media screen and (min-width: 750px) {
+    .section-{{ section.id }}-padding {
+      padding-top: {{ section.settings.padding_top }}px;
+      padding-bottom: {{ section.settings.padding_bottom }}px;
+    }
+  }
+{%- endstyle -%}
+
+{%- comment -%}
+  On the cart template this only renders once there is something in the cart.
+  On a content page (e.g. the shipping policy page) there is no cart context,
+  so it always renders.
+
+  The custom-order dispatch note is shown when the cart is flagged as a custom
+  order — either via the `custom_order` cart attribute (set by a form app) or,
+  more commonly, because a line item carries a "Custom order" line-item
+  property or its product is tagged `custom-order`.
+{%- endcomment -%}
+{%- liquid
+  assign is_cart_template = false
+  if template.name == 'cart'
+    assign is_cart_template = true
+  endif
+
+  assign has_custom_order = false
+  if cart.attributes.custom_order == 'true'
+    assign has_custom_order = true
+  endif
+  for item in cart.items
+    if item.properties['Custom order'] != blank or item.product.tags contains 'custom-order'
+      assign has_custom_order = true
+      break
+    endif
+  endfor
+-%}
+
+{%- unless is_cart_template and cart.item_count == 0 -%}
+  <div class="color-{{ section.settings.color_scheme }} gradient">
+    <div class="page-width section-{{ section.id }}-padding" style="display: grid; gap: 1.6rem;">
+      {%- render 'shipping-estimator', uid: section.id -%}
+      {%- render 'international-disclaimer', context: 'cart' -%}
+      {%- if has_custom_order or section.settings.always_show_custom_order_note -%}
+        <p class="murti-details__note">
+          {{ 'icon-info.svg' | inline_asset_content }}
+          <span>Custom orders dispatch only after the balance payment is received, following your final approval.</span>
+        </p>
+      {%- endif -%}
+    </div>
+  </div>
+{%- endunless -%}
+
+{% schema %}
+{
+  "name": "Cart shipping info",
+  "tag": "section",
+  "class": "section",
+  "enabled_on": {
+    "templates": ["cart", "page"]
+  },
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "always_show_custom_order_note",
+      "label": "Always show the custom-order dispatch note",
+      "info": "Leave off on the cart page (it appears automatically for custom orders). Turn on when using this section on the shipping policy page.",
+      "default": false
+    },
+    { "type": "color_scheme", "id": "color_scheme", "label": "Color scheme", "default": "scheme-1" },
+    { "type": "header", "content": "Padding" },
+    { "type": "range", "id": "padding_top", "min": 0, "max": 100, "step": 4, "unit": "px", "label": "Top", "default": 0 },
+    { "type": "range", "id": "padding_bottom", "min": 0, "max": 100, "step": 4, "unit": "px", "label": "Bottom", "default": 36 }
+  ],
+  "presets": [{ "name": "Cart shipping info" }]
+}
+{% endschema %}

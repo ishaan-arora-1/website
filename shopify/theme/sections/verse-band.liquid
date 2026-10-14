@@ -1,0 +1,66 @@
+{{ 'custom.css' | asset_url | stylesheet_tag }}
+
+{%- comment -%}
+  A quiet full-width band carrying a verse or a single line of brand copy.
+
+  Its job is pacing: without it the homepage is one product grid after another.
+  Deliberately typographic — no imagery — so it costs nothing to load and works
+  before the client has supplied more photography.
+{%- endcomment -%}
+
+{%- style -%}
+  .section-{{ section.id }}-padding {
+    padding-top: {{ section.settings.padding_top | times: 0.7 | round: 0 }}px;
+    padding-bottom: {{ section.settings.padding_bottom | times: 0.7 | round: 0 }}px;
+  }
+  @media screen and (min-width: 750px) {
+    .section-{{ section.id }}-padding {
+      padding-top: {{ section.settings.padding_top }}px;
+      padding-bottom: {{ section.settings.padding_bottom }}px;
+    }
+  }
+{%- endstyle -%}
+
+<div class="color-{{ section.settings.color_scheme }} gradient verse-band">
+  <div class="page-width section-{{ section.id }}-padding">
+    <div class="verse-band__inner">
+      {%- if section.settings.mark != blank -%}
+        <p class="verse-band__mark" aria-hidden="true">{{ section.settings.mark }}</p>
+      {%- endif -%}
+
+      {%- if section.settings.verse != blank -%}
+        <p class="verse-band__verse" {% if section.settings.verse_lang != blank %}lang="{{ section.settings.verse_lang }}"{% endif %}>
+          {{ section.settings.verse }}
+        </p>
+      {%- endif -%}
+
+      {%- if section.settings.translation != blank -%}
+        <p class="verse-band__translation">{{ section.settings.translation }}</p>
+      {%- endif -%}
+
+      {%- if section.settings.attribution != blank -%}
+        <p class="verse-band__attribution">{{ section.settings.attribution }}</p>
+      {%- endif -%}
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Verse band",
+  "tag": "section",
+  "class": "section",
+  "settings": [
+    { "type": "text", "id": "mark", "label": "Ornament", "default": "॥ ॐ ॥" },
+    { "type": "textarea", "id": "verse", "label": "Verse", "default": "त्वमेव माता च पिता त्वमेव" },
+    { "type": "text", "id": "verse_lang", "label": "Verse language code", "info": "Helps screen readers pronounce the verse correctly. e.g. sa for Sanskrit, hi for Hindi.", "default": "sa" },
+    { "type": "textarea", "id": "translation", "label": "Translation", "default": "You alone are mother, and you alone are father." },
+    { "type": "text", "id": "attribution", "label": "Attribution", "default": "A murti is not decoration. It is a presence you make room for." },
+    { "type": "color_scheme", "id": "color_scheme", "label": "Color scheme", "default": "scheme-3" },
+    { "type": "header", "content": "Padding" },
+    { "type": "range", "id": "padding_top", "min": 0, "max": 160, "step": 4, "unit": "px", "label": "Top", "default": 96 },
+    { "type": "range", "id": "padding_bottom", "min": 0, "max": 160, "step": 4, "unit": "px", "label": "Bottom", "default": 96 }
+  ],
+  "presets": [{ "name": "Verse band" }]
+}
+{% endschema %}

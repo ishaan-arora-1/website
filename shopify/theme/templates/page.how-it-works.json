@@ -1,9 +1,13 @@
 {
   "sections": {
     "main": {
+      "type": "main-page",
+      "settings": { "padding_top": 36, "padding_bottom": 0 }
+    },
+    "steps": {
       "type": "how-it-works-steps",
-      "settings": {}
+      "settings": { "heading": "How a custom order works", "heading_size": "h2", "show_detail_list": true, "color_scheme": "scheme-1", "padding_top": 12, "padding_bottom": 36 }
     }
   },
-  "order": ["main"]
+  "order": ["main", "steps"]
 }

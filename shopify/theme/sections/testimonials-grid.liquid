@@ -1,49 +1,99 @@
-<section class="section">
-  <div class="container">
-    <h1>{{ section.settings.heading }}</h1>
-    <p class="muted">{{ section.settings.subheading }}</p>
-    <div class="testimonial-grid">
-      {% for block in section.blocks %}
-        <article class="card" {{ block.shopify_attributes }}>
-          {% if block.settings.photo != blank %}
-            {{ block.settings.photo | image_url: width: 700 | image_tag: loading: 'lazy', alt: block.settings.customer }}
-          {% endif %}
-          <div class="card-body">
-            <h3>{{ block.settings.customer }}</h3>
-            <p class="muted">{{ block.settings.location }}</p>
-            <p>"{{ block.settings.quote }}"</p>
+{{ 'custom.css' | asset_url | stylesheet_tag }}
+
+{%- style -%}
+  .section-{{ section.id }}-padding {
+    padding-top: {{ section.settings.padding_top | times: 0.75 | round: 0 }}px;
+    padding-bottom: {{ section.settings.padding_bottom | times: 0.75 | round: 0 }}px;
+  }
+
+  @media screen and (min-width: 750px) {
+    .section-{{ section.id }}-padding {
+      padding-top: {{ section.settings.padding_top }}px;
+      padding-bottom: {{ section.settings.padding_bottom }}px;
+    }
+  }
+{%- endstyle -%}
+
+<div class="color-{{ section.settings.color_scheme }} gradient">
+  <div class="page-width section-{{ section.id }}-padding">
+    {%- if section.settings.heading != blank -%}
+      <div class="title-wrapper title-wrapper--no-top-margin">
+        <h2 class="title inline-richtext {{ section.settings.heading_size }}">{{ section.settings.heading }}</h2>
+      </div>
+    {%- endif -%}
+    {%- if section.blocks.size > 0 -%}
+      <div class="murti-grid murti-grid--3-col">
+        {%- for block in section.blocks -%}
+          <div class="testimonial-card" {{ block.shopify_attributes }}>
+            {%- if block.settings.photo != blank -%}
+              {{ block.settings.photo | image_url: width: 600 | image_tag: class: 'testimonial-card__photo', loading: 'lazy', alt: block.settings.customer_name | append: ' with their delivered murti' }}
+            {%- endif -%}
+            {%- if block.settings.quote != blank -%}
+              <p class="testimonial-card__quote">&ldquo;{{ block.settings.quote }}&rdquo;</p>
+            {%- endif -%}
+            <p class="testimonial-card__meta">
+              {{- block.settings.customer_name -}}
+              {%- if block.settings.customer_location != blank %}, {{ block.settings.customer_location }}{% endif -%}
+            </p>
           </div>
-        </article>
-      {% endfor %}
-    </div>
-    <p style="margin-top:1rem;">
-      <a class="btn secondary" href="{{ section.settings.google_reviews_url }}">Leave a Google review</a>
-    </p>
+        {%- endfor -%}
+      </div>
+    {%- endif -%}
+    {%- if section.settings.google_reviews_url != blank or settings.google_reviews_url != blank -%}
+      <a
+        class="link underlined-link testimonials__reviews-link"
+        href="{{ section.settings.google_reviews_url | default: settings.google_reviews_url }}"
+        target="_blank"
+        rel="noopener"
+      >
+        Read more reviews on Google
+      </a>
+    {%- endif -%}
   </div>
-</section>
+</div>
 
 {% schema %}
 {
-  "name": "Testimonials grid",
+  "name": "Testimonials",
+  "tag": "section",
+  "class": "section",
   "settings": [
-    { "type": "text", "id": "heading", "label": "Heading", "default": "Customer testimonials" },
-    { "type": "textarea", "id": "subheading", "label": "Subheading", "default": "Real buyer stories and delivery photos." },
-    { "type": "url", "id": "google_reviews_url", "label": "Google reviews URL" }
+    { "type": "text", "id": "heading", "label": "Heading", "default": "What our customers say" },
+    {
+      "type": "select",
+      "id": "heading_size",
+      "label": "Heading size",
+      "options": [
+        { "value": "h2", "label": "Medium" },
+        { "value": "h1", "label": "Large" }
+      ],
+      "default": "h1"
+    },
+    { "type": "color_scheme", "id": "color_scheme", "label": "Color scheme", "default": "scheme-1" },
+    { "type": "url", "id": "google_reviews_url", "label": "Google reviews link (overrides the site-wide setting if set)" },
+    { "type": "header", "content": "Padding" },
+    { "type": "range", "id": "padding_top", "min": 0, "max": 100, "step": 4, "unit": "px", "label": "Top", "default": 36 },
+    { "type": "range", "id": "padding_bottom", "min": 0, "max": 100, "step": 4, "unit": "px", "label": "Bottom", "default": 36 }
   ],
   "blocks": [
     {
       "type": "testimonial",
       "name": "Testimonial",
       "settings": [
-        { "type": "text", "id": "customer", "label": "Customer name", "default": "A. Sharma" },
-        { "type": "text", "id": "location", "label": "Location", "default": "Jaipur, India" },
-        { "type": "textarea", "id": "quote", "label": "Quote", "default": "The detailing and packaging quality were excellent." },
-        { "type": "image_picker", "id": "photo", "label": "Photo" }
+        { "type": "image_picker", "id": "photo", "label": "Customer photo (with delivered murti)" },
+        { "type": "textarea", "id": "quote", "label": "Quote", "default": "Beautifully finished and packed so carefully nothing was even scratched in transit." },
+        { "type": "text", "id": "customer_name", "label": "Customer name", "default": "Happy customer" },
+        { "type": "text", "id": "customer_location", "label": "Customer location", "default": "Jaipur, India" }
       ]
     }
   ],
   "presets": [
-    { "name": "Testimonials grid", "blocks": [{ "type": "testimonial" }, { "type": "testimonial" }, { "type": "testimonial" }] }
+    {
+      "name": "Testimonials",
+      "blocks": [
+        { "type": "testimonial", "settings": { "quote": "Paste a real customer's words here.", "customer_name": "Customer name", "customer_location": "City, Country" } }
+      ]
+    }
   ]
 }
 {% endschema %}

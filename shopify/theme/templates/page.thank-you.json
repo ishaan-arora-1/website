@@ -1,12 +1,8 @@
 {
   "sections": {
     "main": {
-      "type": "policy-content",
-      "settings": {
-        "heading": "Thank you for your order",
-        "intro": "<p>Your order is confirmed. We will share shipping updates as soon as dispatch is scheduled.</p>",
-        "body": "<p>All murtis are packed with foam and protective crating. For custom orders, dispatch starts after final balance confirmation.</p>"
-      }
+      "type": "main-page",
+      "settings": { "padding_top": 36, "padding_bottom": 36 }
     }
   },
   "order": ["main"]

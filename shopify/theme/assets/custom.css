@@ -1,0 +1,1450 @@
+/* Custom styling for Jaipur Marble Murtis sections layered on top of Dawn.
+   Uses Dawn's existing CSS variables (--color-foreground, --color-background,
+   --color-button, etc.) and utility classes (page-width, button, rte, field__input)
+   so these sections inherit whichever color scheme / typography settings the
+   merchant configures in the theme editor, instead of hardcoding a look. */
+
+.murti-grid {
+  display: grid;
+  gap: 3rem 2rem;
+  grid-template-columns: repeat(2, 1fr);
+}
+
+@media screen and (min-width: 750px) {
+  .murti-grid--4-col {
+    grid-template-columns: repeat(4, 1fr);
+  }
+  .murti-grid--3-col {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+/* Trust badges */
+.trust-badges__item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 1rem;
+  padding: 1rem;
+}
+
+.trust-badges__icon {
+  width: 3.6rem;
+  height: 3.6rem;
+  color: rgb(var(--color-button));
+}
+
+.trust-badges__icon svg {
+  width: 100%;
+  height: 100%;
+}
+
+/* Testimonials */
+.testimonial-card {
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+  padding: 2.4rem;
+  border: 1px solid rgba(var(--color-foreground), 0.1);
+  border-radius: var(--media-radius, 0);
+  height: 100%;
+}
+
+.testimonial-card__photo {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: var(--media-radius, 0);
+}
+
+.testimonial-card__quote {
+  font-style: italic;
+  flex-grow: 1;
+}
+
+.testimonial-card__meta {
+  font-size: 1.3rem;
+  opacity: 0.75;
+}
+
+.testimonials__reviews-link {
+  display: inline-flex;
+  margin-top: 2rem;
+}
+
+/* WIP gallery */
+.wip-gallery__item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+}
+
+.wip-gallery__image {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  border-radius: var(--media-radius, 0);
+}
+
+.wip-gallery__stage {
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-size: 1.2rem;
+  opacity: 0.7;
+}
+
+/* How it works */
+.how-it-works__steps {
+  display: grid;
+  gap: 2.4rem;
+  grid-template-columns: 1fr;
+  counter-reset: how-it-works-step;
+}
+
+@media screen and (min-width: 750px) {
+  .how-it-works__steps {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.how-it-works__step {
+  position: relative;
+  padding: 2.4rem 2rem 2rem;
+  border: 1px solid rgba(var(--color-foreground), 0.1);
+}
+
+.how-it-works__step::before {
+  counter-increment: how-it-works-step;
+  content: counter(how-it-works-step);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 3.2rem;
+  height: 3.2rem;
+  border-radius: 50%;
+  background: rgb(var(--color-button));
+  color: rgb(var(--color-button-text));
+  font-weight: 600;
+  margin-bottom: 1.2rem;
+}
+
+.how-it-works__detail-list {
+  display: grid;
+  gap: 1.6rem;
+  margin-top: 3.2rem;
+}
+
+.how-it-works__detail-row {
+  display: grid;
+  grid-template-columns: 3.2rem 1fr;
+  gap: 1.2rem;
+  align-items: baseline;
+  padding-bottom: 1.6rem;
+  border-bottom: 1px solid rgba(var(--color-foreground), 0.08);
+}
+
+.how-it-works__detail-index {
+  font-weight: 600;
+  opacity: 0.6;
+}
+
+/* Contact / map */
+.contact-details__grid {
+  display: grid;
+  gap: 3.2rem;
+  grid-template-columns: 1fr;
+}
+
+@media screen and (min-width: 750px) {
+  .contact-details__grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.contact-details__list {
+  display: grid;
+  gap: 1.2rem;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.contact-details__list a {
+  color: inherit;
+}
+
+.contact-details__map iframe {
+  width: 100%;
+  height: 100%;
+  min-height: 32rem;
+  border: 0;
+}
+
+.contact-details__map-placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 32rem;
+  border: 1px dashed rgba(var(--color-foreground), 0.2);
+  text-align: center;
+  padding: 2rem;
+}
+
+/* Product murti details */
+.murti-details {
+  display: grid;
+  gap: 2.4rem;
+}
+
+.murti-details__spec-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.murti-details__spec-table th,
+.murti-details__spec-table td {
+  text-align: left;
+  padding: 0.8rem 1.2rem;
+  border-bottom: 1px solid rgba(var(--color-foreground), 0.1);
+  font-size: 1.4rem;
+}
+
+.murti-details__spec-table th {
+  width: 40%;
+  font-weight: 600;
+  opacity: 0.75;
+}
+
+.murti-details__size-chart {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 1rem;
+}
+
+.murti-details__size-chart caption {
+  text-align: left;
+  font-size: 1.3rem;
+  opacity: 0.7;
+  margin-bottom: 0.8rem;
+}
+
+.murti-details__size-chart th,
+.murti-details__size-chart td {
+  text-align: left;
+  padding: 0.8rem 1.2rem;
+  border: 1px solid rgba(var(--color-foreground), 0.12);
+  font-size: 1.4rem;
+}
+
+.murti-details__note {
+  display: flex;
+  gap: 1rem;
+  padding: 1.6rem;
+  border: 1px solid rgba(var(--color-foreground), 0.15);
+  font-size: 1.4rem;
+}
+
+.murti-details__note svg {
+  width: 2rem;
+  height: 2rem;
+  flex-shrink: 0;
+}
+
+.murti-details__whatsapp-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.8rem;
+}
+
+/* Wishlist sits beside the WhatsApp CTA, and must still show when no
+   WhatsApp number is configured — hence its own wrapper rather than a
+   margin on the button. */
+.murti-details__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem;
+}
+
+/* Craftsmanship process */
+.craftsmanship__steps {
+  display: grid;
+  gap: 3.2rem;
+  grid-template-columns: 1fr;
+  margin-top: 2.4rem;
+}
+
+@media screen and (min-width: 750px) {
+  .craftsmanship__step {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2.4rem;
+    align-items: center;
+  }
+  .craftsmanship__step--reverse {
+    direction: rtl;
+  }
+  .craftsmanship__step--reverse > * {
+    direction: ltr;
+  }
+}
+
+.craftsmanship__step-image {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: var(--media-radius, 0);
+}
+
+.craftsmanship__step-number {
+  font-size: 1.3rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  opacity: 0.6;
+}
+
+/* Instagram feed */
+.instagram-feed__container {
+  min-height: 12rem;
+}
+
+.instagram-feed__placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 12rem;
+  border: 1px dashed rgba(var(--color-foreground), 0.2);
+  text-align: center;
+  padding: 2rem;
+  font-size: 1.4rem;
+  opacity: 0.7;
+}
+
+/* Email capture popup */
+email-popup {
+  display: block;
+}
+
+.email-popup__overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.5);
+  z-index: 998;
+  display: none;
+}
+
+.email-popup__overlay.is-open {
+  display: block;
+}
+
+.email-popup__modal {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: min(46rem, 90vw);
+  background: rgb(var(--color-background));
+  color: rgba(var(--color-foreground), 1);
+  border: 1px solid rgba(var(--color-foreground), 0.15);
+  padding: 3.2rem 2.8rem;
+  z-index: 999;
+  display: none;
+}
+
+.email-popup__modal.is-open {
+  display: block;
+}
+
+.email-popup__close {
+  position: absolute;
+  top: 1.2rem;
+  right: 1.2rem;
+  background: none;
+  border: none;
+  cursor: pointer;
+  width: 2.4rem;
+  height: 2.4rem;
+}
+
+/* WhatsApp floating bubble */
+.whatsapp-bubble {
+  position: fixed;
+  bottom: 2rem;
+  right: 2rem;
+  z-index: 500;
+  width: 5.6rem;
+  height: 5.6rem;
+  border-radius: 50%;
+  background: #25d366;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 0.4rem 1.2rem rgba(0, 0, 0, 0.25);
+}
+
+.whatsapp-bubble svg {
+  width: 3rem;
+  height: 3rem;
+  fill: #ffffff;
+}
+
+/* Shipping estimator */
+.shipping-estimator {
+  display: grid;
+  gap: 1.2rem;
+  padding: 1.6rem;
+  border: 1px solid rgba(var(--color-foreground), 0.15);
+}
+
+.shipping-estimator__baseline {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  font-size: 1.4rem;
+  display: grid;
+  gap: 0.4rem;
+}
+
+.shipping-estimator__row {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.shipping-estimator__result {
+  font-size: 1.4rem;
+  min-height: 1.8rem;
+}
+
+/* Custom order form extras */
+.custom-order-form__file-note {
+  font-size: 1.3rem;
+  opacity: 0.75;
+  margin-top: -0.6rem;
+}
+
+.custom-order-form__field-group {
+  display: grid;
+  gap: 1.6rem;
+  grid-template-columns: 1fr;
+  margin-bottom: 1.6rem;
+}
+
+@media screen and (min-width: 750px) {
+  .custom-order-form__field-group--2col {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+/* ==========================================================================
+   Brand design layer — Nyochhavar
+   Dawn's defaults are deliberately neutral. This layer gives the storefront a
+   quieter, more considered feel appropriate to hand-carved marble: a serif
+   display face, wider letter-spacing, calmer rules, and gold used sparingly
+   as an accent rather than as a block colour.
+   Everything here is additive — no Dawn core file is modified.
+   ========================================================================== */
+
+:root {
+  --brand-gold: #cfb771;
+  --brand-gold-dark: #8c7434;
+  --brand-ink: #24211c;
+  --brand-rule: rgba(140, 116, 52, 0.22);
+}
+
+/* --- Type ----------------------------------------------------------------
+   Cormorant is a high-contrast serif; it needs more line-height and looser
+   tracking than Dawn's default sans to breathe at display sizes. */
+.h0, .h1, h1, .h2, h2 {
+  letter-spacing: 0.02em;
+  line-height: 1.15;
+  font-weight: 400;
+}
+
+.h0, .h1, h1 {
+  letter-spacing: 0.035em;
+}
+
+/* Section headings get a short gold rule instead of relying on size alone. */
+.title-wrapper .title,
+.collection__title .title,
+.section .title {
+  position: relative;
+  padding-bottom: 1.4rem;
+}
+
+.title-wrapper .title::after,
+.collection__title .title::after,
+.section .title::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 4.4rem;
+  height: 1px;
+  background: var(--brand-gold);
+}
+
+/* Centre the rule when the heading itself is centred. */
+.title-wrapper--self-padded-tablet-down .title::after,
+.center .title::after,
+.text-center .title::after {
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+/* --- Buttons -------------------------------------------------------------
+   Dawn's buttons are chunky. Slimmer, wider-tracked buttons read as
+   considered rather than transactional. */
+.button,
+.shopify-challenge__button,
+.customer button {
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  font-size: 1.22rem;
+  min-height: 4.6rem;
+  border-radius: 0;
+}
+
+.button--secondary {
+  letter-spacing: 0.09em;
+}
+
+/* --- Product & collection cards -----------------------------------------
+   The product photography sits on a pale ground, so hard card borders fight
+   the images. Replaced with a soft lift on hover. */
+.card-wrapper .card {
+  border: 0;
+  background: transparent;
+}
+
+.card__inner {
+  border-radius: 2px;
+  overflow: hidden;
+  background: #faf9f6;
+}
+
+.card-wrapper .card__media img,
+.card-wrapper .media img {
+  transition: transform 0.7s cubic-bezier(0.2, 0.6, 0.2, 1);
+}
+
+.card-wrapper:hover .card__media img,
+.card-wrapper:hover .media img {
+  transform: scale(1.035);
+}
+
+.card__content .card__heading {
+  letter-spacing: 0.015em;
+  line-height: 1.3;
+}
+
+.card__heading a::after {
+  outline-offset: 0.4rem;
+}
+
+/* Collection tiles: caption sits below the image, not stamped over it. */
+.collection-list__item .card__heading {
+  font-size: 1.7rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+/* --- Price ---------------------------------------------------------------
+   Prices are supporting information here, not the headline. */
+.price {
+  letter-spacing: 0.02em;
+}
+
+.price__container .price-item {
+  font-size: 1.5rem;
+}
+
+/* --- Hero ----------------------------------------------------------------
+   The text box overlays a light photograph, so it needs real weight. */
+.banner__box {
+  padding: 4.4rem 4rem;
+  border-radius: 2px;
+  max-width: 54rem;
+}
+
+.banner__heading {
+  margin-bottom: 1.6rem;
+}
+
+.banner__text {
+  line-height: 1.7;
+  opacity: 0.92;
+}
+
+.banner__buttons {
+  margin-top: 2.8rem;
+  gap: 1.2rem;
+}
+
+/* --- Header --------------------------------------------------------------
+   Gold wordmark on white needs air around it. */
+.header {
+  padding-top: 1.8rem;
+  padding-bottom: 1.8rem;
+  border-bottom: 1px solid var(--brand-rule);
+}
+
+.header__heading-logo {
+  max-height: 4.2rem;
+  width: auto;
+}
+
+.header__menu-item {
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-size: 1.28rem;
+}
+
+/* --- Footer --------------------------------------------------------------- */
+.footer {
+  border-top: 1px solid var(--brand-rule);
+}
+
+.footer__content-top {
+  padding-bottom: 3.2rem;
+}
+
+/* --- Trust badges / craftsmanship ---------------------------------------
+   These sections carry no photography yet, so they lean on spacing and rules
+   to avoid looking sparse. */
+.trust-badges__grid .trust-badge {
+  padding: 2.4rem 1.6rem;
+}
+
+.trust-badge__title {
+  letter-spacing: 0.04em;
+}
+
+.craftsmanship__step-number {
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  font-size: 1.15rem;
+  color: var(--brand-gold-dark);
+  margin-bottom: 0.6rem;
+}
+
+/* --- Rhythm --------------------------------------------------------------
+   Consistent vertical spacing does more for perceived quality than any single
+   decorative element. */
+@media screen and (min-width: 990px) {
+  .section {
+    --section-rhythm: 7.2rem;
+  }
+
+  /* REMOVED: `.shopify-section + .shopify-section .page-width { padding-top: 0 }`
+     matched every section after the first and flattened the top padding across
+     the whole page above 990px. Section padding is controlled per-section in
+     the theme editor; nothing global should override it. */
+}
+
+/* --- Hero: keep type clear of the framed plate --------------------------
+   Dawn ships `.banner--content-align-left.banner--desktop-transparent
+   .banner__box { max-width: 68rem }` — three classes (0,3,0), and its
+   stylesheet loads AFTER custom.css. So a two-class selector never won and the
+   box stayed 680px at every width, colliding with the plate below 1024px.
+   Adding `.banner` takes this to (0,4,0) so it wins on specificity regardless
+   of load order.
+
+   The plate begins at 64.2% of the artwork. `min(50rem, 40vw)` keeps the copy
+   clear of it from 750px (where Dawn stops overlaying) all the way up. */
+@media screen and (min-width: 750px) {
+  .banner.banner--content-align-left.banner--desktop-transparent .banner__box,
+  .banner.banner--content-align-right.banner--desktop-transparent .banner__box,
+  .banner.banner--desktop-transparent .banner__box {
+    max-width: min(50rem, 40vw);
+  }
+
+  /* Dawn also sets `min-width: 45rem` on .banner__box above 750px. A min-width
+     beats a smaller max-width, which pinned the box at 450px from 768-1024 and
+     kept it colliding with the plate at 768. Release it so max-width governs. */
+  .banner.banner--content-align-left.banner--desktop-transparent .banner__box,
+  .banner.banner--content-align-right.banner--desktop-transparent .banner__box,
+  .banner.banner--desktop-transparent .banner__box {
+    min-width: 0;
+  }
+
+  .banner.banner--desktop-transparent .banner__heading {
+    font-size: clamp(3.2rem, 3.2vw, 5.2rem);
+    line-height: 1.12;
+  }
+}
+
+/* ==========================================================================
+   Design pass 2 — fixes found by screenshotting the full page
+   ========================================================================== */
+
+/* --- Craftsmanship -------------------------------------------------------
+   The alternating two-column layout was applied to every step regardless of
+   whether it had a photo, so with text-only steps half of each row was empty.
+   Use :has() so the editorial layout only kicks in for steps that actually
+   have an image, and lay text-only steps out as a proper card grid. When the
+   client supplies process photos this switches over on its own. */
+@media screen and (min-width: 750px) {
+  .craftsmanship__steps:not(:has(.craftsmanship__step-image)) {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 4.8rem 4rem;
+    margin-top: 4rem;
+  }
+
+  .craftsmanship__step:not(:has(.craftsmanship__step-image)) {
+    display: block;
+    padding-top: 2rem;
+    border-top: 1px solid var(--brand-rule);
+  }
+
+  /* keep the alternating treatment only where there is something to alternate */
+  .craftsmanship__step:has(.craftsmanship__step-image) {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: center;
+  }
+
+  .craftsmanship__step--reverse:not(:has(.craftsmanship__step-image)) {
+    direction: ltr;
+  }
+}
+
+.craftsmanship__step h3 {
+  margin: 0.6rem 0 0.8rem;
+}
+
+.craftsmanship__step .rte p {
+  margin: 0;
+  line-height: 1.75;
+}
+
+/* --- Trust badges --------------------------------------------------------
+   Icons were rendering far too small to register as anything. */
+.trust-badges__grid {
+  gap: 3.2rem;
+}
+
+.trust-badge svg,
+.trust-badge .icon {
+  width: 3.4rem;
+  height: 3.4rem;
+  opacity: 0.85;
+}
+
+.trust-badge__title {
+  font-size: 1.6rem;
+  margin-top: 1.4rem;
+  margin-bottom: 0.6rem;
+}
+
+.trust-badge p {
+  line-height: 1.7;
+  max-width: 30rem;
+  margin-inline: auto;
+}
+
+/* --- Collection tiles ----------------------------------------------------
+   Labels wrapped to different line counts, so the arrows sat at different
+   heights across the row. Fix the caption block height instead. */
+.collection-list__item .card__heading {
+  font-size: 1.4rem;
+  letter-spacing: 0.09em;
+  line-height: 1.45;
+  min-height: 4.2rem;
+}
+
+.collection-list .card__inner {
+  background: #f6f2e9;
+}
+
+/* --- Product cards -------------------------------------------------------
+   Give the media a consistent ground so photos with slightly different
+   backgrounds stop reading as mismatched tiles. */
+.card__inner,
+.card--standard .card__inner {
+  background: #f6f2e9;
+}
+
+.card__content {
+  padding-top: 1.4rem;
+}
+
+/* --- Section rhythm ------------------------------------------------------
+   Headings sat hard against the top edge of each band. */
+.section .title-wrapper,
+.collection__title {
+  margin-bottom: 3.2rem;
+}
+
+/* --- Video hero ----------------------------------------------------------
+   Full-bleed: the media escapes page-width entirely so the video runs edge to
+   edge, while the copy stays inside the normal content column. */
+.hero-video {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: var(--hero-min-h, 70vh);
+  overflow: hidden;
+  background: rgb(var(--color-background));
+}
+
+.hero-video__media {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+.hero-video__el {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+}
+
+.hero-video__placeholder {
+  background: linear-gradient(160deg, #0f2e28, #0a1f1b);
+}
+
+/* Scrim: without it, type over moving footage becomes unreadable the moment a
+   bright frame passes. Slightly stronger on the content side. */
+.hero-video__scrim {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg,
+      rgba(10, 31, 27, calc(var(--hero-scrim, 0.45) + 0.25)) 0%,
+      rgba(10, 31, 27, var(--hero-scrim, 0.45)) 55%,
+      rgba(10, 31, 27, calc(var(--hero-scrim, 0.45) * 0.7)) 100%);
+}
+
+.hero-video__inner {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  padding-top: 6rem;
+  padding-bottom: 6rem;
+}
+
+.hero-video__content {
+  max-width: 60rem;
+}
+
+.hero-video__content--center {
+  max-width: 72rem;
+  margin-inline: auto;
+  text-align: center;
+}
+
+.hero-video__eyebrow {
+  margin: 0 0 1.6rem;
+  font-size: 1.2rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--brand-gold, #cfb771);
+}
+
+.hero-video__heading {
+  margin: 0 0 1.8rem;
+  font-size: clamp(3.4rem, 4.4vw, 6.4rem);
+  line-height: 1.08;
+  letter-spacing: 0.01em;
+  color: rgb(var(--color-foreground));
+}
+
+.hero-video__text {
+  margin: 0;
+  max-width: 46rem;
+  font-size: 1.6rem;
+  line-height: 1.75;
+  opacity: 0.92;
+}
+
+.hero-video__content--center .hero-video__text {
+  margin-inline: auto;
+}
+
+.hero-video__buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.2rem;
+  margin-top: 3.2rem;
+}
+
+.hero-video__content--center .hero-video__buttons {
+  justify-content: center;
+}
+
+@media screen and (max-width: 749px) {
+  .hero-video__inner {
+    padding-top: 4rem;
+    padding-bottom: 4rem;
+  }
+  .hero-video__content {
+    max-width: none;
+    text-align: center;
+  }
+  .hero-video__text {
+    margin-inline: auto;
+  }
+  .hero-video__buttons {
+    justify-content: center;
+  }
+  /* a flat scrim reads better than a side gradient once the copy is centred */
+  .hero-video__scrim {
+    background: rgba(10, 31, 27, calc(var(--hero-scrim, 0.45) + 0.18));
+  }
+}
+
+/* Reduced motion is handled in JS by pausing the video, which leaves the
+   poster frame on screen. Hiding the element with CSS would remove the poster
+   too and leave an empty panel. */
+
+/* --- Verse band ----------------------------------------------------------
+   Pure typography, used to break up consecutive product grids. */
+.verse-band__inner {
+  max-width: 74rem;
+  margin-inline: auto;
+  text-align: center;
+}
+
+.verse-band__mark {
+  margin: 0 0 2.4rem;
+  font-size: 1.8rem;
+  letter-spacing: 0.3em;
+  color: var(--brand-gold, #cfb771);
+}
+
+.verse-band__verse {
+  margin: 0 0 2rem;
+  font-family: var(--font-heading-family);
+  font-size: clamp(2.6rem, 3.4vw, 4.4rem);
+  line-height: 1.35;
+  letter-spacing: 0.02em;
+}
+
+.verse-band__translation {
+  margin: 0 auto 2.4rem;
+  max-width: 52rem;
+  font-size: 1.6rem;
+  line-height: 1.8;
+  opacity: 0.88;
+}
+
+.verse-band__attribution {
+  margin: 0 auto;
+  max-width: 48rem;
+  font-size: 1.3rem;
+  letter-spacing: 0.06em;
+  line-height: 1.7;
+  opacity: 0.65;
+}
+
+.verse-band__attribution::before {
+  content: "";
+  display: block;
+  width: 4rem;
+  height: 1px;
+  margin: 0 auto 2rem;
+  background: var(--brand-gold, #cfb771);
+}
+
+/* --- Editorial split ----------------------------------------------------- */
+.editorial--split {
+  display: grid;
+  gap: 3.2rem;
+  align-items: center;
+}
+
+@media screen and (min-width: 990px) {
+  .editorial--split {
+    grid-template-columns: 1fr 1fr;
+    gap: 6.4rem;
+  }
+
+  .editorial--split.editorial--flip .editorial__media {
+    order: 2;
+  }
+}
+
+.editorial__img {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+}
+
+.editorial__body {
+  max-width: 54rem;
+}
+
+.editorial__eyebrow {
+  margin: 0 0 1.4rem;
+  font-size: 1.2rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--brand-gold-dark, #8c7434);
+}
+
+.editorial__heading {
+  margin: 0 0 1.8rem;
+  font-size: clamp(2.6rem, 3vw, 4rem);
+  line-height: 1.18;
+}
+
+.editorial__text {
+  font-size: 1.55rem;
+  line-height: 1.85;
+}
+
+.editorial__text p {
+  margin: 0 0 1.4rem;
+}
+
+.editorial__points {
+  list-style: none;
+  margin: 2.8rem 0 0;
+  padding: 0;
+  display: grid;
+  gap: 1.6rem;
+}
+
+.editorial__points li {
+  padding-top: 1.6rem;
+  border-top: 1px solid var(--brand-rule, rgba(140, 116, 52, 0.22));
+}
+
+.editorial__point-title {
+  display: block;
+  font-size: 1.45rem;
+  letter-spacing: 0.04em;
+  margin-bottom: 0.4rem;
+}
+
+.editorial__point-text {
+  display: block;
+  font-size: 1.4rem;
+  line-height: 1.7;
+  opacity: 0.78;
+}
+
+.editorial__button {
+  margin-top: 3.2rem;
+}
+
+/* --- Overlay header over the video hero ----------------------------------
+   The header is lifted out of flow so the video starts at the very top of the
+   page and runs behind the nav. Once the hero has scrolled past, the bar takes
+   a solid background so the links stay readable over ordinary content.
+
+   Scoped to `html.has-video-hero`, which is only set when a video hero is
+   actually the first section — every other template keeps Dawn's normal header.
+   ------------------------------------------------------------------------- */
+html.has-video-hero .section-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 6;
+  margin-bottom: 0;
+  background: transparent;
+}
+
+html.has-video-hero .section-header .header-wrapper {
+  background: transparent;
+  border-bottom: 1px solid transparent;
+  transition: background-color 0.35s ease, border-color 0.35s ease;
+}
+
+/* Transparent state: everything reads light against the footage. */
+html.has-video-hero:not(.header-scrolled) .section-header .header,
+html.has-video-hero:not(.header-scrolled) .section-header .header__menu-item,
+html.has-video-hero:not(.header-scrolled) .section-header .header__icon,
+html.has-video-hero:not(.header-scrolled) .section-header .header__icon .icon,
+html.has-video-hero:not(.header-scrolled) .section-header .header__heading-link {
+  color: #f6f2e9;
+}
+
+html.has-video-hero:not(.header-scrolled) .section-header .header__icon .icon {
+  stroke: currentColor;
+}
+
+/* A drop shadow keeps the nav legible when a bright frame passes underneath. */
+html.has-video-hero:not(.header-scrolled) .section-header .header__menu-item,
+html.has-video-hero:not(.header-scrolled) .section-header .header__heading-logo {
+  text-shadow: 0 1px 12px rgba(0, 0, 0, 0.45);
+}
+
+html.has-video-hero:not(.header-scrolled) .section-header .header__heading-logo {
+  filter: drop-shadow(0 1px 10px rgba(0, 0, 0, 0.5));
+}
+
+/* Scrolled state. */
+html.has-video-hero.header-scrolled .section-header .header-wrapper {
+  background: #f6f2e9;
+  border-bottom-color: var(--brand-rule, rgba(140, 116, 52, 0.22));
+}
+
+/* Dawn hides the sticky bar while scrolling down; with an overlay header that
+   reads as the nav disappearing at random, so keep it pinned. */
+html.has-video-hero .shopify-section-header-hidden {
+  transform: none !important;
+}
+
+/* The hero already fills the viewport, so its content needs to clear the
+   overlaid bar rather than sit under it. */
+html.has-video-hero .hero-video__inner {
+  padding-top: calc(6rem + var(--header-h, 7rem));
+}
+
+@media screen and (max-width: 749px) {
+  html.has-video-hero .hero-video__inner {
+    padding-top: calc(4rem + var(--header-h, 6rem));
+  }
+}
+
+/* Dawn draws a rule on .header itself, which is page-width constrained — so it
+   floats as a short line across the video. Move the rule to the full-width
+   wrapper, and only in the scrolled state. */
+html.has-video-hero .section-header .header {
+  border-bottom: none !important;
+  box-shadow: none;
+}
+
+html.has-video-hero:not(.header-scrolled) .section-header,
+html.has-video-hero:not(.header-scrolled) .section-header .header-wrapper {
+  box-shadow: none;
+}
+
+/* The transparent-header rule above sets everything in the bar to ivory so it
+   reads over the video. But Dawn reuses `.header__menu-item` for dropdown links
+   too, and those sit inside a light popup — giving ivory text on an ivory
+   panel. Same applies to the mobile drawer and the search modal, which are all
+   rendered inside .section-header. Reset anything inside a popup surface back
+   to its own scheme's foreground. */
+html.has-video-hero .section-header .header__submenu,
+html.has-video-hero .section-header .header__submenu a,
+html.has-video-hero .section-header .header__submenu .header__menu-item,
+html.has-video-hero .section-header .mega-menu__content,
+html.has-video-hero .section-header .mega-menu__content a,
+html.has-video-hero .section-header .menu-drawer,
+html.has-video-hero .section-header .menu-drawer a,
+html.has-video-hero .section-header .menu-drawer__menu-item,
+html.has-video-hero .section-header .search-modal,
+html.has-video-hero .section-header .search-modal a,
+html.has-video-hero .section-header .search-modal input,
+html.has-video-hero .section-header predictive-search,
+html.has-video-hero .section-header predictive-search a {
+  color: rgba(var(--color-foreground), 0.78);
+  text-shadow: none;
+}
+
+html.has-video-hero .section-header .header__submenu .header__menu-item:hover,
+html.has-video-hero .section-header .menu-drawer__menu-item:hover,
+html.has-video-hero .section-header .mega-menu__content a:hover {
+  color: rgb(var(--color-foreground));
+}
+
+/* Icons inside those panels follow the same rule. */
+html.has-video-hero .section-header .menu-drawer .icon,
+html.has-video-hero .section-header .search-modal .icon {
+  color: rgb(var(--color-foreground));
+}
+
+/* --- Quote panel ---------------------------------------------------------
+   Replaces price + add-to-cart on products that are priced by enquiry. */
+.quote-panel {
+  max-width: 72rem;
+  border: 1px solid var(--brand-rule, rgba(140, 116, 52, 0.22));
+  padding: 3.2rem;
+}
+
+.quote-panel__title {
+  margin: 0 0 0.8rem;
+  font-size: clamp(2.2rem, 2.4vw, 3rem);
+}
+
+.quote-panel__note {
+  margin: 0;
+  font-size: 1.45rem;
+  line-height: 1.7;
+  opacity: 0.8;
+}
+
+.quote-panel__sizes {
+  border: 0;
+  padding: 0;
+  margin: 2.8rem 0 0;
+}
+
+.quote-panel__legend {
+  padding: 0;
+  font-size: 1.2rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  opacity: 0.65;
+  margin-bottom: 1.2rem;
+}
+
+.quote-panel__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+}
+
+.quote-chip input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.quote-chip span {
+  display: inline-block;
+  padding: 0.9rem 1.6rem;
+  border: 1px solid rgba(var(--color-foreground), 0.25);
+  font-size: 1.35rem;
+  letter-spacing: 0.03em;
+  cursor: pointer;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.quote-chip input:checked + span {
+  border-color: rgb(var(--color-button));
+  background: rgb(var(--color-button));
+  color: rgb(var(--color-button-text));
+}
+
+/* Keyboard users must still be able to see which chip has focus. */
+.quote-chip input:focus-visible + span {
+  outline: 2px solid rgb(var(--color-foreground));
+  outline-offset: 2px;
+}
+
+.quote-panel__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.2rem;
+  margin-top: 3.2rem;
+}
+
+.quote-panel__reassurance {
+  margin: 2.4rem 0 0;
+  font-size: 1.35rem;
+  line-height: 1.75;
+  opacity: 0.7;
+}
+
+/* Prices are meaningless while everything is quoted, so hide them on cards
+   and on the product page rather than showing a placeholder number. */
+body.quote-mode .price,
+body.quote-mode .card__content .price,
+body.quote-mode .product__info-container .price {
+  display: none;
+}
+
+/* ===================================================================
+   Mandir sections
+   The homepage used to be a collection list followed by a product grid.
+   The client wants six specific murtis met one at a time instead, with a
+   mandir feel, so these two sections replace both. The arch is drawn
+   (snippets/torana-arch) rather than photographed — there is no mandir
+   photography yet, and an arch photo behind a cut-out murti would fight
+   the white product backgrounds.
+   =================================================================== */
+
+.mandir-niche__grid {
+  display: grid;
+  gap: 4rem 6rem;
+  align-items: center;
+}
+
+@media screen and (min-width: 990px) {
+  .mandir-niche__grid { grid-template-columns: minmax(0, 0.95fr) minmax(0, 1fr); }
+  /* The copy column is ordered first in the markup for screen readers only
+     when the image sits right; otherwise source order already matches. */
+  .mandir-niche--right .mandir-niche__plinth { order: 2; }
+}
+
+/* The plinth is what keeps a cut-out murti from floating. The product photos
+   have no contact shadow of their own, so the section supplies the ground:
+   a seated base under the arch plus a soft ellipse where it meets it. */
+.mandir-niche__plinth { position: relative; }
+
+.mandir-niche__plinth::after {
+  content: '';
+  position: absolute;
+  left: 8%;
+  right: 8%;
+  bottom: -0.6rem;
+  height: 2.2rem;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at center,
+              rgba(36, 33, 28, 0.17) 0%, rgba(36, 33, 28, 0) 72%);
+  pointer-events: none;
+}
+
+.mandir-niche__arch,
+.mandir-row__arch {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  -webkit-clip-path: url(#torana-clip);
+  clip-path: url(#torana-clip);
+  background: rgba(255, 255, 255, 0.92);
+}
+
+/* The gold hairline sits on a second element rather than as a border, because
+   a border follows the box, not the clipped arch. Same path, drawn as an
+   inset ring, so it hugs the arch exactly. */
+.mandir-niche__arch::before,
+.mandir-row__arch::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border: 1px solid var(--brand-rule, rgba(140, 116, 52, 0.22));
+  -webkit-clip-path: url(#torana-clip);
+  clip-path: url(#torana-clip);
+  pointer-events: none;
+}
+
+.mandir-niche__img,
+.mandir-row__img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+}
+
+.mandir-niche__img--empty,
+.mandir-row__img--empty {
+  background: linear-gradient(180deg, #f3efe6 0%, #e8e1d2 100%);
+}
+
+.mandir-niche__eyebrow,
+.mandir-row__ornament {
+  margin: 0 0 1.4rem;
+  font-size: 1.15rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--brand-gold-dark, #8c7434);
+}
+
+.mandir-niche__heading {
+  margin: 0 0 2rem;
+  font-size: clamp(2.8rem, 4vw, 4.4rem);
+  line-height: 1.12;
+  letter-spacing: -0.01em;
+}
+
+.mandir-niche__body { margin-bottom: 2rem; max-width: 46ch; }
+.mandir-niche__body p { margin: 0 0 1.4rem; line-height: 1.8; }
+
+.mandir-niche__detail {
+  margin: 0 0 2.8rem;
+  padding-top: 1.8rem;
+  border-top: 1px solid var(--brand-rule, rgba(140, 116, 52, 0.22));
+  font-size: 1.35rem;
+  letter-spacing: 0.04em;
+  opacity: 0.78;
+  max-width: 46ch;
+}
+
+.mandir-niche__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.9rem;
+  font-size: 1.4rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  text-decoration: none;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid var(--brand-gold, #cfb771);
+  transition: gap 0.2s ease;
+}
+
+.mandir-niche__link:hover { gap: 1.5rem; }
+
+/* ---- row of niches ---- */
+
+.mandir-row__head { text-align: center; margin-bottom: 5.5rem; }
+.mandir-row__ornament { margin-bottom: 1rem; letter-spacing: 0.4em; }
+
+.mandir-row__heading {
+  margin: 0 0 1.2rem;
+  font-size: clamp(2.4rem, 3vw, 3.4rem);
+}
+
+.mandir-row__intro {
+  margin: 0 auto;
+  max-width: 52ch;
+  line-height: 1.8;
+  opacity: 0.8;
+}
+
+.mandir-row__grid {
+  display: grid;
+  gap: 4.5rem 3.5rem;
+  grid-template-columns: 1fr;
+}
+
+@media screen and (min-width: 750px) {
+  .mandir-row__grid--2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .mandir-row__grid--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+.mandir-row__item {
+  display: block;
+  text-decoration: none;
+  color: inherit;
+  text-align: center;
+}
+
+.mandir-row__item .mandir-row__arch {
+  transition: transform 0.45s cubic-bezier(0.2, 0.7, 0.3, 1);
+}
+
+.mandir-row__item:hover .mandir-row__arch { transform: translateY(-0.6rem); }
+
+@media (prefers-reduced-motion: reduce) {
+  .mandir-row__item .mandir-row__arch { transition: none; }
+  .mandir-row__item:hover .mandir-row__arch { transform: none; }
+}
+
+.mandir-row__label {
+  display: block;
+  margin-top: 2.2rem;
+  font-size: 1.7rem;
+  letter-spacing: 0.02em;
+}
+
+.mandir-row__caption {
+  display: block;
+  margin-top: 0.7rem;
+  font-size: 1.3rem;
+  letter-spacing: 0.05em;
+  opacity: 0.68;
+}
+
+/* Safari has shipped clip-path: url() for inline SVG for years, but if it ever
+   fails the arch degrades to a plain rectangle rather than a broken crop. */
+@supports not (clip-path: url(#torana-clip)) {
+  .mandir-niche__arch,
+  .mandir-row__arch { border-radius: 50% 50% 0 0 / 22% 22% 0 0; }
+}
+
+/* Dawn styles links inside .rte and inside buttons, but a bare <a> in a custom
+   section falls through to the browser default, which renders it blue. Visible
+   on the homepage niches, so the brand colour is set explicitly. */
+.mandir-niche__link,
+.mandir-niche__link:visited {
+  color: rgb(var(--color-foreground));
+}
+
+.mandir-niche__link:hover {
+  color: var(--brand-gold-dark, #8c7434);
+  border-bottom-color: var(--brand-gold-dark, #8c7434);
+}

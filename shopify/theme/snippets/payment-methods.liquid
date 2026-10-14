@@ -1,10 +1,9 @@
-<div class="shipping-estimator">
-  <h4>Payment options</h4>
-  <ul>
-    <li>Razorpay: UPI, cards, net banking, wallets (India)</li>
-    <li>PayPal: international card payments</li>
-    <li>Stripe: optional international alternative</li>
-    <li>Bank transfer / NEFT: available for large custom orders</li>
-  </ul>
-  <p class="muted">Gateway activation is completed in Shopify admin after account verification.</p>
-</div>
+{%- comment -%}
+  Payment methods messaging per requirements doc 3.1 — Razorpay + PayPal are
+  must-have, bank transfer/NEFT is optional for large custom orders.
+{%- endcomment -%}
+<ul class="contact-details__list" role="list">
+  <li>Razorpay — UPI, debit/credit cards, net banking, wallets (Indian buyers)</li>
+  <li>PayPal — international card payments (USA, UK, UAE, Canada, Australia)</li>
+  <li>Bank transfer / NEFT — available on request for large custom orders</li>
+</ul>

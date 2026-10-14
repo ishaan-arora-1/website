@@ -1,33 +1,36 @@
 {
   "sections": {
     "main": {
-      "type": "faq-accordion",
+      "type": "main-page",
+      "settings": { "padding_top": 36, "padding_bottom": 0 }
+    },
+    "faq": {
+      "type": "collapsible-content",
       "blocks": {
-        "faq_1": {
-          "type": "faq",
-          "settings": {
-            "question": "Which payment methods are supported?",
-            "answer": "<p>Razorpay for UPI/cards/net banking and PayPal for international cards are supported after account activation.</p>"
-          }
-        },
-        "faq_2": {
-          "type": "faq",
-          "settings": {
-            "question": "How do custom orders work?",
-            "answer": "<p>Submit details, receive quote in 24-48 hours, pay 50% advance, approve progress, pay balance before dispatch.</p>"
-          }
-        },
-        "faq_3": {
-          "type": "faq",
-          "settings": {
-            "question": "Who pays customs duty on international orders?",
-            "answer": "<p>The buyer is responsible for destination-country import duties and taxes.</p>"
-          }
-        }
+        "q1": { "type": "collapsible_row", "settings": { "heading": "How long does a custom order take?", "icon": "stopwatch", "row_content": "<p>Most custom murtis take 2-8 weeks depending on size and complexity, plus shipping time. We'll confirm an exact estimate when we quote your order.</p>" } },
+        "q2": { "type": "collapsible_row", "settings": { "heading": "Do you ship internationally?", "icon": "plane", "row_content": "<p>Yes — we regularly ship to the USA, UK, UAE, Canada and Australia. International delivery typically takes 15-21 days; import duties and taxes are the buyer's responsibility.</p>" } },
+        "q3": { "type": "collapsible_row", "settings": { "heading": "How is my murti packed for shipping?", "icon": "box", "row_content": "<p>Every piece is foam-wrapped and shipped in a custom wooden crate built to its exact dimensions, so it arrives safely regardless of distance.</p>" } },
+        "q4": { "type": "collapsible_row", "settings": { "heading": "What payment methods do you accept?", "icon": "lock", "row_content": "<p>Razorpay (UPI, cards, net banking, wallets) for Indian buyers, and PayPal for international buyers. Bank transfer is available on request for large custom orders.</p>" } },
+        "q5": { "type": "collapsible_row", "settings": { "heading": "Can I get a specific size or finish?", "icon": "ruler", "row_content": "<p>Yes — use our custom order form to specify deity, size, material, colour/finish and base style, and we'll quote accordingly.</p>" } },
+        "q6": { "type": "collapsible_row", "settings": { "heading": "What is your return policy?", "icon": "return", "row_content": "<p>Ready-made murtis can be returned within 7 days if damaged in transit or materially different from the listing. Custom orders are made-to-order and are non-refundable once production has started — see our Returns &amp; Refunds page for full details.</p>" } },
+        "q7": { "type": "collapsible_row", "settings": { "heading": "How do I track my order?", "icon": "truck", "row_content": "<p>You'll receive courier tracking details by email/WhatsApp once your order ships. For custom orders, we also send progress photos before your murti is finished.</p>" } },
+        "q8": { "type": "collapsible_row", "settings": { "heading": "Can I speak to someone before ordering?", "icon": "chat_bubble", "row_content": "<p>Absolutely — message us on WhatsApp or email and we'll help you choose the right size, material and finish.</p>" } }
       },
-      "block_order": ["faq_1", "faq_2", "faq_3"],
-      "settings": {}
+      "block_order": ["q1", "q2", "q3", "q4", "q5", "q6", "q7", "q8"],
+      "settings": {
+        "heading": "Frequently asked questions",
+        "heading_size": "h2",
+        "heading_alignment": "left",
+        "layout": "none",
+        "container_color_scheme": "scheme-2",
+        "color_scheme": "scheme-1",
+        "open_first_collapsible_row": true,
+        "image_ratio": "adapt",
+        "desktop_layout": "image_second",
+        "padding_top": 12,
+        "padding_bottom": 36
+      }
     }
   },
-  "order": ["main"]
+  "order": ["main", "faq"]
 }

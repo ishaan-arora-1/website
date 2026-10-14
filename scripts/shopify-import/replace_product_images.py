@@ -94,7 +94,15 @@ def main():
     ap.add_argument("--dry-run", action="store_true")
     ap.add_argument("--handles", nargs="+", metavar="HANDLE",
                     help="only these products; default is every handle in FOLDER_MAP")
+    ap.add_argument("--source", metavar="DIR",
+                    help="image set to publish; default is the ivory originals")
     args = ap.parse_args()
+
+    global SETS
+    if args.source:
+        SETS = pathlib.Path(args.source).expanduser()
+        if not SETS.is_dir():
+            raise SystemExit(f"no such directory: {SETS}")
 
     catalog = {p["handle"]: p for p in json.loads(CATALOG.read_text())["products"]}
 
