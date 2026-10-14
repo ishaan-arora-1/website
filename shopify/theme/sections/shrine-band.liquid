@@ -1,0 +1,114 @@
+{{ 'custom.css' | asset_url | stylesheet_tag }}
+
+{%- comment -%}
+  A full-bleed photograph of a lit mandir, with a single line of copy over it.
+
+  Every other image on this page is a murti on white. This is the one place the
+  page shows where a murti ends up — lit, garlanded, lived with — which is the
+  whole argument for buying one. It is also the page's darkest moment, so it
+  breaks the run of cream sections.
+
+  Takes image_url rather than an image_picker because the homepage is built
+  from a JSON template and Shopify strips programmatically-set picker
+  references; a CDN url survives the push.
+{%- endcomment -%}
+
+{%- style -%}
+  #shopify-section-{{ section.id }} .shrine-band {
+    min-height: {{ section.settings.height_mobile }}px;
+  }
+  @media screen and (min-width: 750px) {
+    #shopify-section-{{ section.id }} .shrine-band {
+      min-height: {{ section.settings.height }}px;
+    }
+  }
+  /* The copy sits in the left third, and this photograph is at its brightest
+     exactly there — lit diyas and yellow marigolds. So the scrim is a hard
+     left-to-right ramp rather than an even wash: dense enough to read against
+     behind the text, gone by the right edge so the picture still shows. */
+  #shopify-section-{{ section.id }} .shrine-band__overlay {
+    background:
+      linear-gradient(
+        {{ section.settings.gradient_angle }}deg,
+        rgba(10, 20, 16, {{ section.settings.overlay_opacity | divided_by: 100.0 }}) 0%,
+        rgba(10, 20, 16, {{ section.settings.overlay_opacity | divided_by: 145.0 }}) 42%,
+        rgba(10, 20, 16, {{ section.settings.overlay_opacity | divided_by: 420.0 }}) 78%,
+        rgba(10, 20, 16, 0) 100%),
+      linear-gradient(180deg,
+        rgba(10, 20, 16, 0.22) 0%, rgba(10, 20, 16, 0) 38%),
+      /* A soft pool directly behind the text block. The side ramp alone could
+         not hold it: the marigold garland is the brightest thing in the frame
+         and it sweeps right through where the body copy sits. */
+      radial-gradient(120% 95% at 22% 52%,
+        rgba(10, 20, 16, 0.72) 0%, rgba(10, 20, 16, 0.4) 45%, rgba(10, 20, 16, 0) 72%);
+  }
+
+  @media screen and (max-width: 749px) {
+    /* No room for a side ramp on a phone — the copy spans the full width, so
+       the whole frame has to carry it. */
+    #shopify-section-{{ section.id }} .shrine-band__overlay {
+      background: linear-gradient(180deg,
+        rgba(10, 20, 16, 0.78) 0%, rgba(10, 20, 16, 0.62) 55%, rgba(10, 20, 16, 0.72) 100%);
+    }
+  }
+{%- endstyle -%}
+
+<section class="shrine-band" {% if section.settings.image_alt != blank %}aria-label="{{ section.settings.image_alt | escape }}"{% endif %}>
+  {%- if section.settings.image_url != blank -%}
+    <img
+      class="shrine-band__img"
+      src="{{ section.settings.image_url }}"
+      alt="{{ section.settings.image_alt | escape }}"
+      width="1451"
+      height="1084"
+      loading="lazy"
+      decoding="async"
+    >
+  {%- endif -%}
+
+  <div class="shrine-band__overlay"></div>
+
+  <div class="shrine-band__inner page-width">
+    <div class="shrine-band__panel">
+    {%- if section.settings.ornament != blank -%}
+      <p class="shrine-band__ornament" aria-hidden="true">{{ section.settings.ornament }}</p>
+    {%- endif -%}
+
+    {%- if section.settings.heading != blank -%}
+      <h2 class="shrine-band__heading">{{ section.settings.heading }}</h2>
+    {%- endif -%}
+
+    {%- if section.settings.text != blank -%}
+      <p class="shrine-band__text">{{ section.settings.text }}</p>
+    {%- endif -%}
+
+    {%- if section.settings.button_label != blank and section.settings.button_link != blank -%}
+      <a class="button shrine-band__button" href="{{ section.settings.button_link }}">
+        {{ section.settings.button_label }}
+      </a>
+    {%- endif -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Shrine band",
+  "tag": "section",
+  "class": "section section--full",
+  "settings": [
+    { "type": "text", "id": "image_url", "label": "Image URL" },
+    { "type": "text", "id": "image_alt", "label": "Image alt text" },
+    { "type": "text", "id": "ornament", "label": "Ornament", "default": "✦" },
+    { "type": "text", "id": "heading", "label": "Heading" },
+    { "type": "textarea", "id": "text", "label": "Text" },
+    { "type": "text", "id": "button_label", "label": "Button label" },
+    { "type": "url", "id": "button_link", "label": "Button link" },
+    { "type": "range", "id": "overlay_opacity", "min": 0, "max": 90, "step": 5, "unit": "%", "label": "Overlay darkness", "default": 65 },
+    { "type": "range", "id": "gradient_angle", "min": 0, "max": 180, "step": 15, "unit": "deg", "label": "Overlay angle", "default": 90 },
+    { "type": "range", "id": "height", "min": 320, "max": 820, "step": 20, "unit": "px", "label": "Height (desktop)", "default": 620 },
+    { "type": "range", "id": "height_mobile", "min": 280, "max": 700, "step": 20, "unit": "px", "label": "Height (mobile)", "default": 480 }
+  ],
+  "presets": [{ "name": "Shrine band" }]
+}
+{% endschema %}

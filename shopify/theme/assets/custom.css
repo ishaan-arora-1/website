@@ -1448,3 +1448,123 @@ body.quote-mode .product__info-container .price {
   color: var(--brand-gold-dark, #8c7434);
   border-bottom-color: var(--brand-gold-dark, #8c7434);
 }
+
+/* ---- shrine band: the one full-bleed photograph on the homepage ---- */
+
+.shrine-band {
+  position: relative;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  isolation: isolate;
+  /* The copy is cream and sits over the photograph. Until that photograph
+     loads — or if it ever fails — the section must already be dark, or the
+     text is cream on cream and unreadable. */
+  background-color: #0e1a15;
+}
+
+.shrine-band__img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  /* Pan to the left of the frame: the carved mandir and wall there are the
+     darkest part of the photograph, and that is where the copy sits. */
+  object-position: 22% 54%;
+  z-index: -2;
+}
+
+.shrine-band__overlay {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+}
+
+/* The copy sits in its own panel rather than straight on the photograph.
+   Tuning a scrim against this image was a losing game — the marigold garland
+   is the brightest thing in the frame and it sweeps right through where the
+   body text sits, so every scrim dark enough to carry the text also flattened
+   the picture. A panel fixes the contrast whatever the photograph does, and
+   reads as a deliberate caption card rather than a patch. */
+.shrine-band__inner {
+  width: 100%;
+  max-width: 70rem;
+  margin-right: auto;
+  color: #f6f2e9;
+}
+
+.shrine-band__panel {
+  max-width: 56rem;
+  padding: 4.4rem 4.4rem 4.8rem;
+  background: rgba(10, 20, 16, 0.62);
+  -webkit-backdrop-filter: blur(14px) saturate(0.9);
+  backdrop-filter: blur(14px) saturate(0.9);
+  border: 1px solid rgba(207, 183, 113, 0.28);
+}
+
+/* Safari before 18 and any browser without backdrop-filter gets a flat panel
+   that is opaque enough on its own. */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .shrine-band__panel { background: rgba(10, 20, 16, 0.85); }
+}
+
+@media screen and (max-width: 749px) {
+  .shrine-band__panel {
+    padding: 3.2rem 2.4rem 3.6rem;
+    max-width: none;
+  }
+}
+
+.shrine-band__ornament {
+  margin: 0 0 1.6rem;
+  letter-spacing: 0.4em;
+  font-size: 1.3rem;
+  color: var(--brand-gold, #cfb771);
+}
+
+.shrine-band__heading {
+  margin: 0 0 2rem;
+  font-size: clamp(2.9rem, 4.4vw, 4.8rem);
+  line-height: 1.12;
+  color: inherit;
+}
+
+.shrine-band__text {
+  margin: 0 0 3rem;
+  max-width: 44ch;
+  font-size: 1.6rem;
+  line-height: 1.85;
+  opacity: 0.95;
+}
+
+.shrine-band__button {
+  background: var(--brand-gold, #cfb771);
+  color: #24211c;
+  border-color: var(--brand-gold, #cfb771);
+}
+
+/* ---- arch spacing ----
+   Two arches at 3.5rem apart read as one white panel split by a thin line
+   rather than as two shrines. Capping each arch and opening the gap gives
+   every murti its own air. */
+.mandir-row__item { max-width: 38rem; margin-inline: auto; }
+
+@media screen and (min-width: 750px) {
+  .mandir-row__grid--2 { gap: 5rem 8rem; }
+  .mandir-row__grid--3 { gap: 5rem 5.5rem; }
+}
+
+/* On a dark scheme the white product photo becomes a lit niche, which is the
+   effect we want — but it needs a warm rim so it does not look pasted on. */
+.color-scheme-3 .mandir-row__arch,
+.color-scheme-3 .mandir-niche__arch {
+  box-shadow: 0 0 0 1px rgba(207, 183, 113, 0.3), 0 2.4rem 5rem rgba(0, 0, 0, 0.3);
+}
+
+.color-scheme-3 .mandir-row__caption { opacity: 0.75; }
+
+.color-scheme-3 .mandir-niche__plinth::after {
+  background: radial-gradient(ellipse at center,
+              rgba(0, 0, 0, 0.45) 0%, rgba(0, 0, 0, 0) 72%);
+}

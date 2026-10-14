@@ -157,6 +157,52 @@ def check_template_sections():
                     f"'{tpl_kind}'.")
 
 
+def check_template_setting_ids():
+    """Every setting a JSON template sets must exist in that section's schema.
+
+    Shopify ignores a setting whose id is not in the schema. No error, no
+    warning — the value simply never reaches the page. This cost a whole
+    paragraph on the homepage: editorial-split calls its body field `text`,
+    the template said `body`, the push reported success and the copy was
+    just missing. Same failure mode as `current: "Dawn"` above: the push
+    looks fine and the storefront quietly ignores what you wrote.
+    """
+    for tpl in sorted((THEME / "templates").rglob("*.json")):
+        try:
+            data = json.loads(tpl.read_text(encoding="utf-8"))
+        except json.JSONDecodeError:
+            continue  # check_template_sections already reports bad JSON
+
+        for name, sec in (data.get("sections") or {}).items():
+            sch = schema_of(THEME / "sections" / f"{sec.get('type')}.liquid")
+            if not sch:
+                continue
+
+            ids = {s["id"] for s in (sch.get("settings") or []) if s.get("id")}
+            for key in (sec.get("settings") or {}):
+                if key not in ids:
+                    problems.append(
+                        f"templates/{tpl.name}: section '{name}' "
+                        f"({sec.get('type')}) sets '{key}', which is not in "
+                        f"its schema — Shopify will ignore it silently.")
+
+            per_block = {
+                b.get("type"): {s["id"] for s in (b.get("settings") or [])
+                                if s.get("id")}
+                for b in (sch.get("blocks") or [])
+            }
+            for bname, blk in (sec.get("blocks") or {}).items():
+                known = per_block.get(blk.get("type"))
+                if known is None:
+                    continue
+                for key in (blk.get("settings") or {}):
+                    if key not in known:
+                        problems.append(
+                            f"templates/{tpl.name}: block '{name}.{bname}' "
+                            f"({blk.get('type')}) sets '{key}', which is not "
+                            f"in its schema — Shopify will ignore it silently.")
+
+
 def check_inline_richtext():
     """Block-level tags in an inline_richtext setting are rejected."""
     # Map (section type, setting id) -> is inline_richtext
@@ -205,6 +251,7 @@ def main():
     check_template_sections()
     check_range_steps()
     check_inline_richtext()
+    check_template_setting_ids()
 
     if problems:
         print(f"{len(problems)} problem(s) found:\n")

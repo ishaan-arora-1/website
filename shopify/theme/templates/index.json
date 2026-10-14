@@ -155,60 +155,6 @@
         "padding_bottom": 56
       }
     },
-    "craftsmanship_teaser": {
-      "type": "craftsmanship-process",
-      "settings": {
-        "heading": "From marble block to finished murti",
-        "heading_size": "h1",
-        "color_scheme": "scheme-2",
-        "padding_top": 64,
-        "padding_bottom": 64
-      },
-      "blocks": {
-        "s1": {
-          "type": "step",
-          "settings": {
-            "title": "Sourcing the marble",
-            "text": "<p>We select raw marble blocks from trusted Rajasthan quarries, chosen for grain, colour, and structural integrity.</p>"
-          }
-        },
-        "s2": {
-          "type": "step",
-          "settings": {
-            "title": "Roughing out the form",
-            "text": "<p>Skilled karigars block out the basic form of the deity by hand, working from the client's chosen design.</p>"
-          }
-        },
-        "s3": {
-          "type": "step",
-          "settings": {
-            "title": "Detailed hand carving",
-            "text": "<p>Facial features, jewellery, and drapery are carved over several days of fine detail work.</p>"
-          }
-        },
-        "s4": {
-          "type": "step",
-          "settings": {
-            "title": "Polishing and finishing",
-            "text": "<p>Each murti is hand-polished, and painted or antique-finished per the customer's preference.</p>"
-          }
-        },
-        "s5": {
-          "type": "step",
-          "settings": {
-            "title": "Quality check and packing",
-            "text": "<p>Every piece is inspected, then crated and foam-packed for safe domestic or international transit.</p>"
-          }
-        }
-      },
-      "block_order": [
-        "s1",
-        "s2",
-        "s3",
-        "s4",
-        "s5"
-      ]
-    },
     "commission": {
       "type": "editorial-split",
       "blocks": {
@@ -240,8 +186,8 @@
         "c3"
       ],
       "settings": {
-        "image_url": "https://cdn.shopify.com/s/files/1/0768/4669/4572/files/shri_nath_ji_01_front.jpg?v=1791973077",
-        "image_alt": "Black marble Shri Nath Ji murti carved in a single block",
+        "image_url": "https://cdn.shopify.com/s/files/1/0768/4669/4572/files/saraswati-flower-offering.jpg?v=1792006891",
+        "image_alt": "A hand offering a marigold to a white marble Saraswati murti in a wooden mandir",
         "media_position": "right",
         "eyebrow": "Commissions",
         "heading": "Have one made for your mandir",
@@ -272,7 +218,7 @@
         "paragraph": {
           "type": "paragraph",
           "settings": {
-            "paragraph": "Join our list for new arrivals and festival collections. No spam."
+            "text": "<p>Join our list for new arrivals and festival collections. No spam.</p>"
           }
         },
         "form": {
@@ -327,8 +273,8 @@
       "settings": {
         "ornament": "✦",
         "heading": "For the household shrine",
-        "intro": "Two pieces families most often ask us to carve first.",
-        "color_scheme": "scheme-2",
+        "intro": "The two pieces families most often ask us to carve first.",
+        "color_scheme": "scheme-3",
         "padding_top": 96,
         "padding_bottom": 96
       }
@@ -380,6 +326,66 @@
         "padding_top": 96,
         "padding_bottom": 96
       }
+    },
+    "shrine_band": {
+      "type": "shrine-band",
+      "settings": {
+        "image_url": "https://cdn.shopify.com/s/files/1/0768/4669/4572/files/mandir-aarti-scene.jpg?v=1792006891",
+        "image_alt": "A home mandir at aarti: brass diyas lit, marigold garlands and incense before the deities",
+        "ornament": "✦",
+        "heading": "A murti is not bought. It is received.",
+        "text": "It is washed, dressed, garlanded and lit, every morning, for years. That is what we carve for — not a shelf, but a shrine someone keeps.",
+        "button_label": "Commission a murti",
+        "button_link": "shopify://pages/custom-order",
+        "overlay_opacity": 90,
+        "gradient_angle": 90,
+        "height": 620,
+        "height_mobile": 480
+      }
+    },
+    "in_your_home": {
+      "type": "editorial-split",
+      "blocks": {
+        "h1": {
+          "type": "point",
+          "settings": {
+            "title": "Sized to your mandir",
+            "text": "Tell us the height you have. We carve to it rather than to a standard size."
+          }
+        },
+        "h2": {
+          "type": "point",
+          "settings": {
+            "title": "Finished to the room",
+            "text": "Plain white marble, or gold and silver work — as bright or as quiet as the space needs."
+          }
+        },
+        "h3": {
+          "type": "point",
+          "settings": {
+            "title": "Crated for the journey",
+            "text": "Foam-packed and crated. Marble travels once, so it has to travel right."
+          }
+        }
+      },
+      "block_order": [
+        "h1",
+        "h2",
+        "h3"
+      ],
+      "settings": {
+        "image_url": "https://cdn.shopify.com/s/files/1/0768/4669/4572/files/shiv-parivar-in-home.jpg?v=1792006891",
+        "image_alt": "A marble Shiv Parivar murti on a carved console in a Jaipur-style living room",
+        "media_position": "right",
+        "eyebrow": "In your home",
+        "heading": "Carved for the room it will stand in",
+        "color_scheme": "scheme-2",
+        "padding_top": 96,
+        "padding_bottom": 96,
+        "text": "<p>A murti has to sit right in the space that holds it — the height of the mandir, the light it gets, the wood it stands on. Those are the first questions we ask, before any carving starts.</p>",
+        "button_label": "Start a commission",
+        "button_link": "shopify://pages/custom-order"
+      }
     }
   },
   "order": [
@@ -388,8 +394,9 @@
     "niche_swaminarayan",
     "row_devi",
     "makrana",
+    "shrine_band",
     "niche_ram_darbar",
-    "craftsmanship_teaser",
+    "in_your_home",
     "row_vishnu_jain",
     "trust_badges",
     "commission",
