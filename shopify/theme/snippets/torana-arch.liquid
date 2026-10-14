@@ -14,7 +14,16 @@
 
 {%- unless torana_defined -%}
   {%- assign torana_defined = true -%}
-  <svg width="0" height="0" aria-hidden="true" focusable="false" class="torana-defs">
+  {%- comment -%}
+    width/height 0 is not enough: an <svg> is an inline element, so it still
+    generates a line box in whatever block contains it — about 24px of page
+    background showing as a thin stripe above every section that renders this.
+    Taking it out of flow removes the line box entirely. Absolute positioning
+    rather than display:none, because a clipPath inside a display:none subtree
+    is not reliably referencable.
+  {%- endcomment -%}
+  <svg width="0" height="0" aria-hidden="true" focusable="false" class="torana-defs"
+       style="position:absolute;width:0;height:0;overflow:hidden">
     <defs>
       <clipPath id="torana-clip" clipPathUnits="objectBoundingBox">
         <path d="M0,1 L0,0.46

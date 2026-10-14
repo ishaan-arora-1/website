@@ -1568,3 +1568,14 @@ body.quote-mode .product__info-container .price {
   background: radial-gradient(ellipse at center,
               rgba(0, 0, 0, 0.45) 0%, rgba(0, 0, 0, 0) 72%);
 }
+
+/* The clip-path defs carrier. Inline SVG is an inline-level box, so left in
+   flow it contributes a line box — a thin stripe of page background above
+   every arch section, most visible where two same-coloured sections meet. */
+.torana-defs {
+  position: absolute !important;
+  width: 0 !important;
+  height: 0 !important;
+  overflow: hidden;
+  pointer-events: none;
+}
