@@ -49,8 +49,14 @@ OUT = HOME / "Desktop" / "Kunal Sharma Arts - White Background Fixed"
 
 # (folder, filename, strategy)
 REPAIRS = [
+    # Both of these murtis are carved from a single block, so the niche the
+    # deity stands in is a recessed back panel, not an opening. Painting it
+    # white makes the block read as pierced straight through.
     ("Giridhar Lal Ji", "giridhar_lal_ji_01_front.jpg", "fill-enclosed"),
     ("Giridhar Lal Ji", "giridhar_lal_ji_02_left_45.jpg", "fill-enclosed"),
+    ("Giridhar Lal Ji", "giridhar_lal_ji_03_zoom_in.jpg", "fill-enclosed"),
+    ("Shri Nath Ji", "shri_nath_ji_01_front.jpg", "fill-enclosed"),
+    ("Shri Nath Ji", "shri_nath_ji_02_left_45.jpg", "fill-enclosed"),
     ("Shri Nath Ji", "shri_nath_ji_03_zoom_in.jpg", "use-original"),
 ]
 
