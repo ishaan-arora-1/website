@@ -8,7 +8,7 @@
   particular murtis spread through the page rather than listed, so each gets a
   section like this one and the eye meets them one at a time.
 
-  The image sits in a drawn arch (snippets/torana-arch), with the copy beside
+  The image sits in a drawn arch (masked in custom.css), with the copy beside
   it. `image_position` alternates down the page so it reads as a rhythm rather
   than a repeated template.
 {%- endcomment -%}
@@ -42,8 +42,6 @@
     }
   }
 {%- endstyle -%}
-
-{% render 'torana-arch' %}
 
 <div class="color-{{ section.settings.color_scheme }} gradient mandir-niche mandir-niche--{{ section.settings.image_position }}">
   <div class="page-width section-{{ section.id }}-padding">

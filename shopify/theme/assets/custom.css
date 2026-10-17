@@ -1255,7 +1255,7 @@ body.quote-mode .product__info-container .price {
    The homepage used to be a collection list followed by a product grid.
    The client wants six specific murtis met one at a time instead, with a
    mandir feel, so these two sections replace both. The arch is drawn
-   (snippets/torana-arch) rather than photographed — there is no mandir
+   (masked, see below) rather than photographed — there is no mandir
    photography yet, and an arch photo behind a cut-out murti would fight
    the white product backgrounds.
    =================================================================== */
@@ -1291,27 +1291,37 @@ body.quote-mode .product__info-container .price {
   pointer-events: none;
 }
 
+/* The arch is cut with a mask, not with clip-path: url(#svg).
+   SVG clipPath clipping in Blink is binary — a pixel is either in or out, with
+   no partial coverage — so the curve came out visibly stair-stepped. A mask
+   works on the alpha channel, so edge pixels get fractional coverage and the
+   curve is smooth. preserveAspectRatio='none' plus mask-size 100% 100% keeps
+   the old behaviour of stretching the arch to whatever box it is given. */
 .mandir-niche__arch,
 .mandir-row__arch {
   position: relative;
   display: block;
   overflow: hidden;
-  -webkit-clip-path: url(#torana-clip);
-  clip-path: url(#torana-clip);
   background: rgba(255, 255, 255, 0.92);
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath d='M0,100 L0,46 C0,23 13,7.5 37,1.8 L50,0 L63,1.8 C87,7.5 100,23 100,46 L100,100 Z' fill='%23fff'/%3E%3C/svg%3E");
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath d='M0,100 L0,46 C0,23 13,7.5 37,1.8 L50,0 L63,1.8 C87,7.5 100,23 100,46 L100,100 Z' fill='%23fff'/%3E%3C/svg%3E");
+  -webkit-mask-size: 100% 100%;
+  mask-size: 100% 100%;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
 }
 
-/* The gold hairline sits on a second element rather than as a border, because
-   a border follows the box, not the clipped arch. Same path, drawn as an
-   inset ring, so it hugs the arch exactly. */
+/* The gold hairline is the same path drawn as a stroke, laid over the top as a
+   background image. A border cannot be used: it follows the box, not the arch.
+   non-scaling-stroke keeps it 1px even though the viewBox is stretched. */
 .mandir-niche__arch::before,
 .mandir-row__arch::before {
   content: '';
   position: absolute;
   inset: 0;
-  border: 1px solid var(--brand-rule, rgba(140, 116, 52, 0.22));
-  -webkit-clip-path: url(#torana-clip);
-  clip-path: url(#torana-clip);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath d='M0,100 L0,46 C0,23 13,7.5 37,1.8 L50,0 L63,1.8 C87,7.5 100,23 100,46 L100,100 Z' fill='none' stroke='%238c7434' stroke-opacity='0.3' stroke-width='1' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E");
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
   pointer-events: none;
 }
 
@@ -1434,9 +1444,9 @@ body.quote-mode .product__info-container .price {
   opacity: 0.68;
 }
 
-/* Safari has shipped clip-path: url() for inline SVG for years, but if it ever
-   fails the arch degrades to a plain rectangle rather than a broken crop. */
-@supports not (clip-path: url(#torana-clip)) {
+/* Without mask support the arch degrades to a rounded top rather than a
+   broken crop. Every browser we care about has had masks for years. */
+@supports not ((-webkit-mask-image: url('')) or (mask-image: url(''))) {
   .mandir-niche__arch,
   .mandir-row__arch { border-radius: 50% 50% 0 0 / 22% 22% 0 0; }
 }
@@ -1560,11 +1570,13 @@ body.quote-mode .product__info-container .price {
   .mandir-row__grid--3 { gap: 5rem 5.5rem; }
 }
 
-/* On a dark scheme the white product photo becomes a lit niche, which is the
-   effect we want — but it needs a warm rim so it does not look pasted on. */
-.color-scheme-3 .mandir-row__arch,
-.color-scheme-3 .mandir-niche__arch {
-  box-shadow: 0 0 0 1px rgba(207, 183, 113, 0.3), 0 2.4rem 5rem rgba(0, 0, 0, 0.3);
+/* On a dark scheme the white photo becomes a lit niche and wants some depth.
+   box-shadow is no use here: it is painted on the element and the mask then
+   removes it along with everything outside the arch. drop-shadow on the parent
+   reads the masked child's alpha, so the shadow follows the curve. */
+.color-scheme-3 .mandir-row__item,
+.color-scheme-3 .mandir-niche__plinth {
+  filter: drop-shadow(0 1.8rem 3.2rem rgba(0, 0, 0, 0.32));
 }
 
 .color-scheme-3 .mandir-row__caption { opacity: 0.75; }
@@ -1572,17 +1584,6 @@ body.quote-mode .product__info-container .price {
 .color-scheme-3 .mandir-niche__plinth::after {
   background: radial-gradient(ellipse at center,
               rgba(0, 0, 0, 0.45) 0%, rgba(0, 0, 0, 0) 72%);
-}
-
-/* The clip-path defs carrier. Inline SVG is an inline-level box, so left in
-   flow it contributes a line box — a thin stripe of page background above
-   every arch section, most visible where two same-coloured sections meet. */
-.torana-defs {
-  position: absolute !important;
-  width: 0 !important;
-  height: 0 !important;
-  overflow: hidden;
-  pointer-events: none;
 }
 
 /* ---- long-form page copy (about, craftsmanship, policies) ----
