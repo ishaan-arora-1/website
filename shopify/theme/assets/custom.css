@@ -814,11 +814,16 @@ email-popup {
 .hero-video__scrim {
   position: absolute;
   inset: 0;
+  /* Weighted hard to the left, where the copy sits, and clearing by the right
+     so the film still reads. An even wash dark enough for the eyebrow — 12px,
+     so it needs 4.5:1 — flattened the whole frame. This matters more now the
+     hero film is bright white marble rather than the dark bronze it replaced. */
   background:
     linear-gradient(90deg,
-      rgba(10, 31, 27, calc(var(--hero-scrim, 0.45) + 0.25)) 0%,
-      rgba(10, 31, 27, var(--hero-scrim, 0.45)) 55%,
-      rgba(10, 31, 27, calc(var(--hero-scrim, 0.45) * 0.7)) 100%);
+      rgba(10, 31, 27, calc(var(--hero-scrim, 0.45) + 0.40)) 0%,
+      rgba(10, 31, 27, calc(var(--hero-scrim, 0.45) + 0.15)) 34%,
+      rgba(10, 31, 27, calc(var(--hero-scrim, 0.45) * 0.62)) 70%,
+      rgba(10, 31, 27, calc(var(--hero-scrim, 0.45) * 0.38)) 100%);
 }
 
 .hero-video__inner {
@@ -1636,4 +1641,59 @@ body.quote-mode .product__info-container .price {
 .rte a.button:hover {
   color: rgb(var(--color-button-text));
   text-decoration: none;
+}
+
+/* An unframed niche image. The arch is optional on this section now: where the
+   photograph already contains a carved wooden mandir arch, drawing another one
+   over it doubles the motif and crops the real one. Without the arch the image
+   is a plain rectangle, but it keeps the plinth shadow so a cut-out murti on
+   white still has ground under it. */
+.mandir-niche__frame {
+  position: relative;
+  display: block;
+  overflow: hidden;
+}
+
+.mandir-niche__frame:not(.mandir-niche__arch) {
+  border: 1px solid var(--brand-rule, rgba(140, 116, 52, 0.22));
+}
+
+.mandir-niche__frame:not(.mandir-niche__arch) .mandir-niche__img {
+  aspect-ratio: 4 / 5;
+}
+
+/* A photograph fills its frame; a cut-out murti on white must not be cropped. */
+.mandir-niche__frame:not(.mandir-niche__arch) .mandir-niche__img {
+  object-fit: cover;
+}
+
+/* The plinth shadow belongs under a murti standing on white, not under a
+   photograph that has its own floor. */
+.mandir-niche__plinth:has(.mandir-niche__frame:not(.mandir-niche__arch))::after {
+  display: none;
+}
+
+/* ===================================================================
+   Dawn's base.css carries:
+
+       a:empty, ul:empty, div:empty, section:empty, p:empty, … { display: none }
+
+   intended to collapse stray empty elements left behind by the editor. But a
+   decorative overlay is *supposed* to be an empty div — it exists only to
+   carry a gradient — so Dawn hides every one of them.
+
+   This is why the hero video had no scrim at all. The rule computed correctly,
+   the element was in the DOM, and it was display:none the whole time; every
+   adjustment to the gradient changed nothing visible. The shrine band's
+   overlay was hidden the same way, which is why its copy needed a panel
+   before it became readable.
+
+   `div:empty` is (0,1,1), so a single class cannot win. Each selector below
+   is two classes deep deliberately.
+   =================================================================== */
+.hero-video__media .hero-video__scrim,
+.shrine-band .shrine-band__overlay,
+.mandir-niche__frame .mandir-niche__img--empty,
+.mandir-row__arch .mandir-row__img--empty {
+  display: block;
 }

@@ -19,6 +19,7 @@
   if img == blank and product != blank
     assign img = product.featured_image
   endif
+  assign img_url = section.settings.image_url
   assign heading = section.settings.heading
   if heading == blank and product != blank
     assign heading = product.title
@@ -49,8 +50,18 @@
     <div class="mandir-niche__grid">
 
       <div class="mandir-niche__plinth">
-        <div class="mandir-niche__arch">
-          {%- if img != blank -%}
+        <div class="mandir-niche__frame{% if section.settings.show_arch %} mandir-niche__arch{% endif %}">
+          {%- if img_url != blank -%}
+            <img
+              class="mandir-niche__img"
+              src="{{ img_url }}"
+              alt="{{ section.settings.image_alt | default: heading | escape }}"
+              width="1451"
+              height="1084"
+              loading="lazy"
+              decoding="async"
+            >
+          {%- elsif img != blank -%}
             {{ img | image_url: width: 1100 | image_tag:
                  loading: 'lazy',
                  sizes: '(min-width: 990px) 44vw, 92vw',
@@ -100,6 +111,9 @@
   "settings": [
     { "type": "product", "id": "product", "label": "Murti" },
     { "type": "image_picker", "id": "image", "label": "Image override", "info": "Leave empty to use the product's own first image." },
+    { "type": "text", "id": "image_url", "label": "Image URL", "info": "Wins over both of the above. Needed because Shopify strips image_picker references set outside the theme editor." },
+    { "type": "text", "id": "image_alt", "label": "Image alt text" },
+    { "type": "checkbox", "id": "show_arch", "label": "Frame the image in a temple arch", "default": true, "info": "Turn off when the photograph already contains an arch of its own." },
     { "type": "text", "id": "eyebrow", "label": "Eyebrow" },
     { "type": "text", "id": "heading", "label": "Heading", "info": "Leave empty to use the product title." },
     { "type": "richtext", "id": "body", "label": "Body" },

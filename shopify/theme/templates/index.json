@@ -38,14 +38,14 @@
         "buttons"
       ],
       "settings": {
-        "overlay_opacity": 60,
+        "overlay_opacity": 55,
         "content_alignment": "left",
         "height_desktop": 100,
         "height_mobile": 100,
         "color_scheme": "scheme-4",
-        "video_mp4_url": "https://cdn.shopify.com/videos/c/vp/bf5154544da948ad9e3c18a49a501f43/bf5154544da948ad9e3c18a49a501f43.HD-720p-2.1Mbps-92286028.mp4",
-        "video_mp4_url_sd": "https://cdn.shopify.com/videos/c/vp/bf5154544da948ad9e3c18a49a501f43/bf5154544da948ad9e3c18a49a501f43.SD-480p-1.0Mbps-92286028.mp4",
-        "poster_url": "https://cdn.shopify.com/s/files/1/0768/4669/4572/files/preview_images/bf5154544da948ad9e3c18a49a501f43.thumbnail.0000000000.jpg?v=1787345478"
+        "video_mp4_url": "https://cdn.shopify.com/videos/c/vp/8f849c21a7ec4f219e48e960a9a8dcb7/8f849c21a7ec4f219e48e960a9a8dcb7.HD-1080p-3.3Mbps-97991008.mp4",
+        "video_mp4_url_sd": "https://cdn.shopify.com/videos/c/vp/8f849c21a7ec4f219e48e960a9a8dcb7/8f849c21a7ec4f219e48e960a9a8dcb7.SD-480p-1.0Mbps-97991008.mp4",
+        "poster_url": "https://cdn.shopify.com/s/files/1/0768/4669/4572/files/preview_images/8f849c21a7ec4f219e48e960a9a8dcb7.thumbnail.0000000000.jpg?v=1792269670"
       }
     },
     "verse": {
@@ -92,8 +92,8 @@
         "p3"
       ],
       "settings": {
-        "image_url": "https://cdn.shopify.com/s/files/1/0768/4669/4572/files/swaminarayan_jeweled_03_zoom_in.jpg?v=1791973097",
-        "image_alt": "Close view of gold work on a white marble Swaminarayan murti",
+        "image_url": "https://cdn.shopify.com/s/files/1/0768/4669/4572/files/ram-darbar-aarti-mandir.jpg?v=1792269648",
+        "image_alt": "A hand offering a marigold to a white marble Ram Darbar set in a carved wooden mandir",
         "media_position": "left",
         "eyebrow": "The material",
         "heading": "Makrana marble, worked the way it has been for centuries",
@@ -243,7 +243,10 @@
         "image_position": "left",
         "color_scheme": "scheme-1",
         "padding_top": 96,
-        "padding_bottom": 96
+        "padding_bottom": 96,
+        "image_url": "https://cdn.shopify.com/s/files/1/0768/4669/4572/files/swaminarayan_jeweled_03_zoom_in.jpg?v=1791973097",
+        "image_alt": "Close view of hand-applied gold work on a white marble Swaminarayan murti",
+        "show_arch": false
       }
     },
     "row_devi": {
@@ -291,7 +294,8 @@
         "image_position": "right",
         "color_scheme": "scheme-1",
         "padding_top": 96,
-        "padding_bottom": 96
+        "padding_bottom": 96,
+        "show_arch": false
       }
     },
     "row_vishnu_jain": {
@@ -322,7 +326,7 @@
         "ornament": "✦",
         "heading": "Carved to the iconography",
         "intro": "Every attribute in its correct hand. We carve from the shastra, not from a photograph.",
-        "color_scheme": "scheme-2",
+        "color_scheme": "scheme-3",
         "padding_top": 96,
         "padding_bottom": 96
       }
