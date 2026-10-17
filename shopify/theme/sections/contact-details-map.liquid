@@ -42,20 +42,23 @@
           {%- render 'payment-methods' -%}
         </div>
       </div>
-      <div class="contact-details__map">
-        {%- if settings.google_map_embed_url != blank -%}
+      {%- comment -%}
+        No map until there is a map. The empty state used to print a note to
+        whoever was building the site — "add a Google Maps embed URL in Theme
+        settings" — which a customer has no use for and should never see.
+        Without an embed url the column is simply not rendered, and the
+        details beside it take the full width.
+      {%- endcomment -%}
+      {%- if settings.google_map_embed_url != blank -%}
+        <div class="contact-details__map">
           <iframe
             src="{{ settings.google_map_embed_url }}"
             loading="lazy"
             referrerpolicy="no-referrer-when-downgrade"
             title="{{ settings.business_name | default: shop.name }} showroom location"
           ></iframe>
-        {%- else -%}
-          <div class="contact-details__map-placeholder">
-            Add a Google Maps embed URL in Theme settings &gt; Brand &amp; business info to show the showroom location here.
-          </div>
-        {%- endif -%}
-      </div>
+        </div>
+      {%- endif -%}
     </div>
   </div>
 </div>

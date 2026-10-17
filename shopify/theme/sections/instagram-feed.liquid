@@ -27,11 +27,14 @@
       <div id="{{ container_id }}" class="instagram-feed__container"></div>
       <script src="{{ settings.instagram_embed_code }}" async></script>
     {%- else -%}
-      <div class="instagram-feed__placeholder">
-        Add your Instagram embed widget script URL in Theme settings &gt; Growth &amp; retention to show your feed here.
-        This section renders a container with id="{{ container_id }}" for the script to mount into — confirm your
-        provider's snippet targets that same id (override it in settings if your provider requires a different one).
-      </div>
+      {%- comment -%}
+        Unconfigured, so nothing is rendered. This used to print setup notes
+        addressed to whoever was building the site, which a customer has no
+        use for. The section is not on any template today, but it is one click
+        away in the theme editor, so it must not be able to leak that text.
+        The setup detail now lives in the schema's own info field, which only
+        the editor shows.
+      {%- endcomment -%}
     {%- endif -%}
   </div>
 </div>

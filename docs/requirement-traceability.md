@@ -1,5 +1,10 @@
 # Requirement Traceability Checklist
 
+> **Note:** The theme was rebuilt on Shopify's Dawn base — see
+> `docs/dawn-migration-notes.md` for what changed and for the post-migration
+> audit fixes. File references below have been re-verified against the current
+> `shopify/theme/` tree.
+
 Status legend:
 - `[x]` implemented in this repository
 - `[~]` implemented as scaffolding + requires external account activation
@@ -17,10 +22,10 @@ Status legend:
 
 ### Core commerce pages
 - [x] Home page with hero, featured categories, bestsellers, trust badges (`templates/index.json`).
-- [x] Shop/all products with filter UI for deity/material/size/price (`sections/main-collection.liquid`).
+- [x] Shop/all products with filter UI for deity/material/size/price (`templates/collection.json` → `sections/main-collection-product-grid.liquid`, native Shopify facets).
 - [x] Deity collection support (seed handles for Ganesh Ji, Radha Krishna, Shiv Ji, Hanuman Ji, Durga Maa, Ram Darbar, Sai Baba, Lakshmi Ji, Buddha, Saraswati Maa, others) (`data/collections.seed.json`).
-- [x] Product detail page with multi-image support, size/variant selector, material details, WhatsApp CTA, related products (`sections/main-product.liquid`, `sections/cross-sell-upsell.liquid`).
-- [x] Cart page (`templates/cart.json`, `sections/main-cart.liquid`).
+- [x] Product detail page with multi-image support, size/variant selector, material details, WhatsApp CTA, related products (`sections/main-product.liquid`, `sections/product-murti-details.liquid`, `sections/related-products.liquid`).
+- [x] Cart page (`templates/cart.json` → `sections/main-cart-items.liquid`, `sections/main-cart-footer.liquid`, `sections/cart-shipping-info.liquid`).
 - [~] Checkout page support prepared; final gateway/shipping activation in Shopify admin.
 - [~] Order confirmation/thank-you behavior documented for Shopify notification templates (`docs/integration-placeholders.md`).
 
@@ -39,7 +44,7 @@ Status legend:
 ### Policy and support pages
 - [x] Shipping policy page (`templates/page.shipping-policy.json`).
 - [x] Returns and refund policy page (`templates/page.returns-refunds.json`).
-- [x] Privacy policy page (`templates/page.privacy.json`).
+- [x] Privacy policy page (`templates/page.privacy-policy.json`).
 - [x] Terms and conditions page (`templates/page.terms.json`).
 - [x] FAQ page (`templates/page.faq.json`).
 
@@ -53,9 +58,9 @@ Status legend:
 ### 3.2 Shipping and delivery
 - [~] Shiprocket/Shyplite integration placeholders.
 - [~] DHL/FedEx API placeholder strategy.
-- [x] Shipping cost calculator UI on product and cart with fallback mode.
+- [x] Shipping cost calculator UI on product page, cart, and shipping policy page (`snippets/shipping-estimator.liquid`); fallback windows by default, live app-proxy rates when `shipping_estimator_mode` is set to API mode.
 - [x] Fragile packing note implemented in storefront messaging.
-- [x] Estimated delivery timeline on product/cart.
+- [x] Estimated delivery timeline shown up-front on product and cart (domestic + international windows from theme settings).
 - [x] Custom-order dispatch rule (balance before dispatch) visible in cart/custom pages.
 
 ### 3.3 Custom/commission order flow
@@ -79,7 +84,7 @@ Status legend:
 ### 3.5 Product catalog requirements
 - [x] Minimum 5 product photo requirement encoded in seed docs and product UX fallback text.
 - [x] Neutral-background primary image guidance captured in seed notes.
-- [x] Product video embed section implemented.
+- [x] Product video supported natively as Shopify product media (`snippets/product-media.liquid`) plus the standalone `sections/video.liquid`.
 - [x] Product variants support (size and finish).
 - [x] Weight and dimensions fields included via metafield references and seed requirements.
 - [x] SEO title pattern captured in seeded catalog data.
@@ -105,7 +110,7 @@ Status legend:
 
 ### 4.3 Local and maps SEO
 - [>] Google Business Profile claim/verify is external action.
-- [x] Geo meta tags (Jaipur, Rajasthan, IN) implemented from settings.
+- [x] Geo meta tags (Jaipur, IN-RJ) from settings (`snippets/geo-meta-tags.liquid`); region uses the ISO 3166-2 `meta_region_code` setting, with optional lat/long for `geo.position`/`ICBM`.
 - [x] Google Maps embed on contact page.
 - [x] NAP centralized in theme settings.
 - [x] Google review CTA in testimonials section.
@@ -134,12 +139,12 @@ Status legend:
 - [x] Product + breadcrumb schema added.
 
 ### Phase 3 requirements (growth layer)
-- [x] Email capture popup scaffolded.
+- [x] Email capture popup (`sections/email-capture-popup.liquid`) with working post-signup suppression and Escape-to-close.
 - [~] Abandoned cart automation connector documented.
 - [x] Blog section scaffolding for festival content.
 - [~] Instagram embed placeholder.
 - [x] Product video embeds.
-- [~] Google Shopping feed field + setup doc.
+- [>] Google Shopping feed via the Google & YouTube sales channel (app-side; no theme setting — see `docs/integration-placeholders.md`).
 - [x] Wishlist local-storage scaffold.
 - [x] WIP gallery.
 - [x] Cross-sell/upsell sections.

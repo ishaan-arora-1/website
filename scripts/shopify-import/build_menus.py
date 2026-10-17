@@ -5,9 +5,11 @@ Shopify's default menus point at Home / Catalog / Contact and a lone Search
 link, none of which reflect this store. This replaces both with menus built
 around the deity collections and the real pages.
 
-The four legal pages are deliberately still drafts, so they are linked but
-will 404 for customers until they are published — that is intentional and
-tracked in docs/go-live-checklist.md.
+The four legal pages are published and linked. Reviews and Work in Progress
+are deliberately absent: neither could be filled without inventing customer
+quotes or workshop photographs, so both pages are unpublished and their links
+removed rather than left pointing at a placeholder. Put them back here the day
+real reviews and real workshop photos exist.
 
 Usage:
     python3 scripts/shopify-import/build_menus.py --dry-run
@@ -48,7 +50,6 @@ MAIN = [
     ("Custom Orders", "/pages/custom-order", [
         ("Commission a Murti", "/pages/custom-order"),
         ("How It Works", "/pages/how-it-works"),
-        ("Work in Progress", "/pages/wip-gallery"),
     ]),
     ("Craftsmanship", "/pages/craftsmanship", []),
     ("About", "/pages/about", []),
@@ -61,7 +62,6 @@ FOOTER = [
     ("Privacy Policy", "/pages/privacy-policy", []),
     ("Terms & Conditions", "/pages/terms", []),
     ("FAQs", "/pages/faq", []),
-    ("Reviews", "/pages/testimonials", []),
     ("Contact", "/pages/contact", []),
 ]
 

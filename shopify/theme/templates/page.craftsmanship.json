@@ -2,23 +2,68 @@
   "sections": {
     "main": {
       "type": "main-page",
-      "settings": { "padding_top": 36, "padding_bottom": 0 }
+      "settings": {
+        "padding_top": 36,
+        "padding_bottom": 0
+      }
     },
     "process": {
       "type": "craftsmanship-process",
-      "settings": { "heading": "From marble block to finished murti", "heading_size": "h2", "color_scheme": "scheme-1", "padding_top": 12, "padding_bottom": 36 }
-    },
-    "wip": {
-      "type": "wip-gallery",
-      "blocks": {
-        "p1": { "type": "photo", "settings": { "stage": "Roughing out", "title": "Ganesh Ji, 24 inch", "text": "Base block roughed out from a single marble slab before detailed carving begins." } },
-        "p2": { "type": "photo", "settings": { "stage": "Detailed carving", "title": "Radha Krishna, 18 inch", "text": "Facial features and drapery detail carved by hand over several days." } },
-        "p3": { "type": "photo", "settings": { "stage": "Polishing", "title": "Shiv Parivar, 30 inch", "text": "Final hand-polishing pass before painting or antique finishing." } },
-        "p4": { "type": "photo", "settings": { "stage": "Crating", "title": "Hanuman Ji, 36 inch", "text": "Foam-packed and crated for international shipping." } }
+      "settings": {
+        "heading": "From marble block to finished murti",
+        "heading_size": "h2",
+        "color_scheme": "scheme-1",
+        "padding_top": 12,
+        "padding_bottom": 36
       },
-      "block_order": ["p1", "p2", "p3", "p4"],
-      "settings": { "heading": "Recent work in progress", "subheading": "A glimpse into the workshop.", "heading_size": "h2", "color_scheme": "scheme-2", "padding_top": 36, "padding_bottom": 36 }
+      "blocks": {
+        "s1": {
+          "type": "step",
+          "settings": {
+            "title": "Choosing the block",
+            "text": "<p>Marble is selected at the quarry for grain, colour and soundness. A block that looks sound outside can carry a hidden fault line, and one that fails does so after days of work.</p>"
+          }
+        },
+        "s2": {
+          "type": "step",
+          "settings": {
+            "title": "Roughing out the form",
+            "text": "<p>The karigar blocks out the figure by hand from the single piece of stone, working to the agreed height and proportions.</p>"
+          }
+        },
+        "s3": {
+          "type": "step",
+          "settings": {
+            "title": "Carving the detail",
+            "text": "<p>Features, jewellery, drapery, the vahana and the base are worked over several days. There is no undoing a deep cut in marble.</p>"
+          }
+        },
+        "s4": {
+          "type": "step",
+          "settings": {
+            "title": "Polishing and finishing",
+            "text": "<p>Each piece is hand-polished, then left plain or taken further — gold and silver work, painted detail, or an antique finish.</p>"
+          }
+        },
+        "s5": {
+          "type": "step",
+          "settings": {
+            "title": "Inspection, crating, dispatch",
+            "text": "<p>The finished murti is checked, then foam-packed and crated in a case built for its size. Marble travels once.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "s1",
+        "s2",
+        "s3",
+        "s4",
+        "s5"
+      ]
     }
   },
-  "order": ["main", "process", "wip"]
+  "order": [
+    "main",
+    "process"
+  ]
 }

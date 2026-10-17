@@ -203,6 +203,39 @@ def check_template_setting_ids():
                             f"in its schema — Shopify will ignore it silently.")
 
 
+def check_contact_settings():
+    """Contact settings that silently delete a CTA when they are blank.
+
+    `shopify theme push` uploads config/settings_data.json, so a stale local
+    copy overwrites whatever was set in the theme editor. That happened: the
+    WhatsApp number was entered in the editor, a later push reset it to "",
+    and every WhatsApp link on the store — the floating bubble and the quote
+    button that is the only call to action on a product page — disappeared
+    without any error. Nothing in a push warns you.
+    """
+    data = THEME / "config" / "settings_data.json"
+    if not data.exists():
+        return
+    try:
+        current = (json.loads(data.read_text(encoding="utf-8")) or {}).get("current")
+    except json.JSONDecodeError:
+        return  # check_settings_current_is_materialised reports this
+    if not isinstance(current, dict):
+        return
+
+    required = {
+        "whatsapp_number":
+            "every wa.me link disappears, including the product quote button",
+        "business_name":
+            "the storefront falls back to the Shopify shop name",
+    }
+    for key, effect in required.items():
+        if key in current and not str(current[key]).strip():
+            problems.append(
+                f"config/settings_data.json: '{key}' is blank — {effect}. "
+                f"Pushing this overwrites whatever is set in the theme editor.")
+
+
 def check_inline_richtext():
     """Block-level tags in an inline_richtext setting are rejected."""
     # Map (section type, setting id) -> is inline_richtext
@@ -252,6 +285,7 @@ def main():
     check_range_steps()
     check_inline_richtext()
     check_template_setting_ids()
+    check_contact_settings()
 
     if problems:
         print(f"{len(problems)} problem(s) found:\n")
