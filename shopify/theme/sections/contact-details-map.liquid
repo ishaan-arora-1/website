@@ -37,10 +37,15 @@
             <li>Showroom: {{ settings.business_address }}</li>
           {%- endif -%}
         </ul>
-        <div style="margin-top: 2.4rem;">
-          <h3 class="h6">Payment methods accepted</h3>
-          {%- render 'payment-methods' -%}
-        </div>
+      </div>
+      {%- comment -%}
+        Payment methods are a sibling of the contact list, not nested inside
+        it, so that when there is no map the two of them can share the row.
+        Nested, the grid had one child, and the second track sat empty.
+      {%- endcomment -%}
+      <div class="contact-details__payments">
+        <h3 class="h6">Payment methods accepted</h3>
+        {%- render 'payment-methods' -%}
       </div>
       {%- comment -%}
         No map until there is a map. The empty state used to print a note to

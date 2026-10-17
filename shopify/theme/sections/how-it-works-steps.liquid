@@ -15,7 +15,7 @@
 {%- endstyle -%}
 
 <div class="color-{{ section.settings.color_scheme }} gradient">
-  <div class="page-width page-width--narrow section-{{ section.id }}-padding">
+  <div class="page-width section-{{ section.id }}-padding">
     {%- if section.settings.heading != blank -%}
       <div class="title-wrapper title-wrapper--no-top-margin">
         <h2 class="title inline-richtext {{ section.settings.heading_size }}">{{ section.settings.heading }}</h2>
@@ -39,7 +39,13 @@
 
     {%- if section.settings.show_detail_list -%}
       <div class="how-it-works__detail-list">
-        {%- assign detail_steps = 'Customer submits intake form|Deity, size, material, colour, base, special instructions, reference image upload, budget and timeline.,Team reviews and sends quote|Within 24-48 hours via email or WhatsApp.,50% advance payment|Paid via Razorpay, PayPal, or bank transfer.,Production begins|Estimated 2-8 weeks depending on size and complexity.,Progress photos sent|A midway update via WhatsApp or email so you can see your murti taking shape.,Customer approves|Final sign-off before polishing and packing begins.,Balance payment|The remaining 50% is paid before dispatch.,Shipment and tracking|Courier details are shared and fragile packing is confirmed before pickup.' | split: ',' -%}
+        {%- comment -%}
+          Split on ~ and not on a comma. The descriptions are full sentences
+          and several contain commas, so a comma delimiter tore them apart:
+          "Deity, size, material, colour…" became four separate steps
+          numbered 1 to 4, each with an empty description.
+        {%- endcomment -%}
+        {%- assign detail_steps = 'Customer submits intake form|Deity, size, material, colour, base, special instructions, reference image upload, budget and timeline.~Team reviews and sends quote|Within 24-48 hours via email or WhatsApp.~50% advance payment|Paid via Razorpay, PayPal, or bank transfer.~Production begins|Estimated 2-8 weeks depending on size and complexity.~Progress photos sent|A midway update via WhatsApp or email so you can see your murti taking shape.~Customer approves|Final sign-off before polishing and packing begins.~Balance payment|The remaining 50% is paid before dispatch.~Shipment and tracking|Courier details are shared and fragile packing is confirmed before pickup.' | split: '~' -%}
         {%- for step in detail_steps -%}
           {%- assign step_parts = step | split: '|' -%}
           <div class="how-it-works__detail-row">

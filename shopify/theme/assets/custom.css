@@ -1697,3 +1697,71 @@ body.quote-mode .product__info-container .price {
 .mandir-row__arch .mandir-row__img--empty {
   display: block;
 }
+
+/* ===================================================================
+   One gutter per page.
+
+   Dawn's `.page-width--narrow` centres a 72.6rem column and drops its padding
+   to zero above 990px. Used on some sections of a page and not others, the
+   left edge jumps — on About the body copy began at 142px and the trust
+   badges below it at 50px, so the page looked broken rather than narrow. The
+   long-form sections now share the normal `.page-width` container, and the
+   reading measure is set on the copy itself instead of on the container.
+   =================================================================== */
+
+.main-page-title,
+.rte > h2,
+.rte > h3,
+.rte > p,
+.rte > ul,
+.rte > ol,
+.rte > blockquote {
+  max-width: 68ch;
+}
+
+/* A figure is the one thing that should be allowed to outrun the measure. */
+.rte .page-figure { max-width: 86rem; }
+
+/* Forms were sized by the narrow container; without it they would run the
+   full width of the page, which is unusable. */
+.contact .contact__fields,
+.contact .field,
+.contact .text-area,
+.contact__button {
+  max-width: 62rem;
+}
+
+.contact .contact__fields { width: 100%; }
+
+@media screen and (min-width: 750px) {
+  .custom-order-form__field-group--2col { max-width: 62rem; }
+}
+
+/* The map column is only rendered when there is a map. Without it the grid
+   kept its two tracks and the details sat in a half-width column with dead
+   space beside them, unbordered and looking unfinished. With no map the
+   details become a bordered card and the contact methods sit beside the
+   payment methods, so the row is still a row. */
+.contact-details__grid:not(:has(.contact-details__map)) {
+  grid-template-columns: 1fr;
+  border: 1px solid var(--brand-rule, rgba(140, 116, 52, 0.22));
+  padding: 3.2rem;
+}
+
+@media screen and (min-width: 750px) {
+  .contact-details__grid:not(:has(.contact-details__map)) {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 3.2rem 5rem;
+    padding: 4rem 4.4rem;
+  }
+  .contact-details__grid:not(:has(.contact-details__map)) > * { min-width: 0; }
+}
+
+.contact-details__payments h3 { margin-top: 0; }
+
+/* With a map present the payments block sits under the contact list in the
+   left column rather than taking a track of its own. */
+.contact-details__grid:has(.contact-details__map) .contact-details__payments {
+  grid-column: 1;
+  margin-top: 2.4rem;
+}
