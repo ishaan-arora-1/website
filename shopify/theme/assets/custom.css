@@ -1242,12 +1242,48 @@ html.has-video-hero .section-header .search-modal .icon {
   opacity: 0.7;
 }
 
-/* Prices are meaningless while everything is quoted, so hide them on cards
-   and on the product page rather than showing a placeholder number. */
-body.quote-mode .price,
-body.quote-mode .card__content .price,
-body.quote-mode .product__info-container .price {
+.quote-panel__from {
+  margin: 0 0 0.6rem;
+  font-size: 1.2rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  opacity: 0.7;
+}
+
+.quote-panel__from-amount {
+  display: inline-block;
+  margin-left: 0.4rem;
+  font-size: 2.2rem;
+  letter-spacing: 0.02em;
+  text-transform: none;
+  opacity: 1;
+}
+
+/* A full price is still meaningless — nothing here sells at a fixed number —
+   so Dawn's price stays hidden. What is shown instead is the opening price,
+   rendered by snippets/price-from and marked `price--from`, which only exists
+   on a product the owner has actually quoted. */
+body.quote-mode .price:not(.price--from),
+body.quote-mode .card__content .price:not(.price--from),
+body.quote-mode .product__info-container .price:not(.price--from) {
   display: none;
+}
+
+.price--from .price__regular {
+  display: flex;
+  align-items: baseline;
+  gap: 0.6rem;
+}
+
+.price--from .price__from-label {
+  font-size: 1.1rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  opacity: 0.6;
+}
+
+.price--from .price-item--regular {
+  letter-spacing: 0.02em;
 }
 
 /* ===================================================================
@@ -1602,6 +1638,13 @@ body.quote-mode .product__info-container .price {
   margin: 4rem 0;
 }
 
+/* A portrait photograph at the full figure width would stand over a thousand
+   pixels tall and push everything after it off the screen. Narrowed, it ends
+   up about as tall as a landscape one beside it. */
+.rte .page-figure--portrait {
+  max-width: 42rem;
+}
+
 .rte .page-figure img {
   display: block;
   width: 100%;
@@ -1720,8 +1763,9 @@ body.quote-mode .product__info-container .price {
   max-width: 68ch;
 }
 
-/* A figure is the one thing that should be allowed to outrun the measure. */
-.rte .page-figure { max-width: 86rem; }
+/* A figure is the one thing that should be allowed to outrun the measure —
+   except a portrait one, which is held narrow above. */
+.rte .page-figure:not(.page-figure--portrait) { max-width: 86rem; }
 
 /* Forms were sized by the narrow container; without it they would run the
    full width of the page, which is unusable. */

@@ -43,6 +43,18 @@
     <div class="quote-panel" data-quote-panel>
       <div class="quote-panel__head">
         <h2 class="quote-panel__title">{{ section.settings.heading }}</h2>
+        {%- comment -%}
+          The owner has quoted an opening price for some murtis and not for
+          others. Where there is one it goes here, directly above the note
+          saying what moves it; where there is none the panel reads exactly
+          as it did before.
+        {%- endcomment -%}
+        {%- if product.price > 0 -%}
+          <p class="quote-panel__from">
+            Starts from
+            <span class="quote-panel__from-amount">{{ product.price | money_without_trailing_zeros }}</span>
+          </p>
+        {%- endif -%}
         {%- if price_note != blank -%}
           <p class="quote-panel__note">{{ price_note }}</p>
         {%- endif -%}

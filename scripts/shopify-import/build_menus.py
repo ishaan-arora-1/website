@@ -42,10 +42,16 @@ MAIN = [
         ("Hanuman Ji", "/collections/hanuman-ji"),
         ("Ram Darbar", "/collections/ram-darbar"),
         ("Saraswati Maa", "/collections/saraswati-maa"),
+        # The owner's own categories include one he calls "Mata ji" — Durga,
+        # Mahakali, Meldi and Khodiyar. The collection existed but had never
+        # been linked from anywhere, so nobody browsing the store could find
+        # any of them.
+        ("Mata Ji", "/collections/devi-murtis"),
         ("Vishnu Ji", "/collections/vishnu-ji"),
         ("Shrinathji", "/collections/shrinathji"),
         ("Swaminarayan", "/collections/swaminarayan"),
-        ("Jain Murtis", "/collections/jain-murtis"),
+        # Every other entry here is a bare name, so this one is too.
+        ("Jain", "/collections/jain-murtis"),
     ]),
     ("Custom Orders", "/pages/custom-order", [
         ("Commission a Murti", "/pages/custom-order"),

@@ -29,6 +29,17 @@
       role="list"
     >
       {%- for collection in collections -%}
+        {%- comment -%}
+          Skip a collection with nothing in it a customer can see. Shopify
+          creates a "Home page" (frontpage) collection on every store and
+          there is no way to delete it; here it held one draft product, so it
+          sat in this list as an untitled grey tile leading to an empty page.
+          The same guard covers any deity collection that loses its last live
+          product later on.
+        {%- endcomment -%}
+        {%- if collection.all_products_count == 0 -%}
+          {%- continue -%}
+        {%- endif -%}
         <li
           class="collection-list__item grid__item{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}"
           {% if settings.animations_reveal_on_scroll %}

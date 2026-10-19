@@ -49,10 +49,16 @@ GOLDWORK = CDN + "swaminarayan_jeweled_03_zoom_in.jpg?v=1791973097"
 WHATSAPP = "918505031349"
 
 
-def fig(src, alt, caption=None):
+WORKSHOP = CDN + "nyochhavar-workshop-owner.jpg?v=1792394543"
+
+
+def fig(src, alt, caption=None, width=1451, height=1084):
+    # A portrait photograph at the full figure width would stand over a
+    # thousand pixels tall, so it gets a narrower container.
+    shape = ' page-figure--portrait' if height > width else ''
     cap = f'<figcaption>{caption}</figcaption>' if caption else ''
-    return (f'<figure class="page-figure">'
-            f'<img src="{src}" alt="{alt}" loading="lazy" width="1451" height="1084">'
+    return (f'<figure class="page-figure{shape}">'
+            f'<img src="{src}" alt="{alt}" loading="lazy" width="{width}" height="{height}">'
             f'{cap}</figure>')
 
 
@@ -115,9 +121,19 @@ and crated before it leaves, and we share tracking as soon as it ships. We send
 across India and worldwide.</p>
 
 <h2>Talk to us</h2>
-<p>The fastest way to reach the workshop is WhatsApp. Send a photograph of the
-space, or of a murti close to what you have in mind, and we will tell you
-honestly what is possible and what it will cost.</p>
+<p>The fastest way to reach the workshop is WhatsApp. You are not writing to a
+call centre — the message goes to the workshop, and the answer comes back from
+someone who has had their hands on the stone.</p>
+
+{fig(WORKSHOP,
+     "The owner of Nyochhavar seated beside a hand-carved white marble "
+     "Parshvanath Bhagwan murti in the Jaipur workshop",
+     "In the workshop, with a Parshvanath Bhagwan murti finished in gold. "
+     "Carved pieces waiting behind.",
+     width=1098, height=1600)}
+
+<p>Send a photograph of the space, or of a murti close to what you have in
+mind, and we will tell you honestly what is possible and what it will cost.</p>
 <p><a class="button" href="https://wa.me/{WHATSAPP}">Message us on WhatsApp</a></p>
 """
 

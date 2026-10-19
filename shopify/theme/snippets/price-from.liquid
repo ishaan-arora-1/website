@@ -1,0 +1,36 @@
+{%- comment -%}
+  An opening price — "Starts from Rs. 50,000" — in place of Dawn's price.
+
+  Nothing on this store sells at a fixed price. The same murti costs very
+  different amounts at 8 inches and at 27 inches, so the number on a card is
+  the floor, not the price, and it has to say so in words rather than leaving
+  a customer to assume otherwise.
+
+  A product the owner has not quoted carries a price of 0, and this renders
+  nothing at all for it. Dawn's own snippet would print "Rs. 0.00", which
+  reads as free.
+
+  Accepts:
+  - product: {Object} the product
+  - price_class: {String} extra class, as in Dawn's `price` snippet
+
+  Usage:
+  {% render 'price-from', product: card_product %}
+{%- endcomment -%}
+
+{%- if product.price > 0 -%}
+  <div class="price price--from{% if price_class != blank %} {{ price_class }}{% endif %}">
+    <div class="price__container">
+      <div class="price__regular">
+        <span class="price__from-label">Starts from</span>
+        {%- comment -%}
+          Deliberately not money_with_currency, which the store has switched
+          on elsewhere: "Rs. 65,000.00 INR" is three redundant things at once
+          on a figure that is already an approximation. "Rs. 65,000" is what
+          the owner quotes on WhatsApp.
+        {%- endcomment -%}
+        <span class="price-item price-item--regular">{{ product.price | money_without_trailing_zeros }}</span>
+      </div>
+    </div>
+  </div>
+{%- endif -%}
