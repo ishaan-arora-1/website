@@ -1361,7 +1361,12 @@ body.quote-mode .product__info-container .price:not(.price--from) {
   position: relative;
   display: block;
   overflow: hidden;
-  background: rgba(255, 255, 255, 0.92);
+  /* Pure white, not 92%. The murti is held back from the curve below, which
+     exposes a band of this background down each side, and every one of these
+     photographs has a backdrop of exactly 255,255,255. At 92% over the dark
+     section this came out around 236 and the photograph's edge showed as a
+     faint rectangle inside the arch. */
+  background: #fff;
   -webkit-mask-image: var(--arch-fill);
   mask-image: var(--arch-fill);
   -webkit-mask-size: 100% 100%;
@@ -1391,6 +1396,29 @@ body.quote-mode .product__info-container .price:not(.price--from) {
   height: auto;
   aspect-ratio: 3 / 4;
   object-fit: cover;
+}
+
+/* Inside an arch the murti is held back from the curve.
+
+   The photographs are 3:4 and the frame is 3:4, so the murti fills the box
+   edge to edge and the arch cuts straight across whatever is tallest. On the
+   Shiv Parivar that is the tip of the trishul, and a clean vertical line
+   sheared off at an angle is obvious however few pixels it is — measured, it
+   was 0.08% of the murti.
+
+   Measuring every murti in the catalogue against the arch: thirteen of the
+   seventeen clear it untouched, Shiv Parivar and the Sanjeevani Hanuman clear
+   at 98%, Ram Darbar at 97% and Shri Nath Ji at 94%. 0.93 therefore clears
+   every one of them with margin, including the ones not on the page today.
+
+   Anchored at the bottom so the murti keeps standing on the base of the arch
+   rather than floating in it; the margin it gains is at the sides and over
+   the head, which is where a niche wants it. The backdrop is white and so is
+   the arch behind it, so nothing shows a seam. */
+.mandir-row__arch .mandir-row__img,
+.mandir-niche__arch .mandir-niche__img {
+  transform: scale(0.93);
+  transform-origin: 50% 100%;
 }
 
 .mandir-niche__img--empty,
