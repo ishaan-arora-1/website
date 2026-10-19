@@ -2,17 +2,23 @@
   "sections": {
     "main": {
       "type": "main-page",
-      "settings": { "padding_top": 36, "padding_bottom": 12 }
+      "settings": {
+        "padding_top": 40,
+        "padding_bottom": 56
+      }
     },
     "estimator": {
       "type": "cart-shipping-info",
       "settings": {
         "always_show_custom_order_note": true,
         "color_scheme": "scheme-2",
-        "padding_top": 12,
-        "padding_bottom": 36
+        "padding_top": 56,
+        "padding_bottom": 56
       }
     }
   },
-  "order": ["main", "estimator"]
+  "order": [
+    "main",
+    "estimator"
+  ]
 }

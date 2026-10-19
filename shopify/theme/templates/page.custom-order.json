@@ -2,23 +2,37 @@
   "sections": {
     "main": {
       "type": "main-page",
-      "settings": { "padding_top": 36, "padding_bottom": 0 }
+      "settings": {
+        "padding_top": 40,
+        "padding_bottom": 56
+      }
     },
     "steps": {
       "type": "how-it-works-steps",
-      "settings": { "heading": "How a custom order works", "heading_size": "h2", "show_detail_list": true, "color_scheme": "scheme-2", "padding_top": 12, "padding_bottom": 36 }
+      "settings": {
+        "heading": "How a custom order works",
+        "heading_size": "h2",
+        "show_detail_list": true,
+        "color_scheme": "scheme-2",
+        "padding_top": 56,
+        "padding_bottom": 56
+      }
     },
     "form": {
       "type": "custom-order-form",
       "settings": {
         "heading": "Request a custom murti",
-        "subheading": "Fill in as much detail as you can — we'll follow up with a quote within 24-48 hours.",
+        "subheading": "Fill in as much detail as you can \u2014 we'll follow up with a quote within 24-48 hours.",
         "heading_size": "h2",
         "color_scheme": "scheme-1",
-        "padding_top": 36,
-        "padding_bottom": 36
+        "padding_top": 56,
+        "padding_bottom": 56
       }
     }
   },
-  "order": ["main", "steps", "form"]
+  "order": [
+    "main",
+    "steps",
+    "form"
+  ]
 }

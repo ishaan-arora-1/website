@@ -1667,7 +1667,6 @@ body.quote-mode .product__info-container .price:not(.price--from) {
 
 .rte > p,
 .rte > ul {
-  max-width: 68ch;
   line-height: 1.85;
 }
 
@@ -1753,14 +1752,33 @@ body.quote-mode .product__info-container .price:not(.price--from) {
    reading measure is set on the copy itself instead of on the container.
    =================================================================== */
 
-.main-page-title,
+/* The measure is in rem, not ch.
+
+   `max-width: 68ch` was the obvious way to write "about 68 characters", and
+   on the body copy it worked. On the headings it did nothing at all: `ch` is
+   the width of a "0" in the element's own font, so at a 60px page title 68ch
+   is roughly 2000px and the cap never binds. The result was a title running
+   the full 1200px container above a 535px column of text — which reads as a
+   margin fault rather than as a narrow measure, and is what it was mistaken
+   for. In rem the cap is the same number everywhere. */
+:root {
+  --measure-text: 58rem;
+  --measure-title: 80rem;
+}
+
 .rte > h2,
 .rte > h3,
 .rte > p,
 .rte > ul,
 .rte > ol,
 .rte > blockquote {
-  max-width: 68ch;
+  max-width: var(--measure-text);
+}
+
+/* Display type is allowed to set wider than the copy beneath it, but not to
+   run the whole container. */
+.main-page-title {
+  max-width: var(--measure-title);
 }
 
 /* A figure is the one thing that should be allowed to outrun the measure —
