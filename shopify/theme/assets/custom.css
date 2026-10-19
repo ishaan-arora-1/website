@@ -1327,20 +1327,43 @@ body.quote-mode .product__info-container .price:not(.price--from) {
   pointer-events: none;
 }
 
-/* The arch is cut with a mask, not with clip-path: url(#svg).
-   SVG clipPath clipping in Blink is binary — a pixel is either in or out, with
-   no partial coverage — so the curve came out visibly stair-stepped. A mask
-   works on the alpha channel, so edge pixels get fractional coverage and the
-   curve is smooth. preserveAspectRatio='none' plus mask-size 100% 100% keeps
-   the old behaviour of stretching the arch to whatever box it is given. */
+/* The arch outline, defined once and used by both the mask and the hairline.
+
+   Two separate things have to be right for this curve to look smooth, and
+   only one of them is antialiasing.
+
+   Antialiasing: the arch is cut with a mask rather than clip-path: url(#svg).
+   Blink clips binary — a pixel is either in or out, with no partial coverage —
+   so a clipped curve comes out stair-stepped. A mask works on the alpha
+   channel, so edge pixels get fractional coverage.
+
+   Geometry: the path has to be continuous in its tangent, and the previous one
+   was not. It read
+
+     M0,100 L0,46 C0,23 13,7.5 37,1.8 L50,0 L63,1.8 C87,7.5 100,23 100,46 ...
+
+   which leaves the curve at (37,1.8) heading 13 degrees above horizontal and
+   then switches to a straight line heading 8 degrees, and meets its mirror
+   image at the apex at a 16-degree corner. Stretched into a tall box those
+   angles grow. The result was a flat run and two visible creases near the top
+   of every arch — a kink in the shape itself, which no amount of antialiasing
+   can smooth out, and which is what "the curve isn't smooth" was pointing at.
+
+   This path is tangent-continuous at all three joins: the curve leaves each
+   side vertically, and meets its mirror at the apex horizontally. 22.4 is the
+   circle constant (50 x 0.5523) rounded, so the top is a true arc before the
+   box stretches it. Continuity survives that stretch — it is an affine
+   transform — so the curve stays smooth at any proportion. */
 .mandir-niche__arch,
 .mandir-row__arch {
+  --arch-fill: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath d='M0,100 L0,50 C0,22.4 22.4,0 50,0 C77.6,0 100,22.4 100,50 L100,100 Z' fill='%23fff'/%3E%3C/svg%3E");
+  --arch-stroke: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath d='M0,100 L0,50 C0,22.4 22.4,0 50,0 C77.6,0 100,22.4 100,50 L100,100 Z' fill='none' stroke='%238c7434' stroke-opacity='0.3' stroke-width='1' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E");
   position: relative;
   display: block;
   overflow: hidden;
   background: rgba(255, 255, 255, 0.92);
-  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath d='M0,100 L0,46 C0,23 13,7.5 37,1.8 L50,0 L63,1.8 C87,7.5 100,23 100,46 L100,100 Z' fill='%23fff'/%3E%3C/svg%3E");
-  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath d='M0,100 L0,46 C0,23 13,7.5 37,1.8 L50,0 L63,1.8 C87,7.5 100,23 100,46 L100,100 Z' fill='%23fff'/%3E%3C/svg%3E");
+  -webkit-mask-image: var(--arch-fill);
+  mask-image: var(--arch-fill);
   -webkit-mask-size: 100% 100%;
   mask-size: 100% 100%;
   -webkit-mask-repeat: no-repeat;
@@ -1355,7 +1378,7 @@ body.quote-mode .product__info-container .price:not(.price--from) {
   content: '';
   position: absolute;
   inset: 0;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath d='M0,100 L0,46 C0,23 13,7.5 37,1.8 L50,0 L63,1.8 C87,7.5 100,23 100,46 L100,100 Z' fill='none' stroke='%238c7434' stroke-opacity='0.3' stroke-width='1' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E");
+  background-image: var(--arch-stroke);
   background-size: 100% 100%;
   background-repeat: no-repeat;
   pointer-events: none;
