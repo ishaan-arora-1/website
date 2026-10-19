@@ -53,6 +53,14 @@ WORKSHOP = CDN + "nyochhavar-workshop-owner.jpg?v=1792394543"
 
 
 def fig(src, alt, caption=None, width=1451, height=1084):
+    # The default is the size of the generated scene photographs, and it is
+    # only ever correct for those. The Swaminarayan gold-work shot is a 3:4
+    # product crop at 864x1152 and inherited the default by accident: the
+    # browser believed it was landscape, so it missed the portrait rule below
+    # and rendered 860 wide by 1146 tall — a close-up detail standing taller
+    # than the full-width scene photographs around it. Pass the real numbers
+    # for anything that is not one of those scenes.
+    #
     # A portrait photograph at the full figure width would stand over a
     # thousand pixels tall, so it gets a narrower container.
     shape = ' page-figure--portrait' if height > width else ''
@@ -91,7 +99,8 @@ the wrong place and the block is finished. There is no undoing a mistake in
 marble, which is why the work is slow and why it is still done by hand.</p>
 
 {fig(GOLDWORK, "Close view of fine gold work on a white marble murti",
-     "Gold work is applied by specialist artisans after the carving is complete.")}
+     "Gold work is applied by specialist artisans after the carving is complete.",
+     width=864, height=1152)}
 
 <h2>Carved to the iconography</h2>
 <p>A murti is not an ornament, and the details are not decorative choices. The
@@ -146,7 +155,8 @@ cheaper and far more forgiving — a mould can be reused a hundred times, and a
 flaw can be filled. Carving gives you one attempt at each piece. The stages
 below are what that actually involves.</p>
 
-{fig(GOLDWORK, "Close view of hand-applied gold work on white marble")}
+{fig(GOLDWORK, "Close view of hand-applied gold work on white marble",
+     width=864, height=1152)}
 
 <h2>The stone comes first</h2>
 <p>Blocks are selected at the quarry for grain, colour and soundness. Marble
