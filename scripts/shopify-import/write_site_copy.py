@@ -41,8 +41,11 @@ _p = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(_p)
 
 CDN = "https://cdn.shopify.com/s/files/1/0768/4669/4572/files/"
-AARTI = CDN + "mandir-aarti-scene.jpg?v=1792006891"
-# shiv-parivar-in-home.jpg is deliberately unused. It was a generated scene of
+# The generated scene photographs are no longer used on these pages. The
+# aarti scene opened the About page and the gold-work close-up sat on
+# Craftsmanship; both are gone at the founder's ask. mandir-aarti-scene.jpg is
+# still the home page's shrine band, which is set in templates/index.json, not
+# here. shiv-parivar-in-home.jpg is deliberately unused. It was a generated scene of
 # a murti on a console table, and it stood on the About page and on the home
 # page as if it were a photograph of a customer's room. Both now carry the real
 # workshop photograph instead. The file is left on the CDN rather than deleted.
@@ -76,9 +79,6 @@ def fig(src, alt, caption=None, width=1451, height=1084):
 ABOUT = f"""
 <p class="page-lede">Nyochhavar makes hand-carved marble murtis in Jaipur — ready
 pieces, and commissioned work carved to the size and finish you ask for.</p>
-
-{fig(AARTI, "A home mandir at aarti, with lit diyas and marigold garlands before the deities",
-     "What a murti is for. Everything we carve is made to end up somewhere like this.")}
 
 <h2>What we make</h2>
 <p>Deity murtis in white and black marble, from small pieces for a household
@@ -154,9 +154,6 @@ finished by hand. Nothing is cast, moulded or resin-filled.</p>
 cheaper and far more forgiving — a mould can be reused a hundred times, and a
 flaw can be filled. Carving gives you one attempt at each piece. The stages
 below are what that actually involves.</p>
-
-{fig(GOLDWORK, "Close view of hand-applied gold work on white marble",
-     width=864, height=1152)}
 
 <h2>The stone comes first</h2>
 <p>Blocks are selected at the quarry for grain, colour and soundness. Marble
