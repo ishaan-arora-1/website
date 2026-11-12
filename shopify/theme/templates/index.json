@@ -1,12 +1,12 @@
 {
   "sections": {
-    "hero_video": {
-      "type": "hero-video",
+    "hero_split": {
+      "type": "hero-split",
       "blocks": {
         "eyebrow": {
           "type": "eyebrow",
           "settings": {
-            "text": "Jaipur · Hand-carved marble"
+            "text": "Jaipur \u00b7 Hand-carved marble"
           }
         },
         "heading": {
@@ -18,7 +18,7 @@
         "text": {
           "type": "text",
           "settings": {
-            "text": "White and black marble deity statues, finished in gold and silver work — and commissioned pieces made to your size, finish and design."
+            "text": "White and black marble deity statues, finished in gold and silver work \u2014 and commissioned pieces made to your size, finish and design."
           }
         },
         "buttons": {
@@ -38,24 +38,25 @@
         "buttons"
       ],
       "settings": {
-        "overlay_opacity": 55,
-        "content_alignment": "left",
-        "height_desktop": 100,
-        "height_mobile": 100,
-        "color_scheme": "scheme-4",
-        "video_mp4_url": "https://cdn.shopify.com/videos/c/vp/a687c22c15e84f7f86cf45e69e46e37f/a687c22c15e84f7f86cf45e69e46e37f.HD-1080p-4.8Mbps-97991655.mp4",
-        "video_mp4_url_sd": "https://cdn.shopify.com/videos/c/vp/a687c22c15e84f7f86cf45e69e46e37f/a687c22c15e84f7f86cf45e69e46e37f.SD-480p-1.2Mbps-97991655.mp4",
-        "poster_url": "https://cdn.shopify.com/s/files/1/0768/4669/4572/files/preview_images/a687c22c15e84f7f86cf45e69e46e37f.thumbnail.0000000000.jpg?v=1792270476"
+        "image_url": "https://cdn.shopify.com/s/files/1/0768/4669/4572/files/ram-darbar-hero.jpg?v=1794499671",
+        "image_alt": "Ram Darbar marble murti set on pink lotus bases, with Hanuman Ji kneeling before Shri Ram, Mata Sita and Lakshman Ji",
+        "image_width": 1400,
+        "image_height": 1120,
+        "image_scale": 100,
+        "media_position": "right",
+        "caption": "Shown: a Ram Darbar set carved to order in Makrana marble, finished in gold.",
+        "padding_top": 72,
+        "padding_bottom": 72
       }
     },
     "verse": {
       "type": "verse-band",
       "settings": {
-        "mark": "ॐ",
-        "verse": "त्वमेव माता च पिता त्वमेव",
+        "mark": "\u0950",
+        "verse": "\u0924\u094d\u0935\u092e\u0947\u0935 \u092e\u093e\u0924\u093e \u091a \u092a\u093f\u0924\u093e \u0924\u094d\u0935\u092e\u0947\u0935",
         "verse_lang": "sa",
         "translation": "You alone are mother, and you alone are father.",
-        "attribution": "A murti is not an ornament. It is a presence you make room for — which is why every one of ours is carved by hand, never cast.",
+        "attribution": "A murti is not an ornament. It is a presence you make room for \u2014 which is why every one of ours is carved by hand, never cast.",
         "color_scheme": "scheme-3",
         "padding_top": 104,
         "padding_bottom": 104
@@ -97,7 +98,7 @@
         "media_position": "left",
         "eyebrow": "The material",
         "heading": "Makrana marble, worked the way it has been for centuries",
-        "text": "<p>Makrana is the marble Rajasthan is known for — dense, fine-grained, and bright enough that carved detail holds its edge instead of softening. It is the stone the Taj Mahal was built from.</p><p>It is also unforgiving. A single deep cut in the wrong place and the block is finished. That is why the work is slow, and why it is still done by hand.</p>",
+        "text": "<p>Makrana is the marble Rajasthan is known for \u2014 dense, fine-grained, and bright enough that carved detail holds its edge instead of softening. It is the stone the Taj Mahal was built from.</p><p>It is also unforgiving. A single deep cut in the wrong place and the block is finished. That is why the work is slow, and why it is still done by hand.</p>",
         "button_label": "See the process",
         "button_link": "shopify://pages/craftsmanship",
         "color_scheme": "scheme-1",
@@ -113,7 +114,7 @@
           "settings": {
             "icon": "icon-clipboard",
             "title": "Carved to order",
-            "text": "Tell us the deity, size, marble and finish — we carve it for you."
+            "text": "Tell us the deity, size, marble and finish \u2014 we carve it for you."
           }
         },
         "b2": {
@@ -121,7 +122,7 @@
           "settings": {
             "icon": "icon-box",
             "title": "Crated and foam-packed",
-            "text": "Every murti is crated before dispatch. Marble travels once — it has to travel right."
+            "text": "Every murti is crated before dispatch. Marble travels once \u2014 it has to travel right."
           }
         },
         "b3": {
@@ -129,7 +130,7 @@
           "settings": {
             "icon": "icon-check-mark",
             "title": "Makrana marble",
-            "text": "Cut from single blocks, hand-finished — no resin, no casting."
+            "text": "Cut from single blocks, hand-finished \u2014 no resin, no casting."
           }
         },
         "b4": {
@@ -162,13 +163,13 @@
           "type": "point",
           "settings": {
             "title": "Tell us what you want",
-            "text": "Deity, size, marble, finish and base — a reference photo helps."
+            "text": "Deity, size, marble, finish and base \u2014 a reference photo helps."
           }
         },
         "c2": {
           "type": "point",
           "settings": {
-            "title": "We quote in 24–48 hours",
+            "title": "We quote in 24\u201348 hours",
             "text": "With a realistic timeline before anything is committed."
           }
         },
@@ -191,7 +192,7 @@
         "media_position": "right",
         "eyebrow": "Commissions",
         "heading": "Have one made for your mandir",
-        "text": "<p>Most of what leaves the workshop was made for someone specific — a particular height for a particular niche, a finish chosen to sit with the room, a deity not held in stock.</p><p>If you cannot find what you are looking for on this page, that is usually the reason to commission it rather than settle.</p>",
+        "text": "<p>Most of what leaves the workshop was made for someone specific \u2014 a particular height for a particular niche, a finish chosen to sit with the room, a deity not held in stock.</p><p>If you cannot find what you are looking for on this page, that is usually the reason to commission it rather than settle.</p>",
         "button_label": "Start a commission",
         "button_link": "shopify://pages/custom-order",
         "color_scheme": "scheme-2",
@@ -238,7 +239,7 @@
         "eyebrow": "In the shrine",
         "heading": "Swaminarayan Bhagwan",
         "body": "<p>Standing in abhaya mudra, the hand raised in reassurance. Carved from a single block of white marble and finished with gold work across the turban, the kanthi and the borders of the dhoti.</p>",
-        "detail": "8 to 27 inches · white marble · plain or jewelled finish",
+        "detail": "8 to 27 inches \u00b7 white marble \u00b7 plain or jewelled finish",
         "link_label": "View this murti",
         "image_position": "left",
         "color_scheme": "scheme-1",
@@ -274,7 +275,7 @@
         "m2"
       ],
       "settings": {
-        "ornament": "✦",
+        "ornament": "\u2726",
         "heading": "For the household shrine",
         "intro": "The two pieces families most often ask us to carve first.",
         "color_scheme": "scheme-3",
@@ -289,7 +290,7 @@
         "eyebrow": "The full darbar",
         "heading": "Ram Darbar",
         "body": "<p>Shri Ram with Mata Sita and Lakshman Ji, and Hanuman Ji kneeling before them. Carved as a set, so the four figures sit in proportion to one another rather than being assembled from separate pieces.</p>",
-        "detail": "A four-piece set · sized to your mandir",
+        "detail": "A four-piece set \u00b7 sized to your mandir",
         "link_label": "View this murti",
         "image_position": "right",
         "color_scheme": "scheme-1",
@@ -323,7 +324,7 @@
         "m2"
       ],
       "settings": {
-        "ornament": "✦",
+        "ornament": "\u2726",
         "heading": "Carved to the iconography",
         "intro": "Every attribute in its correct hand. We carve from the shastra, not from a photograph.",
         "color_scheme": "scheme-3",
@@ -336,9 +337,9 @@
       "settings": {
         "image_url": "https://cdn.shopify.com/s/files/1/0768/4669/4572/files/mandir-aarti-scene.jpg?v=1792006891",
         "image_alt": "A home mandir at aarti: brass diyas lit, marigold garlands and incense before the deities",
-        "ornament": "✦",
+        "ornament": "\u2726",
         "heading": "A murti is not bought. It is received.",
-        "text": "It is washed, dressed, garlanded and lit, every morning, for years. That is what we carve for — not a shelf, but a shrine someone keeps.",
+        "text": "It is washed, dressed, garlanded and lit, every morning, for years. That is what we carve for \u2014 not a shelf, but a shrine someone keeps.",
         "button_label": "Commission a murti",
         "button_link": "shopify://pages/custom-order",
         "overlay_opacity": 90,
@@ -361,7 +362,7 @@
           "type": "point",
           "settings": {
             "title": "Finished to the room",
-            "text": "Plain white marble, or gold and silver work — as bright or as quiet as the space needs."
+            "text": "Plain white marble, or gold and silver work \u2014 as bright or as quiet as the space needs."
           }
         },
         "h3": {
@@ -378,22 +379,23 @@
         "h3"
       ],
       "settings": {
-        "image_url": "https://cdn.shopify.com/s/files/1/0768/4669/4572/files/shiv-parivar-in-home.jpg?v=1792006891",
-        "image_alt": "A marble Shiv Parivar murti on a carved console in a Jaipur-style living room",
+        "image_url": "https://cdn.shopify.com/s/files/1/0768/4669/4572/files/nyochhavar-workshop-owner.jpg?v=1792394543",
+        "image_alt": "The owner of Nyochhavar seated beside a hand-carved white marble Parshvanath Bhagwan murti in the Jaipur workshop",
         "media_position": "right",
         "eyebrow": "In your home",
         "heading": "Carved for the room it will stand in",
         "color_scheme": "scheme-2",
         "padding_top": 96,
         "padding_bottom": 96,
-        "text": "<p>A murti has to sit right in the space that holds it — the height of the mandir, the light it gets, the wood it stands on. Those are the first questions we ask, before any carving starts.</p>",
+        "text": "<p>A murti has to sit right in the space that holds it \u2014 the height of the mandir, the light it gets, the wood it stands on. Those are the first questions we ask, before any carving starts.</p>",
         "button_label": "Start a commission",
-        "button_link": "shopify://pages/custom-order"
+        "button_link": "shopify://pages/custom-order",
+        "media_max_height": 640
       }
     }
   },
   "order": [
-    "hero_video",
+    "hero_split",
     "makrana",
     "verse",
     "niche_swaminarayan",

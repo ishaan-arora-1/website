@@ -20,6 +20,21 @@
       padding-bottom: {{ section.settings.padding_bottom }}px;
     }
   }
+  {%- comment -%}
+    Every image used here until now was landscape, so the image simply filled
+    its half of the grid. A portrait photograph at that width stands around
+    nine hundred pixels tall and leaves the text column floating in the middle
+    of a very tall row, so it is capped by height instead and centred in its
+    half. Cropping to landscape is the wrong answer for a photograph of a
+    person: it takes the head off.
+  {%- endcomment -%}
+  {%- if section.settings.media_max_height > 0 -%}
+    .section-{{ section.id }}-padding .editorial__img {
+      max-height: {{ section.settings.media_max_height }}px;
+      width: auto;
+      margin-inline: auto;
+    }
+  {%- endif -%}
 {%- endstyle -%}
 
 {%- liquid
@@ -96,6 +111,7 @@
     { "type": "image_picker", "id": "image", "label": "Image" },
     { "type": "text", "id": "image_url", "label": "Image URL", "info": "Used only if no image is picked above." },
     { "type": "text", "id": "image_alt", "label": "Image alt text" },
+    { "type": "range", "id": "media_max_height", "min": 0, "max": 900, "step": 20, "unit": "px", "label": "Image height cap", "info": "0 for none. Use it for a portrait photograph, which would otherwise stand far taller than the text beside it.", "default": 0 },
     {
       "type": "select", "id": "media_position", "label": "Image position", "default": "left",
       "options": [ { "value": "left", "label": "Left" }, { "value": "right", "label": "Right" } ]

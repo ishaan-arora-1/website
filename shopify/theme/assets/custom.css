@@ -908,6 +908,129 @@ email-popup {
    poster frame on screen. Hiding the element with CSS would remove the poster
    too and leave an empty panel. */
 
+/* --- Split hero ----------------------------------------------------------
+   Copy on one side, one murti on the other, on white.
+
+   The white is set here rather than through a colour scheme because the
+   murti photographs are shot on pure white: on the theme's ivory the
+   photograph's own backdrop would show as a pale rectangle behind the
+   sculpture. Every colour in here is therefore stated outright rather than
+   read from --color-foreground, which belongs to whatever scheme the section
+   would otherwise have taken. */
+.hero-split {
+  background: #fff;
+  color: var(--brand-ink, #24211c);
+}
+
+.hero-split__inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+  align-items: center;
+  gap: clamp(3.2rem, 5vw, 7.2rem);
+  padding-top: var(--hero-split-pad, 72px);
+  padding-bottom: var(--hero-split-pad-b, 72px);
+}
+
+/* The copy keeps source order so it is read first; only the painting order
+   changes when the image is asked for on the left. */
+.hero-split--media-left .hero-split__copy { order: 2; }
+.hero-split--media-left .hero-split__media { order: 1; }
+
+.hero-split__copy {
+  max-width: 56rem;
+}
+
+.hero-split__eyebrow {
+  margin: 0 0 1.6rem;
+  font-size: 1.2rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--brand-gold-dark, #8c7434);
+}
+
+.hero-split__heading {
+  margin: 0 0 1.8rem;
+  font-size: clamp(3.2rem, 3.9vw, 5.6rem);
+  line-height: 1.08;
+  letter-spacing: 0.01em;
+  color: var(--brand-ink, #24211c);
+}
+
+.hero-split__text {
+  margin: 0;
+  max-width: 46rem;
+  font-size: 1.6rem;
+  line-height: 1.75;
+  color: rgba(36, 33, 28, 0.82);
+}
+
+.hero-split__buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.2rem;
+  margin-top: 3.2rem;
+}
+
+.hero-split__caption {
+  position: relative;
+  margin: 1.6rem 0 0;
+  text-align: center;
+  font-size: 1.3rem;
+  letter-spacing: 0.04em;
+  color: rgba(36, 33, 28, 0.6);
+}
+
+.hero-split__media {
+  width: var(--hero-split-media, 100%);
+  margin-inline: auto;
+}
+
+/* The halo is drawn around the photograph alone, so it is anchored to this
+   wrapper rather than to the column, which also holds the caption. */
+.hero-split__frame {
+  position: relative;
+}
+
+/* A faint warm halo behind the sculpture. Without it the murti floats in a
+   blank field; with a border or card it stops being a photograph of an object
+   and becomes a tile. The halo fades to transparent well inside the edges, so
+   it never draws a visible boundary. */
+.hero-split__frame::before {
+  content: "";
+  position: absolute;
+  inset: -6% -4% -2%;
+  background: radial-gradient(60% 55% at 50% 52%,
+    rgba(207, 183, 113, 0.18) 0%,
+    rgba(207, 183, 113, 0.07) 45%,
+    rgba(207, 183, 113, 0) 72%);
+  pointer-events: none;
+}
+
+.hero-split__img {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: var(--hero-split-ratio, 1.25);
+  object-fit: contain;
+}
+
+@media screen and (max-width: 989px) {
+  .hero-split__inner {
+    grid-template-columns: 1fr;
+    gap: 3.2rem;
+    text-align: center;
+  }
+  /* Stacked, the murti belongs under the copy whichever side it takes on a
+     wide screen — a lone image above the heading reads as a banner. */
+  .hero-split--media-left .hero-split__copy,
+  .hero-split--media-left .hero-split__media { order: initial; }
+  .hero-split__copy { max-width: none; }
+  .hero-split__text { margin-inline: auto; }
+  .hero-split__buttons { justify-content: center; }
+  .hero-split__media { width: min(100%, 52rem); }
+}
+
 /* --- Verse band ----------------------------------------------------------
    Pure typography, used to break up consecutive product grids. */
 .verse-band__inner {

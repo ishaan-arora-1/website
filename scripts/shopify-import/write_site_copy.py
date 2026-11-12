@@ -42,7 +42,10 @@ _spec.loader.exec_module(_p)
 
 CDN = "https://cdn.shopify.com/s/files/1/0768/4669/4572/files/"
 AARTI = CDN + "mandir-aarti-scene.jpg?v=1792006891"
-IN_HOME = CDN + "shiv-parivar-in-home.jpg?v=1792006891"
+# shiv-parivar-in-home.jpg is deliberately unused. It was a generated scene of
+# a murti on a console table, and it stood on the About page and on the home
+# page as if it were a photograph of a customer's room. Both now carry the real
+# workshop photograph instead. The file is left on the CDN rather than deleted.
 OFFERING = CDN + "saraswati-flower-offering.jpg?v=1792006891"
 GOLDWORK = CDN + "swaminarayan_jeweled_03_zoom_in.jpg?v=1791973097"
 
@@ -110,9 +113,6 @@ piece unfit for the purpose it was made for.</p>
 <p>We carve from the iconography rather than from whatever photograph happens
 to be to hand. If you are commissioning a form we have not carved before, we
 will say so, and we will agree the details with you before any stone is cut.</p>
-
-{fig(IN_HOME, "A marble Shiv Parivar murti on a carved console table in a Jaipur-style room",
-     "A commissioned piece is sized to the mandir it will stand in.")}
 
 <h2>Commissions</h2>
 <p>Most of what leaves the workshop is made to order. You tell us the deity,
