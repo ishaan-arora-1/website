@@ -41,19 +41,17 @@ _p = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(_p)
 
 CDN = "https://cdn.shopify.com/s/files/1/0768/4669/4572/files/"
-# The generated scene photographs are no longer used on these pages. The
-# aarti scene opened the About page and the gold-work close-up sat on
-# Craftsmanship; both are gone at the founder's ask. mandir-aarti-scene.jpg is
-# still the home page's shrine band, which is set in templates/index.json, not
-# here. shiv-parivar-in-home.jpg is deliberately unused. It was a generated scene of
-# a murti on a console table, and it stood on the About page and on the home
-# page as if it were a photograph of a customer's room. Both now carry the real
-# workshop photograph instead. The file is left on the CDN rather than deleted.
-OFFERING = CDN + "saraswati-flower-offering.jpg?v=1792006891"
-GOLDWORK = CDN + "swaminarayan_jeweled_03_zoom_in.jpg?v=1791973097"
-
+# No generated image is left on these pages. The aarti scene opened About, the
+# gold-work close-up ran on both About and Craftsmanship, and a Shiv Parivar on
+# a console table stood on About and the home page as if it were a photograph
+# of a customer's room. All are gone at the founder's ask, and the one
+# photograph that is real — the owner in the workshop — is the only image the
+# About page carries.
+#
+# The files stay on the CDN rather than being deleted. mandir-aarti-scene.jpg
+# is in fact still in use, as the home page's shrine band, which is set in
+# templates/index.json rather than here.
 WHATSAPP = "918505031349"
-
 
 WORKSHOP = CDN + "nyochhavar-workshop-owner.jpg?v=1792394543"
 
@@ -100,10 +98,6 @@ fine-grained, and bright enough that carved detail holds its edge instead of
 softening the way a coarser stone does. It is also unforgiving. One deep cut in
 the wrong place and the block is finished. There is no undoing a mistake in
 marble, which is why the work is slow and why it is still done by hand.</p>
-
-{fig(GOLDWORK, "Close view of fine gold work on a white marble murti",
-     "Gold work is applied by specialist artisans after the carving is complete.",
-     width=864, height=1152)}
 
 <h2>Carved to the iconography</h2>
 <p>A murti is not an ornament, and the details are not decorative choices. The
