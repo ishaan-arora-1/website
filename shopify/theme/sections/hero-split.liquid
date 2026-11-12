@@ -31,6 +31,26 @@
     --hero-split-pad-b: {{ section.settings.padding_bottom }}px;
     --hero-split-media: {{ section.settings.image_scale }}%;
   }
+
+  {%- comment -%}
+    Carry the hero's white up into the nav bar. The header takes its colour
+    from a scheme, and the theme has no white one; against this hero's white
+    the scheme's ivory drew a band across the top of the page.
+
+    This lives in the section rather than in custom.css on purpose: a section's
+    styles are only emitted on pages where the section is rendered, so the
+    header goes white exactly on the pages that open with this hero and keeps
+    its ivory everywhere else, where the content below it is ivory too.
+
+    The separator is dropped with it. A hairline rule under a white header on
+    white is the same visible boundary by another name.
+  {%- endcomment -%}
+  {%- if section.settings.whiten_header -%}
+    .section-header .header-wrapper {
+      background: #fff;
+      border-bottom-color: transparent;
+    }
+  {%- endif -%}
 {%- endstyle -%}
 
 <div id="HeroSplit-{{ section.id }}" class="hero-split hero-split--media-{{ section.settings.media_position }}">
@@ -108,7 +128,8 @@
         { "value": "left", "label": "Left" }
       ]
     },
-    { "type": "text", "id": "caption", "label": "Caption under the buttons" },
+    { "type": "text", "id": "caption", "label": "Caption under the image" },
+    { "type": "checkbox", "id": "whiten_header", "label": "Match the header to this hero", "info": "Paints the nav bar white so there is no band between it and the hero. Leave off if this hero is not the first section on the page.", "default": true },
     { "type": "header", "content": "Padding" },
     { "type": "range", "id": "padding_top", "min": 0, "max": 160, "step": 8, "unit": "px", "label": "Top", "default": 72 },
     { "type": "range", "id": "padding_bottom", "min": 0, "max": 160, "step": 8, "unit": "px", "label": "Bottom", "default": 72 }

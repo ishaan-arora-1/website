@@ -44,9 +44,9 @@
         "image_height": 1120,
         "image_scale": 100,
         "media_position": "right",
-        "caption": "Shown: a Ram Darbar set carved to order in Makrana marble, finished in gold.",
         "padding_top": 72,
-        "padding_bottom": 72
+        "padding_bottom": 72,
+        "whiten_header": true
       }
     },
     "verse": {
