@@ -582,3 +582,41 @@ body { background: var(--paper); }
 /* Ram Darbar panel: mandir photograph, warmer veil than the Swaminarayan one */
 .feature--mandir.has-img::before { background-image: linear-gradient(105deg, rgba(59,14,22,.94) 0%, rgba(74,16,25,.84) 45%, rgba(59,14,22,.9) 100%), var(--bg-img); background-position: center 35%; }
 .feature--mandir .feature__media img { outline-offset: 10px; }
+
+
+/* Logo: the Shopify theme's gold wordmark, used as-is */
+.wordmark { display: inline-flex; }
+.wordmark__img { display: block; width: clamp(150px, 42vw, 196px); height: auto; }
+.site-header__bar { grid-template-columns: 1fr auto 1fr; }
+.footer-logo { width: 210px; max-width: 70%; height: auto; display: block; margin-bottom: 4px; }
+@media (min-width: 980px) {
+  .wordmark__img { width: 196px; }
+  .wordmark { justify-self: start; }
+}
+
+/* Makrana: red mandala background, ivory text */
+.split--mandala { position: relative; isolation: isolate; overflow: hidden; background: #5a0d0f; color: #f6ead0; }
+.split--mandala::before { content: ''; position: absolute; inset: 0; background-image: var(--bg-img); background-size: cover; background-position: center; z-index: -2; }
+.split--mandala::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(60,6,10,.15) 0%, rgba(60,6,10,.55) 55%, rgba(60,6,10,.7) 100%); z-index: -1; }
+.split--mandala .split__body h2 { color: #fff; }
+.split--mandala .eyebrow { color: var(--gold); }
+.split--mandala .split__body p, .split--mandala .points span { color: rgba(250, 236, 205, .88); }
+.split--mandala .points li { border-left-color: var(--gold); }
+.split--mandala .points b { color: #fff; }
+.split--mandala .split__media img { box-shadow: 0 30px 70px rgba(0,0,0,.5); outline: 1px solid rgba(207,183,113,.6); outline-offset: 10px; }
+.split--mandala .split__media::before { display: none; }
+.split--mandala .btn--ghost { color: var(--gold); border-color: var(--gold); }
+.split--mandala .btn--ghost:hover { background: var(--gold); color: var(--wine); border-color: var(--gold); }
+
+/* Verse as a light band, so it separates the two dark sections around it */
+.verse--light { background: linear-gradient(180deg, var(--paper), #f1e7d3); color: var(--ink); box-shadow: none; }
+.verse--light::before { opacity: .55; filter: sepia(1) saturate(2.2) brightness(.8); }
+.verse--light .verse__mark { color: var(--gold-dark); text-shadow: none; }
+.verse--light .verse__sa { color: var(--green); }
+.verse--light .verse__en { color: var(--ink-2); }
+.verse--light .verse__note { color: var(--ink-2); }
+
+/* Logo sizing: give the link a real width so a grid track cannot squeeze it */
+.wordmark { flex: none; width: clamp(150px, 42vw, 196px); min-width: clamp(150px, 42vw, 196px); }
+.wordmark__img { width: 100%; max-width: none; }
+@media (min-width: 980px) { .wordmark, .wordmark__img { width: 196px; min-width: 196px; } }

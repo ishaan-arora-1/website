@@ -93,16 +93,7 @@ export default function Homepage() {
         </div>
       </section>
 
-      <section className="verse" aria-label="Verse">
-        <span className="verse__mark" aria-hidden="true">ॐ</span>
-        <p className="verse__sa" lang="sa">त्वमेव माता च पिता त्वमेव</p>
-        <p className="verse__en">You alone are mother, and you alone are father.</p>
-        <p className="verse__note">
-          A murti is not an ornament. It is a presence you make room for, which is why every one of ours is carved by hand.
-        </p>
-      </section>
-
-      <section className="split split--marble">
+      <section className="split split--mandala" style={{'--bg-img': `url(${SITE.mandala})`} as React.CSSProperties}>
         <div className="wrap split__in">
           <div className="split__media">
             <img src={`${SITE.cdn}ram-darbar-aarti-mandir.jpg?v=1792269648`} alt="A hand offering a marigold to a white marble Ram Darbar set in a carved wooden mandir" width={1200} height={900} loading="lazy" />
@@ -123,6 +114,15 @@ export default function Homepage() {
             <Link className="btn btn--ghost" to="/pages/craftsmanship">See the process</Link>
           </div>
         </div>
+      </section>
+
+      <section className="verse verse--light" aria-label="Verse">
+        <span className="verse__mark" aria-hidden="true">ॐ</span>
+        <p className="verse__sa" lang="sa">त्वमेव माता च पिता त्वमेव</p>
+        <p className="verse__en">You alone are mother, and you alone are father.</p>
+        <p className="verse__note">
+          A murti is not an ornament. It is a presence you make room for, which is why every one of ours is carved by hand.
+        </p>
       </section>
 
       {ramDarbar ? (

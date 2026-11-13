@@ -14,6 +14,10 @@ export const SITE = {
   homeDescription:
     'Buy hand-carved Makrana marble murtis made in Jaipur: Ram Darbar, Hanuman Ji, Radha Krishna, Saraswati, Shiv Parivar, Swaminarayan and Jain. Made to the size of your mandir, crated, insured and delivered across India and overseas.',
   cdn: 'https://cdn.shopify.com/s/files/1/0768/4669/4572/files/',
+  // The wordmark the Shopify theme used, unchanged (gold on transparent).
+  logo: 'https://cdn.shopify.com/s/files/1/0768/4669/4572/files/nyochhavar-logo.png?v=1786782372',
+  logoSize: {width: 2352, height: 400},
+  mandala: 'https://cdn.shopify.com/s/files/1/0768/4669/4572/files/nyochhavar-mandala-red.jpg?v=1794569490',
 } as const;
 
 export function whatsappLink(message: string) {

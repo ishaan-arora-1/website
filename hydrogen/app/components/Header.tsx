@@ -87,8 +87,14 @@ export function Header({
         </button>
 
         <Link to="/" className="wordmark" prefetch="intent" aria-label={`${SITE.name} home`}>
-          <span className="wordmark__name">{SITE.name}</span>
-          <span className="wordmark__sub">Marble murtis · Jaipur</span>
+          <img
+            className="wordmark__img"
+            src={SITE.logo}
+            alt={SITE.name}
+            width={SITE.logoSize.width}
+            height={SITE.logoSize.height}
+            fetchPriority="high"
+          />
         </Link>
 
         <nav className="site-nav" aria-label="Primary">

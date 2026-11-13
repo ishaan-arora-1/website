@@ -52,7 +52,7 @@ export const orgJsonLd = {
   '@type': 'Organization',
   name: SITE.name,
   url: SITE.url,
-  logo: SITE.url + '/favicon.svg',
+  logo: SITE.logo,
   description: SITE.homeDescription,
   address: {'@type': 'PostalAddress', addressLocality: 'Jaipur', addressRegion: 'Rajasthan', addressCountry: 'IN'},
   contactPoint: [{'@type': 'ContactPoint', contactType: 'sales', telephone: '+' + SITE.whatsapp, availableLanguage: ['en', 'hi']}],

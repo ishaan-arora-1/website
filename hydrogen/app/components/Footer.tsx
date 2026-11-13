@@ -42,7 +42,7 @@ export function Footer() {
     <footer className="site-footer">
       <div className="wrap site-footer__grid">
         <div className="site-footer__brand">
-          <p className="wordmark__name">{SITE.name}</p>
+          <img className="footer-logo" src={SITE.logo} alt={SITE.name} width={SITE.logoSize.width} height={SITE.logoSize.height} loading="lazy" />
           <p className="site-footer__tag">
             Hand-carved Makrana marble murtis, made in Jaipur and sent to homes
             and temples across India and overseas.
