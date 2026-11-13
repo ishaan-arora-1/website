@@ -93,7 +93,16 @@ export default function Homepage() {
         </div>
       </section>
 
-      <section className="split split--ivory">
+      <section className="verse" aria-label="Verse">
+        <span className="verse__mark" aria-hidden="true">ॐ</span>
+        <p className="verse__sa" lang="sa">त्वमेव माता च पिता त्वमेव</p>
+        <p className="verse__en">You alone are mother, and you alone are father.</p>
+        <p className="verse__note">
+          A murti is not an ornament. It is a presence you make room for, which is why every one of ours is carved by hand.
+        </p>
+      </section>
+
+      <section className="split split--marble">
         <div className="wrap split__in">
           <div className="split__media">
             <img src={`${SITE.cdn}ram-darbar-aarti-mandir.jpg?v=1792269648`} alt="A hand offering a marigold to a white marble Ram Darbar set in a carved wooden mandir" width={1200} height={900} loading="lazy" />
@@ -116,17 +125,8 @@ export default function Homepage() {
         </div>
       </section>
 
-      <section className="verse" aria-label="Verse">
-        <span className="verse__mark" aria-hidden="true">ॐ</span>
-        <p className="verse__sa" lang="sa">त्वमेव माता च पिता त्वमेव</p>
-        <p className="verse__en">You alone are mother, and you alone are father.</p>
-        <p className="verse__note">
-          A murti is not an ornament. It is a presence you make room for, which is why every one of ours is carved by hand.
-        </p>
-      </section>
-
       {ramDarbar ? (
-        <section className="feature bg-sand">
+        <section className="feature feature--dark has-img feature--mandir" style={{'--bg-img': `url(${SITE.cdn}saraswati-flower-offering.jpg?v=1792006891)`} as React.CSSProperties}>
           <div className="wrap feature__in">
           <div className="feature__media">
             <Link to={`/products/${ramDarbar.handle}`}>
