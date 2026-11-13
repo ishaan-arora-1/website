@@ -231,22 +231,34 @@ Refunds page for how claims are handled.</p>
 """
 
 RETURNS = """
-<p class="page-lede">If something arrives broken, we will make it right. The
-terms below set out exactly how.</p>
+<p class="page-lede">Marble travels once. Every murti is foam-packed, set in a
+wooden crate and insured to your door, and if it still arrives broken, we
+replace it at no cost to you.</p>
 
-<h2>Damage in transit</h2>
-<p>This is the one that matters most with marble. If your murti arrives
-damaged:</p>
+<h2>Breakage replacement promise</h2>
+<p>If your murti arrives broken or damaged in transit, we will carve and send a
+replacement at <strong>no cost to you</strong>, including the shipping. You do
+not have to argue with a courier first. We settle it with you, and we deal with
+the courier and the insurance ourselves.</p>
+<p>To make a claim:</p>
 <ul>
-<li>Photograph the crate before you open it, and the piece after.</li>
-<li>Tell us within <strong>48 hours</strong> of delivery.</li>
-<li>Keep the crate and all packing material until the claim is settled.</li>
+<li>Photograph the crate before you open it, and the piece after. A short
+unboxing video is better still.</li>
+<li>Message us on WhatsApp within <strong>48 hours</strong> of delivery, with
+your order number.</li>
+<li>Keep the crate and all the packing material until the claim is settled.</li>
 </ul>
-<p>We will repair, replace or refund the piece. Which of the three depends on
-the damage and on what you would prefer, and we will agree it with you rather
-than deciding for you. Claims made without photographs, or after the crate has
-been discarded, cannot be pursued with the courier and we may not be able to
-help.</p>
+<p>A replacement is carved fresh, so it takes the time a new piece takes. We tell
+you the timeline when you make the claim. If you would rather have a refund than
+a replacement, tell us and we will refund the piece in full.</p>
+<p>The promise covers damage in transit. It does not cover damage after
+delivery, or the natural variation in marble grain and tone described below.
+Claims made without photographs, or after the crate has been discarded, cannot
+be pursued with the courier and we may not be able to help.</p>
+
+<h2>What comes with every murti</h2>
+<p>Insured, crated delivery. A <strong>GST invoice</strong>. A <strong>certificate of
+authenticity</strong> naming the marble and the workshop.</p>
 
 <h2>Ready pieces</h2>
 <p>If you have bought a piece from ready stock and simply do not want it, you
