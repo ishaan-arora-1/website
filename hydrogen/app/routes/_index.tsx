@@ -77,7 +77,7 @@ export default function Homepage() {
       <section className="section wrap" aria-labelledby="deity-h">
         <header className="section__head">
           <p className="eyebrow">Shop by deity</p>
-          <h2 id="deity-h">Find the murti for your mandir</h2>
+          <h2 id="deity-h">Find the murti for your <em>mandir</em></h2>
         </header>
         <div className="tiles">
           {collections
@@ -149,7 +149,7 @@ export default function Homepage() {
       <section className="section wrap" aria-labelledby="best-h">
         <header className="section__head">
           <p className="eyebrow">From the workshop</p>
-          <h2 id="best-h">Pieces families ask for first</h2>
+          <h2 id="best-h">Pieces families <em>ask for first</em></h2>
         </header>
         <div className="grid">
           {bestsellers.map((p, i) => (
@@ -164,7 +164,7 @@ export default function Homepage() {
       <section className="band">
         <div className="wrap band__in">
           <p className="eyebrow eyebrow--light">Breakage replacement promise</p>
-          <h2>Marble travels once. We make sure it arrives whole.</h2>
+          <h2>Marble travels once. We make sure it <em>arrives whole</em>.</h2>
           <p>
             Every murti is wrapped in foam, set in a wooden crate and insured
             to your door. If it still arrives broken, we carve and send a
@@ -227,7 +227,7 @@ export default function Homepage() {
         <div className="wrap">
           <header className="section__head">
             <p className="eyebrow">Commissions</p>
-            <h2>Have one made for your mandir</h2>
+            <h2>Have one made for <em>your mandir</em></h2>
           </header>
           <ol className="steps">
             <li><b>Tell us what you want</b><span>Deity, size, marble, finish and base. A reference photo helps.</span></li>
@@ -261,7 +261,7 @@ function Hero({cards, onQuick}: {cards: CardProduct[]; onQuick: (p: CardProduct)
       <div className="hero__in wrap">
         <div className="hero__copy">
           <p className="eyebrow eyebrow--light">Jaipur · Hand-carved marble</p>
-          <h1>Marble murtis, carved by hand in Jaipur</h1>
+          <h1>Marble murtis, <em>carved by hand</em> in Jaipur</h1>
           <p className="hero__text">
             White and black marble deity statues, finished in gold and silver
             work, or commissioned to the size of your mandir.

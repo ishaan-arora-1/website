@@ -8,6 +8,7 @@ import {CartMain} from '~/components/CartMain';
 import {SEARCH_ENDPOINT, SearchFormPredictive} from '~/components/SearchFormPredictive';
 import {SearchResultsPredictive} from '~/components/SearchResultsPredictive';
 import {NewsletterPopup, WhatsAppFab} from '~/components/Overlays';
+import {Reveal} from '~/components/Reveal';
 
 interface PageLayoutProps {
   cart: Promise<CartApiQueryFragment | null>;
@@ -33,6 +34,7 @@ export function PageLayout({cart, children = null, header, publicStoreDomain}: P
       <WhatsAppFab />
       <TabBar cart={cart} />
       <NewsletterPopup />
+      <Reveal />
     </Aside.Provider>
   );
 }
