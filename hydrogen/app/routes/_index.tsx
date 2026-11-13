@@ -81,7 +81,7 @@ export default function Homepage() {
         </header>
         <div className="tiles">
           {collections
-            .filter((c) => c.handle !== 'frontpage' && c.handle !== 'all-murtis' && c.image)
+            .filter((c) => !['frontpage', 'all-murtis', 'devi-murtis'].includes(c.handle) && c.image)
             .map((c) => (
               <Link key={c.id} to={`/collections/${c.handle}`} className="tile" prefetch="intent">
                 <span className="tile__arch">
@@ -126,7 +126,8 @@ export default function Homepage() {
       </section>
 
       {ramDarbar ? (
-        <section className="feature wrap">
+        <section className="feature bg-sand">
+          <div className="wrap feature__in">
           <div className="feature__media">
             <Link to={`/products/${ramDarbar.handle}`}>
               <img src={ramDarbar.featuredImage?.url} alt={ramDarbar.featuredImage?.altText || ramDarbar.title} width={ramDarbar.featuredImage?.width ?? 900} height={ramDarbar.featuredImage?.height ?? 1125} loading="lazy" />
@@ -143,10 +144,12 @@ export default function Homepage() {
             <p><PriceTag amount={ramDarbar.priceRange.minVariantPrice.amount} className="feature__price" /></p>
             <Link className="btn" to={`/products/${ramDarbar.handle}`}>View this murti</Link>
           </div>
+          </div>
         </section>
       ) : null}
 
-      <section className="section wrap" aria-labelledby="best-h">
+      <section className="bg-paper" aria-labelledby="best-h">
+        <div className="wrap section">
         <header className="section__head">
           <p className="eyebrow">From the workshop</p>
           <h2 id="best-h">Pieces families <em>ask for first</em></h2>
@@ -156,12 +159,13 @@ export default function Homepage() {
             <ProductCard key={p.id} product={p} onQuickView={setQuick} loading={i < 4 ? 'eager' : 'lazy'} />
           ))}
         </div>
-        <p className="center">
+        <p className="center center--cta">
           <Link className="btn btn--ghost" to="/collections/all-murtis">See all murtis</Link>
         </p>
+        </div>
       </section>
 
-      <section className="band">
+      <section className="band has-img" style={{'--bg-img': `url(${SITE.cdn}mandir-aarti-scene.jpg?v=1792006891)`} as React.CSSProperties}>
         <div className="wrap band__in">
           <p className="eyebrow eyebrow--light">Breakage replacement promise</p>
           <h2>Marble travels once. We make sure it <em>arrives whole</em>.</h2>
@@ -174,7 +178,7 @@ export default function Homepage() {
         </div>
       </section>
 
-      <section className="split">
+      <section className="split split--white">
         <div className="wrap split__in split__in--rev">
           <div className="split__media split__media--tall">
             <img src={`${SITE.cdn}nyochhavar-workshop-owner.jpg?v=1792394543`} alt="The owner of Nyochhavar seated beside a hand-carved white marble Parshvanath Bhagwan murti in the Jaipur works" width={1098} height={1600} loading="lazy" />
@@ -203,7 +207,8 @@ export default function Homepage() {
       </section>
 
       {swami ? (
-        <section className="feature feature--rev wrap">
+        <section className="feature feature--rev feature--dark has-img" style={{'--bg-img': `url(${SITE.cdn}swaminarayan_jeweled_03_zoom_in.jpg?v=1791973097)`} as React.CSSProperties}>
+          <div className="wrap feature__in">
           <div className="feature__media">
             <Link to={`/products/${swami.handle}`}>
               <img src={swami.featuredImage?.url} alt={swami.featuredImage?.altText || swami.title} width={swami.featuredImage?.width ?? 900} height={swami.featuredImage?.height ?? 1125} loading="lazy" />
@@ -220,10 +225,11 @@ export default function Homepage() {
             <p><PriceTag amount={swami.priceRange.minVariantPrice.amount} className="feature__price" /></p>
             <Link className="btn" to={`/products/${swami.handle}`}>View this murti</Link>
           </div>
+          </div>
         </section>
       ) : null}
 
-      <section className="section section--ivory">
+      <section className="section section--sand">
         <div className="wrap">
           <header className="section__head">
             <p className="eyebrow">Commissions</p>
@@ -258,6 +264,11 @@ function Hero({cards, onQuick}: {cards: CardProduct[]; onQuick: (p: CardProduct)
   };
   return (
     <section className="hero" aria-label="Featured murtis">
+      <div
+        className="hero__bg"
+        aria-hidden="true"
+        style={{'--bg-img': `url(${SITE.cdn}ram-darbar-aarti-mandir.jpg?v=1792269648)`} as React.CSSProperties}
+      />
       <div className="hero__in wrap">
         <div className="hero__copy">
           <p className="eyebrow eyebrow--light">Jaipur · Hand-carved marble</p>
