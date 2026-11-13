@@ -22,6 +22,17 @@ import {Tracking} from './components/Tracking';
 export type RootLoader = typeof loader;
 
 /**
+ * On Oxygen the build is given a CDN base (import.meta.env.BASE_URL is a full
+ * https URL there), and React Router prefixes its own scripts with it, but
+ * assets imported with ?url keep a bare /assets/ path that the worker does not
+ * serve. Prefix them the same way. In dev BASE_URL is "/", so nothing changes.
+ */
+const withBase = (u: string) =>
+  u.startsWith('/') && import.meta.env.BASE_URL.startsWith('http')
+    ? import.meta.env.BASE_URL.replace(/\/$/, '') + u
+    : u;
+
+/**
  * This is important to avoid re-fetching root queries on sub-navigations
  */
 export const shouldRevalidate: ShouldRevalidateFunction = ({
@@ -69,7 +80,7 @@ export function links() {
       rel: 'stylesheet',
       href: 'https://fonts.googleapis.com/css2?family=Assistant:wght@400;600&family=Playfair+Display:ital,wght@0,400;0,500;1,400&family=Noto+Serif+Devanagari:wght@400&display=swap',
     },
-    {rel: 'icon', type: 'image/svg+xml', href: favicon},
+    {rel: 'icon', type: 'image/svg+xml', href: withBase(favicon)},
   ];
 }
 
@@ -164,9 +175,9 @@ export function Layout({children}: {children?: React.ReactNode}) {
         <meta charSet="utf-8" />
         <meta name="viewport" content="width=device-width,initial-scale=1" />
         <meta name="theme-color" content="#3b0e16" />
-        <link rel="stylesheet" href={resetStyles}></link>
-        <link rel="stylesheet" href={appStyles}></link>
-        <link rel="stylesheet" href={brandStyles}></link>
+        <link rel="stylesheet" href={withBase(resetStyles)}></link>
+        <link rel="stylesheet" href={withBase(appStyles)}></link>
+        <link rel="stylesheet" href={withBase(brandStyles)}></link>
         <Meta />
         <Links />
       </head>
