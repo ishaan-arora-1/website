@@ -67,7 +67,7 @@ export default function Homepage() {
     .sort((a, b) => Number(isPriced(b.priceRange.minVariantPrice.amount)) - Number(isPriced(a.priceRange.minVariantPrice.amount)))
     .slice(0, 8);
 
-  const circles = collections.filter((c) => !['frontpage', 'all-murtis', 'devi-murtis'].includes(c.handle) && c.image);
+  const circles = collections.filter((c) => !['frontpage', 'all-murtis', 'devi-murtis'].includes(c.handle) && c.image).slice(0, 5);
   const pick = (h: string) => collections.find((c) => c.handle === h && c.image);
   const collage = ['ram-darbar', 'hanuman-ji', 'radha-krishna']
     .map(pick)
@@ -95,6 +95,10 @@ export default function Homepage() {
               <span className="sn-circle__name">{c.title}</span>
             </Link>
           ))}
+          <Link to="/collections" className="sn-circle sn-circle--all" prefetch="intent">
+            <span className="sn-circle__img"><b>See all</b><i aria-hidden="true">→</i></span>
+            <span className="sn-circle__name">All deities</span>
+          </Link>
         </div>
       </section>
 
@@ -197,7 +201,7 @@ const C = 'https://cdn.shopify.com/s/files/1/0768/4669/4572/files/';
 const SLIDES: Slide[] = [
   {handle: 'ram-darbar-murti', title: 'The full Ram Darbar, carved as one family', text: 'Four figures, one block each, sized to your mandir.', bg: C + 'ram-darbar-aarti-mandir.jpg?v=1792269648'},
   {handle: 'saraswati-maa-white-marble-murti', title: 'Saraswati Maa, in pure white marble', text: 'Fine hand-finished detail in Makrana stone.', bg: C + 'saraswati-flower-offering.jpg?v=1792006891'},
-  {handle: 'hanuman-ji-murti', title: 'Hanuman Ji, strength carved in stone', text: 'In every pose and size, for home and temple.', bg: SITE.heroImg},
+  {handle: 'hanuman-ji-murti', title: 'Hanuman Ji, strength carved in stone', text: 'In every pose and size, for home and temple.', bg: C + 'nyochhavar-sona-hanuman.jpg?v=1795279866'},
   {handle: 'swaminarayan-akshar-purushottam-murti', title: 'Swaminarayan Bhagwan, in abhaya mudra', text: 'Plain white marble, or finished in gold and silver.', bg: C + 'swaminarayan_jeweled_03_zoom_in.jpg?v=1791973097'},
   {handle: 'radha-krishna-murti', title: 'Radha Krishna, devotion in white marble', text: 'A pair carved together, ready for your mandir.', bg: C + 'mandir-aarti-scene.jpg?v=1792006891'},
 ];
@@ -222,7 +226,6 @@ function Hero({products, onQuick}: {products: CardProduct[]; onQuick: (p: CardPr
           <div className="wrap sh__in">
             <div className="sh__copy">
               {k === 0 ? <h1 className="sh__h">{sl.title}</h1> : <h2 className="sh__h">{sl.title}</h2>}
-              <p className="sh__t">{sl.text}</p>
               <div className="sh__cta">
                 <Link className="sn-btn sn-btn--paper" to={`/products/${p.handle}`} tabIndex={k === i ? 0 : -1}>Shop now</Link>
                 <Link className="sn-btn sn-btn--ghost" to="/collections/all-murtis" tabIndex={k === i ? 0 : -1}>View all murtis</Link>

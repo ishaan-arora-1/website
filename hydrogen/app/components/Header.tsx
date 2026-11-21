@@ -73,9 +73,11 @@ export function Header({
   }, []);
 
   const items = header.menu?.items ?? [];
+  const {pathname} = useLocation();
+  const overHero = pathname === '/' && !scrolled;
 
   return (
-    <header className={`site-header${scrolled ? ' is-scrolled' : ''}`}>
+    <header className={`site-header${scrolled ? ' is-scrolled' : ''}${overHero ? ' is-top' : ''}`}>
       <div className="announce">
         <span>Breakage replacement promise</span>
         <i aria-hidden="true">·</i>
