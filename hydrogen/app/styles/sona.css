@@ -133,3 +133,29 @@ h1, h2, h3 { font-family: var(--sn-serif); font-weight: 400; letter-spacing: -0.
 .site-footer__h { font-family: var(--sn-serif); font-size: 1.3rem; letter-spacing: -0.02em; color: var(--sn-bg); }
 .site-footer li a:hover { color: #fff; text-decoration: underline; }
 .site-footer .btn { border-radius: 5px; }
+
+/* ---------- hero slideshow (clean, one card, background changes per murti) ---------- */
+.sh { position: relative; background: var(--sn-dark); color: var(--sn-bg); height: clamp(560px, 82vh, 760px); overflow: hidden; }
+.sh__slide { position: absolute; inset: 0; opacity: 0; visibility: hidden; transition: opacity 0.9s ease, visibility 0.9s; }
+.sh__slide.is-on { opacity: 1; visibility: visible; }
+.sh__bg { position: absolute; inset: 0; background-size: cover; background-position: center; transform: scale(1.12); filter: blur(5px) saturate(0.85); transition: transform 7s ease-out; }
+.sh__slide.is-on .sh__bg { transform: scale(1.06); }
+.sh__bg::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(20, 4, 6, 0.94) 0%, rgba(20, 4, 6, 0.82) 45%, rgba(20, 4, 6, 0.7) 100%); }
+.sh__in { position: relative; height: 100%; display: grid; align-items: center; gap: 28px; padding-block: 48px 90px; }
+.sh__h { font-family: var(--sn-serif); font-weight: 400; letter-spacing: -0.03em; line-height: 1.12; font-size: clamp(2.1rem, 4.8vw, 3.4rem); color: var(--sn-bg); max-width: 13em; margin: 0 0 14px; }
+.sh__t { color: rgba(254, 252, 249, 0.82); font-size: 1.1rem; max-width: 26rem; margin: 0 0 30px; }
+.sh__cta { display: flex; flex-wrap: wrap; gap: 14px; }
+.sh__card { display: none; }
+.sh__card .pcard { background: var(--sn-bg); color: var(--sn-ink); border-radius: 8px; padding: 14px; box-shadow: 0 30px 70px rgba(0, 0, 0, 0.35); }
+.sh__ctrl { position: absolute; left: 0; right: 0; bottom: 30px; display: flex; justify-content: space-between; align-items: center; }
+.sh__dots { display: flex; gap: 8px; }
+.sh__dots button { width: 28px; height: 3px; border: 0; padding: 0; background: rgba(254, 252, 249, 0.35); cursor: pointer; transition: background 0.3s, width 0.3s; }
+.sh__dots button.on { background: var(--sn-bg); width: 44px; }
+.sh__arrows { display: flex; gap: 8px; }
+.sh__arrows button { width: 42px; height: 42px; border: 1px solid rgba(254, 252, 249, 0.5); background: transparent; color: var(--sn-bg); border-radius: 4px; cursor: pointer; font-size: 1.05rem; transition: background 0.25s, color 0.25s; }
+.sh__arrows button:hover { background: var(--sn-bg); color: var(--sn-ink); }
+@media (min-width: 900px) {
+  .sh__in { grid-template-columns: minmax(0, 1fr) 300px; gap: 80px; justify-content: space-between; }
+  .sh__card { display: block; justify-self: end; width: 300px; }
+}
+@media (prefers-reduced-motion: reduce) { .sh__slide, .sh__bg { transition: none; } }

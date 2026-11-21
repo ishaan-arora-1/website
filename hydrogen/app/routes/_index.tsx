@@ -1,5 +1,5 @@
 import {Link, useLoaderData} from 'react-router';
-import {useCallback, useRef, useState} from 'react';
+import {useCallback, useEffect, useState} from 'react';
 import type {Route} from './+types/_index';
 import {
   ProductCard,
@@ -80,7 +80,7 @@ export default function Homepage() {
 
   return (
     <>
-      <Hero cards={heroCards} onQuick={setQuick} />
+      <Hero products={products} onQuick={setQuick} />
 
       <Marquee small items={['Hand-carved in Jaipur', 'Makrana marble', 'Breakage replacement promise', 'Insured delivery across India and overseas', 'Sized to your mandir']} />
 
@@ -192,39 +192,57 @@ function Marquee({items, small}: {items: string[]; small?: boolean}) {
 
 /* ---------------------------------------------------------------------- */
 
-function Hero({cards, onQuick}: {cards: CardProduct[]; onQuick: (p: CardProduct) => void}) {
-  const track = useRef<HTMLDivElement>(null);
-  const step = (dir: 1 | -1) => {
-    const el = track.current;
-    if (!el) return;
-    const card = el.querySelector<HTMLElement>('.pcard');
-    const w = (card?.offsetWidth ?? 280) + 20;
-    el.scrollBy({left: dir * w, behavior: 'smooth'});
-  };
+type Slide = {handle: string; title: string; text: string; bg: string};
+const C = 'https://cdn.shopify.com/s/files/1/0768/4669/4572/files/';
+const SLIDES: Slide[] = [
+  {handle: 'ram-darbar-murti', title: 'The full Ram Darbar, carved as one family', text: 'Four figures, one block each, sized to your mandir.', bg: C + 'ram-darbar-aarti-mandir.jpg?v=1792269648'},
+  {handle: 'saraswati-maa-white-marble-murti', title: 'Saraswati Maa, in pure white marble', text: 'Fine hand-finished detail in Makrana stone.', bg: C + 'saraswati-flower-offering.jpg?v=1792006891'},
+  {handle: 'hanuman-ji-murti', title: 'Hanuman Ji, strength carved in stone', text: 'In every pose and size, for home and temple.', bg: SITE.heroImg},
+  {handle: 'swaminarayan-akshar-purushottam-murti', title: 'Swaminarayan Bhagwan, in abhaya mudra', text: 'Plain white marble, or finished in gold and silver.', bg: C + 'swaminarayan_jeweled_03_zoom_in.jpg?v=1791973097'},
+  {handle: 'radha-krishna-murti', title: 'Radha Krishna, devotion in white marble', text: 'A pair carved together, ready for your mandir.', bg: C + 'mandir-aarti-scene.jpg?v=1792006891'},
+];
+
+function Hero({products, onQuick}: {products: CardProduct[]; onQuick: (p: CardProduct) => void}) {
+  const slides = SLIDES.map((sl) => ({sl, p: products.find((x) => x.handle === sl.handle)})).filter((x) => x.p) as {sl: Slide; p: CardProduct}[];
+  const [i, setI] = useState(0);
+  const [paused, setPaused] = useState(false);
+  const n = slides.length;
+  useEffect(() => {
+    if (paused || n < 2) return;
+    const t = window.setInterval(() => setI((v) => (v + 1) % n), 6500);
+    return () => window.clearInterval(t);
+  }, [paused, n]);
+  if (!n) return null;
+  const go = (d: number) => setI((v) => (v + d + n) % n);
   return (
-    <section className="hero" aria-label="Featured murtis">
-      <div
-        className="hero__bg"
-        aria-hidden="true"
-        style={{'--bg-img': `url(${SITE.heroImg})`} as React.CSSProperties}
-      />
-      <div className="hero__in wrap">
-        <div className="hero__copy">
-          <h1>Marble that holds your devotion, carved by hand in Jaipur</h1>
-          <div className="hero__cta">
-            <Link className="sn-btn sn-btn--paper" to="/collections/all-murtis">Shop now</Link>
-            <Link className="sn-btn sn-btn--ghost" to="/pages/custom-order">Commission a murti</Link>
+    <section className="sh" aria-roledescription="carousel" aria-label="Featured murtis" onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)}>
+      {slides.map(({sl, p}, k) => (
+        <div key={sl.handle} className={`sh__slide${k === i ? ' is-on' : ''}`} aria-hidden={k !== i} role="group" aria-label={`${k + 1} of ${n}`}>
+          <div className="sh__bg" style={{backgroundImage: `url(${sl.bg})`}} />
+          <div className="wrap sh__in">
+            <div className="sh__copy">
+              {k === 0 ? <h1 className="sh__h">{sl.title}</h1> : <h2 className="sh__h">{sl.title}</h2>}
+              <p className="sh__t">{sl.text}</p>
+              <div className="sh__cta">
+                <Link className="sn-btn sn-btn--paper" to={`/products/${p.handle}`} tabIndex={k === i ? 0 : -1}>Shop now</Link>
+                <Link className="sn-btn sn-btn--ghost" to="/collections/all-murtis" tabIndex={k === i ? 0 : -1}>View all murtis</Link>
+              </div>
+            </div>
+            <div className="sh__card">
+              <ProductCard product={p} onQuickView={onQuick} loading={k < 2 ? 'eager' : 'lazy'} />
+            </div>
           </div>
         </div>
-
-        <div className="hero__rail">
-          <div className="hero__track" ref={track} tabIndex={0} aria-label="Featured murtis, scroll sideways">
-            {cards.map((p, i) => (
-              <ProductCard key={p.id} product={p} onQuickView={onQuick} loading={i < 2 ? 'eager' : 'lazy'} />
-            ))}
-          </div>
-          <button type="button" className="hero__arrow hero__arrow--l" aria-label="Previous" onClick={() => step(-1)}>←</button>
-          <button type="button" className="hero__arrow hero__arrow--r" aria-label="Next" onClick={() => step(1)}>→</button>
+      ))}
+      <div className="sh__ctrl wrap">
+        <div className="sh__dots">
+          {slides.map((x, k) => (
+            <button key={x.sl.handle} type="button" className={k === i ? 'on' : ''} aria-label={`Show slide ${k + 1}`} onClick={() => setI(k)} />
+          ))}
+        </div>
+        <div className="sh__arrows">
+          <button type="button" aria-label="Previous" onClick={() => go(-1)}>←</button>
+          <button type="button" aria-label="Next" onClick={() => go(1)}>→</button>
         </div>
       </div>
     </section>
