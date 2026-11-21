@@ -16,6 +16,7 @@ import {FOOTER_QUERY, HEADER_QUERY} from '~/lib/fragments';
 import resetStyles from '~/styles/reset.css?url';
 import appStyles from '~/styles/app.css?url';
 import brandStyles from '~/styles/brand.css?url';
+import sonaStyles from '~/styles/sona.css?url';
 import {PageLayout} from './components/PageLayout';
 import {Tracking} from './components/Tracking';
 
@@ -78,7 +79,7 @@ export function links() {
     {rel: 'preconnect', href: 'https://fonts.gstatic.com', crossOrigin: 'anonymous' as const},
     {
       rel: 'stylesheet',
-      href: 'https://fonts.googleapis.com/css2?family=Assistant:wght@400;600&family=Playfair+Display:ital,wght@0,400;0,500;1,400&family=Noto+Serif+Devanagari:wght@400&display=swap',
+      href: 'https://fonts.googleapis.com/css2?family=Assistant:wght@400;600&family=Cardo:ital,wght@0,400;0,700;1,400&family=Figtree:wght@400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;1,400&family=Noto+Serif+Devanagari:wght@400&display=swap',
     },
     {rel: 'icon', type: 'image/svg+xml', href: withBase(favicon)},
   ];
@@ -178,6 +179,7 @@ export function Layout({children}: {children?: React.ReactNode}) {
         <link rel="stylesheet" href={withBase(resetStyles)}></link>
         <link rel="stylesheet" href={withBase(appStyles)}></link>
         <link rel="stylesheet" href={withBase(brandStyles)}></link>
+        <link rel="stylesheet" href={withBase(sonaStyles)}></link>
         <Meta />
         <Links />
       </head>

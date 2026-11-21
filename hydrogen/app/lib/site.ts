@@ -17,6 +17,8 @@ export const SITE = {
   // The wordmark the Shopify theme used, unchanged (gold on transparent).
   logo: 'https://cdn.shopify.com/s/files/1/0768/4669/4572/files/nyochhavar-logo.png?v=1786782372',
   logoSize: {width: 2352, height: 400},
+  heroImg: 'https://cdn.shopify.com/s/files/1/0768/4669/4572/files/nyochhavar-sona-hero.jpg?v=1795278333',
+  craftImg: 'https://cdn.shopify.com/s/files/1/0768/4669/4572/files/nyochhavar-sona-craft.jpg?v=1795278333',
   mandala: 'https://cdn.shopify.com/s/files/1/0768/4669/4572/files/nyochhavar-mandala-red.jpg?v=1794569490',
 } as const;
 
