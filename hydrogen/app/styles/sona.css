@@ -241,3 +241,9 @@ h1, h2, h3 { font-family: var(--sn-serif); font-weight: 400; letter-spacing: -0.
 
 .sh__card .pcard { background: #f3eee6; }
 .pcard, .sn-section .pcard, .sh__card .pcard { background: #f5f2ed; }
+
+/* Bottom tab bar slides in only after the hero is passed (phones) */
+@media (max-width: 979px) {
+  .tabbar { transform: translateY(105%); transition: transform .3s ease; }
+  .tabbar.is-in { transform: none; }
+}

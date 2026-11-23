@@ -206,8 +206,27 @@ export function MobileMenu({
 export function TabBar({cart}: {cart: Cart}) {
   const {open} = useAside();
   const {pathname} = useLocation();
+  const [pastHero, setPastHero] = useState(pathname !== '/');
+  useEffect(() => {
+    if (pathname !== '/') {
+      setPastHero(true);
+      return;
+    }
+    const check = () => {
+      const hero = document.querySelector('.sh');
+      const end = hero ? hero.getBoundingClientRect().bottom + window.scrollY : 600;
+      setPastHero(window.scrollY > end - 80);
+    };
+    check();
+    window.addEventListener('scroll', check, {passive: true});
+    window.addEventListener('resize', check);
+    return () => {
+      window.removeEventListener('scroll', check);
+      window.removeEventListener('resize', check);
+    };
+  }, [pathname]);
   return (
-    <nav className="tabbar" aria-label="Quick navigation">
+    <nav className={`tabbar${pastHero ? ' is-in' : ''}`} aria-label="Quick navigation">
       <Link to="/" className={pathname === '/' ? 'on' : ''}>
         {Icon.home}
         <span>Home</span>
