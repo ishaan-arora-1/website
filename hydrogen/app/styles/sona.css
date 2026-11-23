@@ -240,3 +240,4 @@ h1, h2, h3 { font-family: var(--sn-serif); font-weight: 400; letter-spacing: -0.
 }
 
 .sh__card .pcard { background: #f3eee6; }
+.pcard, .sn-section .pcard, .sh__card .pcard { background: #f5f2ed; }
