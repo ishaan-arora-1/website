@@ -210,6 +210,7 @@ function Hero({products, onQuick}: {products: CardProduct[]; onQuick: (p: CardPr
   const slides = SLIDES.map((sl) => ({sl, p: products.find((x) => x.handle === sl.handle)})).filter((x) => x.p) as {sl: Slide; p: CardProduct}[];
   const [i, setI] = useState(0);
   const [paused, setPaused] = useState(false);
+  const [touchX, setTouchX] = useState<number | null>(null);
   const n = slides.length;
   useEffect(() => {
     if (paused || n < 2) return;
@@ -219,7 +220,7 @@ function Hero({products, onQuick}: {products: CardProduct[]; onQuick: (p: CardPr
   if (!n) return null;
   const go = (d: number) => setI((v) => (v + d + n) % n);
   return (
-    <section className="sh" aria-roledescription="carousel" aria-label="Featured murtis" onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)}>
+    <section className="sh" aria-roledescription="carousel" aria-label="Featured murtis" onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)} onTouchStart={(e) => { setPaused(true); setTouchX(e.touches[0].clientX); }} onTouchEnd={(e) => { if (touchX !== null) { const dx = e.changedTouches[0].clientX - touchX; if (Math.abs(dx) > 40) go(dx < 0 ? 1 : -1); } setTouchX(null); }}>
       {slides.map(({sl, p}, k) => (
         <div key={sl.handle} className={`sh__slide${k === i ? ' is-on' : ''}`} aria-hidden={k !== i} role="group" aria-label={`${k + 1} of ${n}`}>
           <div className="sh__bg" style={{backgroundImage: `url(${sl.bg})`}} />

@@ -180,6 +180,21 @@ h1, h2, h3 { font-family: var(--sn-serif); font-weight: 400; letter-spacing: -0.
 .sn-section .pcard__title, .sn-section .pcard__title a { font-size: 1.05rem; }
 .sn-section .pcard__meta { gap: 2px; padding-top: 12px; }
 
-@media (max-width: 899px) { .sh__bg { background-position: 70% center; } .sh__in { align-items: end; padding-bottom: 110px; } }
 .sn-section .pcard__imgwrap, .sn-section .pcard__media { border: 0; box-shadow: none; padding: 0; }
 .sn-section .pcard__imgwrap img { border-radius: 6px; }
+
+/* phone layout, as in the reference: heading + buttons on top, big card centred below, arrows at its sides */
+@media (max-width: 899px) {
+  .sh { height: auto; min-height: 100svh; }
+  .sh__slide { position: absolute; }
+  .sh__in { grid-template-columns: 1fr; align-content: start; justify-items: center; text-align: center; gap: 22px; padding-block: calc(var(--header-h) + 26px) 90px; min-height: 100svh; }
+  .sh__h { font-size: 1.9rem; margin: 0 auto 16px; }
+  .sh__cta { justify-content: center; flex-direction: column; align-items: center; gap: 10px; }
+  .sh__cta .sn-btn { min-width: 190px; min-height: 44px; }
+  .sh__card { display: block; width: min(76vw, 300px); text-align: left; }
+  .sh__bg { background-position: center; }
+  .sh__bg::after { background: linear-gradient(180deg, rgba(20, 4, 6, 0.7) 0%, rgba(20, 4, 6, 0.4) 45%, rgba(20, 4, 6, 0.5) 100%); }
+  .sh__ctrl { justify-content: center; bottom: 26px; }
+  .sh__arrows { position: absolute; left: 6px; right: 6px; top: -42vh; justify-content: space-between; pointer-events: none; }
+  .sh__arrows button { pointer-events: auto; width: 34px; height: 34px; background: rgba(254, 252, 249, 0.92); color: var(--sn-ink); border-color: transparent; }
+}

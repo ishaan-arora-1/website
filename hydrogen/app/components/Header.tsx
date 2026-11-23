@@ -78,11 +78,6 @@ export function Header({
 
   return (
     <header className={`site-header${scrolled ? ' is-scrolled' : ''}${overHero ? ' is-top' : ''}`}>
-      <div className="announce">
-        <span>Breakage replacement promise</span>
-        <i aria-hidden="true">·</i>
-        <span>Insured delivery across India and overseas</span>
-      </div>
       <div className="site-header__bar">
         <button className="iconbtn site-header__menu" aria-label="Open menu" onClick={() => open('mobile')}>
           {Icon.menu}
