@@ -70,11 +70,15 @@ export function WhatsAppLink({
   );
 }
 
+export const shortTitle = (t: string) => t.split(/\s+[—–]\s+|\s+-\s+/)[0].trim();
+
 export function ProductCard({
   product,
   onQuickView,
   loading,
+  short,
 }: {
+  short?: boolean;
   product: CardProduct;
   onQuickView?: (p: CardProduct) => void;
   loading?: 'eager' | 'lazy';
@@ -104,7 +108,7 @@ export function ProductCard({
         <p className="pcard__label">{deityLabel(product)}</p>
         <h3 className="pcard__title">
           <Link to={`/products/${product.handle}`} prefetch="intent">
-            {product.title}
+            {short ? shortTitle(product.title) : product.title}
           </Link>
         </h3>
         <PriceTag amount={product.priceRange.minVariantPrice.amount} className="pcard__price" />

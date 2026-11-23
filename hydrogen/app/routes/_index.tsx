@@ -106,7 +106,7 @@ export default function Homepage() {
         <h2 id="best-h" className="sn-h sn-h--left">Pieces Families Ask For First</h2>
         <div className="grid">
           {bestsellers.map((p, i) => (
-            <ProductCard key={p.id} product={p} onQuickView={setQuick} loading={i < 4 ? 'eager' : 'lazy'} />
+            <ProductCard short key={p.id} product={p} onQuickView={setQuick} loading={i < 4 ? 'eager' : 'lazy'} />
           ))}
         </div>
         <p className="sn-more"><Link className="sn-btn sn-btn--dark" to="/collections/all-murtis">View all murtis</Link></p>
@@ -137,7 +137,7 @@ export default function Homepage() {
               <p>Every murti is cut from a single block of Makrana marble, the stone the Taj Mahal was built from, and finished by hand in our Jaipur workshop. No joins, no resin filler, no casting.</p>
               <Link className="sn-btn sn-btn--light" to="/pages/craftsmanship">See the process</Link>
             </div>
-            <img className="sn-dark__img" src={SITE.craftImg} alt="An artisan's hands carving a white marble murti" width={900} height={1200} loading="lazy" />
+            <img className="sn-dark__img" src={`${SITE.cdn}ram-darbar-aarti-mandir.jpg?v=1792269648`} alt="A hand offering a marigold to a white marble Ram Darbar in a carved wooden mandir" width={1200} height={900} loading="lazy" />
           </div>
           <div className="sn-dark__row sn-dark__row--rev">
             <div className="sn-dark__text">
@@ -234,7 +234,7 @@ function Hero({products, onQuick}: {products: CardProduct[]; onQuick: (p: CardPr
             </div>
             <div className="sh__cardwrap">
               <div className="sh__card">
-                <ProductCard product={p} onQuickView={onQuick} loading={k < 2 ? 'eager' : 'lazy'} />
+                <ProductCard short product={p} onQuickView={onQuick} loading={k < 2 ? 'eager' : 'lazy'} />
               </div>
               <button type="button" className="sh__arr sh__arr--l" aria-label="Previous" tabIndex={k === i ? 0 : -1} onClick={() => go(-1)}>←</button>
               <button type="button" className="sh__arr sh__arr--r" aria-label="Next" tabIndex={k === i ? 0 : -1} onClick={() => go(1)}>→</button>
