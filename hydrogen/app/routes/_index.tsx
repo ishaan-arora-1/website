@@ -82,7 +82,7 @@ export default function Homepage() {
     <>
       <Hero products={products} onQuick={setQuick} />
 
-      <Marquee small items={['Hand-carved in Jaipur', 'Makrana marble', 'Breakage replacement promise', 'Insured delivery across India and overseas', 'Sized to your mandir']} />
+      <Marquee small items={['Hand-carved in Jaipur', 'Makrana marble', 'Insured delivery across India and overseas', 'Sized to your mandir']} />
 
       <section className="sn-section wrap" aria-labelledby="deity-h">
         <h2 id="deity-h" className="sn-h">Celebrate Faith with Every Collection</h2>
@@ -232,8 +232,12 @@ function Hero({products, onQuick}: {products: CardProduct[]; onQuick: (p: CardPr
                 <Link className="sn-btn sn-btn--ghost" to="/collections/all-murtis" tabIndex={k === i ? 0 : -1}>View all murtis</Link>
               </div>
             </div>
-            <div className="sh__card">
-              <ProductCard product={p} onQuickView={onQuick} loading={k < 2 ? 'eager' : 'lazy'} />
+            <div className="sh__cardwrap">
+              <div className="sh__card">
+                <ProductCard product={p} onQuickView={onQuick} loading={k < 2 ? 'eager' : 'lazy'} />
+              </div>
+              <button type="button" className="sh__arr sh__arr--l" aria-label="Previous" tabIndex={k === i ? 0 : -1} onClick={() => go(-1)}>←</button>
+              <button type="button" className="sh__arr sh__arr--r" aria-label="Next" tabIndex={k === i ? 0 : -1} onClick={() => go(1)}>→</button>
             </div>
           </div>
         </div>
@@ -243,10 +247,6 @@ function Hero({products, onQuick}: {products: CardProduct[]; onQuick: (p: CardPr
           {slides.map((x, k) => (
             <button key={x.sl.handle} type="button" className={k === i ? 'on' : ''} aria-label={`Show slide ${k + 1}`} onClick={() => setI(k)} />
           ))}
-        </div>
-        <div className="sh__arrows">
-          <button type="button" aria-label="Previous" onClick={() => go(-1)}>←</button>
-          <button type="button" aria-label="Next" onClick={() => go(1)}>→</button>
         </div>
       </div>
     </section>
